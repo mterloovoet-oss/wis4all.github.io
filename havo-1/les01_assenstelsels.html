@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les 1 · Assenstelsels en coördinaten · wis4all</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>:root{
+  --ink:#1d2433; --muted:#5b6476; --bg:#f6f7fb; --card:#ffffff; --line:#d9deea;
+  --brand:#1f4e8c; --brand2:#2a7fbf; --accent:#e4572e; --ok:#1e8a4c; --warn:#b26b00;
+  --hint:#fff7e0; --hintline:#f0c64a; --ans:#e9f7ef; --ansline:#5cbf86;
+  --q1:#dbeafe; --q2:#fde2e2; --q3:#e6f4d9; --q4:#fdf0d5;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:19px;line-height:1.5}
+h1,h2,h3{font-family:"Nunito","Segoe UI",system-ui,sans-serif;line-height:1.2;margin:.2em 0 .5em}
+h1{font-size:1.5rem} h2{font-size:1.7rem;color:var(--brand)} h3{font-size:1.2rem}
+button{font:inherit;cursor:pointer}
+main{max-width:1180px;margin:0 auto;padding:1.2rem 1rem 4rem}
+section.phase{display:none}
+section.phase.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.3rem;margin:0 0 1rem;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.row{display:flex;gap:1.2rem;flex-wrap:wrap}
+.row>.col{flex:1 1 360px;min-width:0}
+.goal{border-left:6px solid var(--brand2)}
+.goal ul{margin:.2rem 0 0 1.1rem;padding:0}
+.label{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--brand2);border-radius:6px;padding:.05rem .45rem;margin-bottom:.4rem}
+.label.orange{background:var(--accent)} .label.green{background:var(--ok)} .label.gray{background:#6b7280}
+.big{font-size:1.35rem}
+.huge{font-size:2.6rem;font-weight:800;text-align:center;margin:.5rem 0}
+.muted{color:var(--muted)}
+.btn{background:var(--brand2);color:#fff;border:0;border-radius:10px;padding:.45rem 1rem;font-weight:700}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:#fff;color:var(--brand2);border:2px solid var(--brand2)}
+.btn.orange{background:var(--accent)}
+.btn.small{padding:.25rem .65rem;font-size:.9rem}
+.hints{margin-top:.7rem}
+.hint{display:none;background:var(--hint);border:1px solid var(--hintline);border-radius:10px;padding:.5rem .8rem;margin-top:.45rem}
+.hint.show{display:block;animation:fade .2s ease}
+.hint b{color:var(--warn)}
+.hintbtn{background:#fff;border:2px solid var(--hintline);color:#7a5600;border-radius:10px;padding:.3rem .8rem;font-weight:700}
+.hintbtn[disabled]{opacity:.45;cursor:default}
+.answer{display:none;background:var(--ans);border:1px solid var(--ansline);border-radius:10px;padding:.55rem .85rem;margin-top:.7rem}
+.answer::before{content:"Antwoord (docent)";display:block;font-size:.75rem;font-weight:800;text-transform:uppercase;color:var(--ok);letter-spacing:.04em}
+.reveal{display:none} .reveal.show{display:block;animation:fade .2s ease}
+.grid-wrap{position:relative;max-width:520px}
+.grid-svg{width:100%;height:auto;display:block;background:#fff;border-radius:10px;touch-action:none}
+.grid-read{font-weight:800;color:var(--brand);min-height:1.6em;margin-top:.3rem}
+.feedback{font-weight:700;margin-top:.4rem;min-height:1.4em}
+.feedback.good{color:var(--ok)} .feedback.bad{color:var(--accent)}
+input.num{width:4.2em;font:inherit;font-size:1.05rem;padding:.15rem .3rem;border:2px solid var(--line);border-radius:8px;text-align:center}
+input.num.good{border-color:var(--ok);background:#effaf3} input.num.bad{border-color:var(--accent);background:#fff1ec}
+select{font:inherit;padding:.15rem .3rem;border:2px solid var(--line);border-radius:8px}
+.task-nav{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.8rem}
+.dots{display:flex;gap:.3rem;flex-wrap:wrap}
+.dots button{width:2.1rem;height:2.1rem;border-radius:50%;border:2px solid var(--line);background:#fff;font-weight:800;color:var(--muted);font-size:.9rem}
+.dots button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.task-card h3{font-size:1.55rem;color:var(--accent);margin-bottom:.3rem}
+.task-card .prompt{font-size:1.3rem}
+.lvl{font-size:.8rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.6rem;margin-top:.8rem}
+.group{background:#fff;border:2px solid var(--brand2);border-radius:12px;padding:.5rem .7rem}
+.group h4{margin:0 0 .25rem;color:var(--brand2)}
+textarea{width:100%;font:inherit;font-size:.95rem;border:2px solid var(--line);border-radius:10px;padding:.5rem;min-height:7rem}
+.norms{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6rem}
+.norm{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem}
+.norm .ic{font-size:1.6rem}
+.theory{background:#eef6ff;border:2px solid #9cc3ec;border-radius:14px;padding:.8rem 1rem}
+.theory b{color:var(--brand)}
+table.signs{border-collapse:collapse;width:100%;font-size:1.1rem}
+table.signs th,table.signs td{border:1px solid var(--line);padding:.4rem .6rem;text-align:center}
+table.signs th{background:#f0f3fa}
+.qcell{cursor:pointer;color:var(--muted)} .qcell.show{color:var(--ink);font-weight:800}
+.pill{display:inline-block;background:#eef2ff;border-radius:999px;padding:.05rem .6rem;font-weight:700;color:var(--brand)}
+.qbtns{display:flex;gap:.4rem;flex-wrap:wrap;margin:.4rem 0}
+.qbtns button{border:2px solid var(--brand2);background:#fff;color:var(--brand2);border-radius:10px;padding:.3rem .8rem;font-weight:800;min-width:3.2rem}
+.qbtns button.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.qbtns button.bad{background:var(--accent);border-color:var(--accent);color:#fff}
+.alltasks .task-card{page-break-inside:avoid}
+.notes-temp{border:2px dashed var(--brand2);border-radius:14px;padding:.8rem 1rem;background:#fff}
+.small{font-size:.88rem}
+footer.note{max-width:1180px;margin:0 auto 2rem;padding:0 1rem;color:var(--muted);font-size:.85rem}
+li.reveal.show{display:list-item}
+.chk{display:block;background:#fff;border:2px solid var(--line);border-radius:10px;padding:.35rem .7rem;margin:.3rem 0;cursor:pointer}
+.chk.good{border-color:var(--ok);background:#effaf3}.chk.bad{border-color:var(--accent);background:#fff1ec}
+.chk input{transform:scale(1.2);margin-right:.4rem}
+.schrift{background:#fffdf5;border:2px solid #e9d9a6;border-radius:14px;padding:.8rem 1rem}
+.schrift h3::before{content:"✏️ "}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.kd{font-size:.8rem;color:var(--muted)}
+
+/* lichtblauwe invulvakken en keuzelijsten, donkere tekst */
+:root{color-scheme:light}
+input.num,select,textarea{background-color:#e7f1fb;color:#1d2433}
+input.num.good{background-color:#effaf3}input.num.bad{background-color:#fff1ec}
+option{color:#1d2433;background-color:#fff}
+/* ---------- dia-opmaak: alles past op één scherm ---------- */
+html,body{height:100%;overflow:hidden;background:#e9edf5}
+.dk-top{position:fixed;top:0;left:0;right:0;height:46px;background:var(--brand);color:#fff;display:flex;align-items:center;gap:.7rem;padding:0 1rem;z-index:30}
+.dk-top .title{font-weight:800;font-size:1rem;margin-right:auto;line-height:1.1}
+.dk-top .title small{display:block;font-weight:600;opacity:.8;font-size:.72rem}
+.dk-bot{position:fixed;bottom:0;left:0;right:0;height:50px;background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;gap:.5rem;padding:0 .8rem;z-index:30}
+.dk-bot .pills{display:flex;gap:.3rem;flex-wrap:nowrap;overflow:hidden;margin:0 auto}
+.dk-bot .pills button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.15rem .7rem;font-size:.82rem;color:var(--muted);white-space:nowrap}
+.dk-bot .pills button .min{font-weight:800;color:var(--brand2);margin-right:.25rem}
+.dk-bot .pills button.active{background:var(--brand2);border-color:var(--brand2);color:#fff}
+.dk-bot .pills button.active .min{color:#fff}
+.dk-bot .nav{background:var(--brand2);color:#fff;border:0;border-radius:10px;padding:.35rem .9rem;font-weight:800}
+.dk-bot .nav[disabled]{opacity:.35}
+.dk-bot .count{font-weight:800;color:var(--brand);min-width:4.5em;text-align:center;font-size:.9rem}
+.dk-bot .fs{background:#fff;border:1px solid var(--line);border-radius:8px;padding:.25rem .5rem}
+#stage{position:fixed;top:46px;bottom:50px;left:0;right:0;overflow:hidden}
+.slide{position:absolute;left:50%;top:50%;width:1280px;height:720px;background:#fff;border-radius:18px;box-shadow:0 4px 24px rgba(20,40,80,.12);padding:26px 40px 22px;display:none;font-size:22px;line-height:1.4;overflow:hidden}
+.slide.active{display:block}
+.slide h2{font-size:34px;margin:0 0 14px;color:var(--brand)}
+.slide h3{font-size:24px;margin:.2em 0 .4em}
+.slide .kicker{display:inline-block;font-size:14px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px;margin-bottom:6px}
+.slide .kicker.orange{background:var(--accent)} .slide .kicker.green{background:var(--ok)} .slide .kicker.gray{background:#6b7280}
+.slide .dianr{position:absolute;top:14px;right:22px;font-size:15px;font-weight:800;color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.cols.l{grid-template-columns:1.25fr 1fr} .cols.r{grid-template-columns:1fr 1.25fr} .cols.three{grid-template-columns:1fr 1fr 1fr;gap:22px}
+.box{background:#f6f8fc;border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.slide .theory{font-size:21px}
+.slide ul,.slide ol{margin:.2em 0 .4em 1.2em;padding:0}
+.slide li{margin:.15em 0}
+.slide .feedback{min-height:1.5em;font-size:19px}
+.slide .small{font-size:17px}
+.slide input.num{font-size:20px;width:3.6em}
+.slide select{font-size:19px}
+.slide textarea{min-height:90px;font-size:19px}
+.slide .chk{font-size:19px;padding:.3rem .6rem;margin:.25rem 0}
+.slide .grid-read{font-size:19px}
+.big{font-size:26px}
+/* knoppen voor hints, antwoorden en tips */
+.popbtns{display:inline-flex;gap:.4rem;flex-wrap:wrap;vertical-align:middle}
+.hintbtn{font-size:18px}
+.ansbtn,.tipbtn,.solbtn2{border:2px solid var(--ansline);background:#fff;color:#1e6b3e;border-radius:10px;padding:.25rem .7rem;font-weight:800;font-size:17px}
+.tipbtn{border-color:#c9bdf5;color:#5b3fc4}
+.slide .answer,.slide .tipnote,.slide .solution,.slide .hint{display:none!important}
+/* venster op de dia */
+.pop{position:absolute;right:26px;bottom:22px;width:520px;max-height:430px;overflow:auto;background:#fff;border:3px solid var(--hintline);border-radius:16px;box-shadow:0 10px 34px rgba(0,0,0,.22);padding:14px 18px 14px;z-index:20;display:none;font-size:20px}
+.pop.show{display:block;animation:fade .18s ease}
+.pop.ans{border-color:var(--ansline)} .pop.tip{border-color:#c9bdf5} .pop.sol{border-color:var(--ansline)}
+.pop .poph{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:6px}
+.pop .x{border:0;background:#eef2f8;border-radius:8px;width:32px;height:32px;font-size:18px}
+.pop .popfoot{margin-top:10px;text-align:right}
+@media print{body{overflow:visible}.dk-top,.dk-bot{display:none}#stage{position:static}.slide{position:relative;display:block!important;transform:none!important;left:0;top:0;margin:10px auto;page-break-after:always}}
+.streak{letter-spacing:.15rem}
+.fz2{display:grid;grid-template-columns:470px 1fr;column-gap:34px;align-items:start}
+.fz2>.grid-wrap{grid-row:1/span 4;max-width:470px!important}
+.fz2>p:first-of-type{margin-top:0}
+.slide .schrift{font-size:21px}
+.slide table.signs.tight td{padding:3px 8px}
+.mc{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.mc button{text-align:left;border:2px solid var(--line);background:#fff;color:#1d2433;border-radius:10px;padding:8px 12px;font-size:20px}
+.mc button.good{border-color:var(--ok);background:#effaf3}.mc button.bad{border-color:var(--accent);background:#fff1ec}
+.slide .qbtns button{font-size:20px}
+.cols.three ol.steps{min-height:150px;margin-bottom:8px}
+
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:4px 0 14px}
+.cards4 div{background:#fff;border:3px solid var(--brand2);border-radius:14px;text-align:center;font-size:34px;font-weight:800;padding:8px 0;color:var(--brand)}
+table.reg{border-collapse:collapse;margin:4px 0 12px}
+table.reg td{border:1px solid var(--line);padding:6px 14px;text-align:center}
+table.reg td.arrow{border:0;color:var(--accent);font-weight:800;font-size:18px}
+
+table.dt{border-collapse:collapse;font-size:20px;margin:6px 0}
+table.dt th,table.dt td{border:1px solid #9cc3ec;padding:4px 10px;text-align:center;min-width:44px}
+table.dt th{background:#eef6ff;text-align:left;white-space:nowrap}
+table.dt input.num{width:3.4em}
+.tq{font-size:30px;font-weight:800;color:var(--brand);margin:10px 0 14px;line-height:1.3}
+.slide input[type=range]{width:100%;accent-color:var(--brand2)}
+.formula{display:inline-block;background:#eef6ff;border:2px solid #9cc3ec;border-radius:12px;padding:6px 14px;font-size:24px;font-weight:700}
+.sketches{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sketches>div{border:2px solid var(--line);border-radius:12px;padding:6px;text-align:center;font-weight:800}
+/* ---------- wis4all-zelfstudie ---------- */
+.dk-top .home{color:#fff;text-decoration:none;font-weight:800;background:rgba(255,255,255,.16);border-radius:10px;padding:.25rem .75rem;font-size:.95rem;white-space:nowrap}
+.dk-top .home:hover{background:rgba(255,255,255,.3)}
+.dk-top .bar{width:170px;height:9px;background:rgba(255,255,255,.25);border-radius:9px;overflow:hidden;flex:none}
+.dk-top .bar>div{height:100%;width:0;background:#ffd166;transition:width .25s}
+input.coord,input.txt{font:inherit;font-size:20px;width:6.6em;padding:.15rem .4rem;border:2px solid var(--line);border-radius:8px;text-align:center;background-color:#e7f1fb;color:#1d2433;font-variant-numeric:tabular-nums}
+input.txt{width:9em}
+input.coord.good,input.txt.good{border-color:var(--ok);background-color:#effaf3}
+input.coord.bad,input.txt.bad{border-color:var(--accent);background-color:#fff1ec}
+select.good{background-color:#effaf3}
+.solbtn2[disabled]{opacity:.4;cursor:not-allowed}
+.lvtabs{display:flex;gap:10px;align-items:center;margin:0 0 12px}
+.lvtabs [data-lv]{border:3px solid var(--c);background:#fff;color:var(--c);border-radius:12px;padding:6px 22px;font-weight:800;font-size:22px}
+.lvtabs [data-lv].active{background:var(--c);color:#fff}
+.lvdots{display:flex;gap:8px;margin-left:22px}
+.lvdots button{width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:#fff;font-weight:800;color:var(--muted);font-size:18px}
+.lvdots button.active{border-color:var(--brand2);color:var(--brand2);box-shadow:0 0 0 3px #cfe3f5}
+.lvdots button.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.lvcard{background:#f6f8fc;border:1px solid var(--line);border-radius:14px;padding:14px 20px;min-height:470px}
+.lvgrid{display:grid;grid-template-columns:440px 1fr;gap:30px;align-items:start}
+.lvfig .grid-svg,.lvfig svg{max-width:440px}
+.lvq p{margin:.35em 0}
+.lvbtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.tbox .tq{font-size:28px}
+.nextles a{display:inline-block;background:var(--brand2);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:.4rem 1rem}
+.slide textarea{background-color:#e7f1fb}
+</style></head><body>
+<header class="dk-top"><a class="home" href="https://www.wis4all.online/" title="Naar de homepage wis4all.online">🏠 wis4all.online</a><a class="home" href="https://www.wis4all.online/havo-1/" title="Naar alle lessen van HAVO 1">📚 HAVO 1</a><div class="title">Les 1 · Assenstelsels en coördinaten <small>MAVO/HAVO 1 · Onderwerp: assenstelsels, punten tekenen en aflezen</small></div><div class="bar" title="Hoe ver je bent in deze les"><div></div></div></header>
+<div id="stage">
+<!-- ============ START ============ -->
+<section class="slide" data-phase="Start">
+  <span class="kicker orange">Denkopdracht</span>
+  <h2>Waar ligt de schat?</h2>
+  <div class="cols r">
+    <div><div class="grid-wrap" id="g-schat" style="max-width:430px"></div><p class="small muted" style="margin:.2em 0 0">Schatkaart van een eiland. Er staan nog geen getallen bij.</p></div>
+    <div>
+      <p style="margin-top:0"><b>1.</b> Je piratenvriend staat bij het anker ⚓. Schrijf op hoe hij <i>precies</i> bij de schatkist 💰 komt. Niet wijzen, niet “daar” zeggen.</p>
+      <textarea placeholder="Vanaf het anker ga je …"></textarea>
+      <p><b>2.</b> Schrijf ook een route naar de papegaai 🦜.</p>
+      <p><b>3.</b> Lees je eigen route nog eens. Zou iemand anders er <i>altijd</i> op dezelfde plek mee uitkomen?</p>
+      <div class="popbtns">
+        <div class="hints"><div class="hint">Begin bij het anker in het midden. Dat is je vaste beginpunt.</div><div class="hint">Ga je eerst opzij of eerst omhoog? Spreek een volgorde af.</div><div class="hint">Gebruik getallen: hoeveel hokjes naar links of rechts, hoeveel omhoog of omlaag?</div></div>
+        <div class="solution" data-label="👀 Vergelijk met een voorbeeld" data-title="Een goede route">“Een stukje linksboven” werkt niet: iedereen komt ergens anders uit. Een goede route heeft:<ul><li>een <b>vast beginpunt</b> (het anker),</li><li>een <b>vaste volgorde</b>: eerst opzij, dan omhoog of omlaag,</li><li><b>getallen met een richting</b>.</li></ul>Schatkist: <b>3 naar links, 2 omhoog</b>.<br>Papegaai: <b>4 naar rechts, 1 omlaag</b>.<br>Precies zo’n afspraak leer je vandaag.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker gray">Opwarmer</span>
+  <h2>Negatieve getallen: de parkeergarage</h2>
+  <div class="cols r" id="warm">
+    <div><div id="lift"></div></div>
+    <div>
+      <p style="margin-top:0">De lift gaat omhoog en omlaag. Op welke verdieping kom je uit?</p>
+      <p><b>a.</b> Je staat op −2 en gaat 5 verdiepingen omhoog: <input class="num" data-ans="3"></p>
+      <p><b>b.</b> Je staat op 2 en gaat 4 verdiepingen omlaag: <input class="num" data-ans="-2"></p>
+      <p><b>c.</b> Je staat op −1 en gaat 3 verdiepingen omlaag: <input class="num" data-ans="-4"></p>
+      <p><b>d.</b> Van −3 naar 2 is <input class="num" data-ans="5"> verdiepingen omhoog.</p>
+      <p><button class="btn" id="cWarm">Controleer</button></p>
+      <p class="feedback" id="fbWarm"></p>
+      <div class="popbtns"><div class="hints"><div class="hint">Zet je vinger op de verdieping waar je begint.</div><div class="hint">Omhoog: tel erbij. Omlaag: haal eraf. Onder 0 krijg je een minteken.</div><div class="hint">d: tel eerst van −3 tot 0, dan van 0 tot 2.</div></div>
+        <div class="solution">a. −2 + 5 = 3 · b. 2 − 4 = −2 · c. −1 − 3 = −4 · d. van −3 naar 0 is 3, van 0 naar 2 is 2: samen 5</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEERDOEL ============ -->
+<section class="slide" data-phase="Leerdoel">
+  <span class="kicker">Leerdoel</span>
+  <h2>Wat leer je vandaag, en waarom?</h2>
+  <div class="cols">
+    <div>
+      <div class="box" style="border-left:6px solid var(--brand2)">
+        <p class="big" style="margin-top:0"><b>Ik kan een assenstelsel tekenen, en punten in een assenstelsel tekenen en aflezen.</b></p>
+        <b>Zo weet je dat het gelukt is</b>
+        <ul><li>Ik kan een punt zoals (−3, 2) tekenen vanuit O.</li><li>Ik kan de coördinaten van een punt opschrijven: haakjes, eerst x, komma, dan y.</li><li>Ik kan in mijn schrift een assenstelsel tekenen met de 4 stappen van het werkschema.</li></ul>
+      </div>
+      <p style="margin:14px 0 0;font-size:20px"><b>Ezelsbruggetje:</b> de <b>x</b> komt in het alfabet vóór de <b>y</b>. Dus eerst x (opzij), dan y (op of neer).</p>
+    </div>
+    <div><div class="box">
+      <h3 style="margin-top:0">Woorden van vandaag</h3>
+      <table class="signs tight" style="font-size:18px;text-align:left">
+        <tr><td style="text-align:left"><b>assenstelsel</b></td><td style="text-align:left">x-as en y-as met een oorsprong</td></tr>
+        <tr><td style="text-align:left"><b>oorsprong O</b></td><td style="text-align:left">waar de assen elkaar snijden: (0, 0)</td></tr>
+        <tr><td style="text-align:left"><b>x-as</b></td><td style="text-align:left">de horizontale as</td></tr>
+        <tr><td style="text-align:left"><b>y-as</b></td><td style="text-align:left">de verticale as</td></tr>
+        <tr><td style="text-align:left"><b>coördinaten</b></td><td style="text-align:left">de twee getallen, zoals (4, −1)</td></tr>
+        <tr><td style="text-align:left"><b>x-coördinaat</b></td><td style="text-align:left">het eerste getal: links (−) of rechts (+)</td></tr>
+        <tr><td style="text-align:left"><b>y-coördinaat</b></td><td style="text-align:left">het tweede getal: omlaag (−) of omhoog (+)</td></tr>
+        <tr><td style="text-align:left"><b>roosterpunt</b></td><td style="text-align:left">beide coördinaten zijn gehele getallen</td></tr>
+      </table>
+    </div>
+      <p style="margin:12px 0 0;font-size:20px"><b>Waarom?</b> Met twee getallen wijs je elke plek precies aan: op een kaart, in een game of bij zeeslag. Bij <b>schaken</b> heet elk vakje ook zo, bijvoorbeeld e4.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ UITLEG ============ -->
+<section class="slide" data-phase="Uitleg">
+  <span class="kicker">Uitleg · de afspraak</span>
+  <h2>Een assenstelsel</h2>
+  <div class="cols l">
+    <div>
+      <div class="theory">
+        <ul>
+          <li>De horizontale lijn heet de <b>x-as</b>, de verticale lijn de <b>y-as</b>.</li>
+          <li>Ze snijden elkaar in de <b>oorsprong O</b>. Samen heet dat een <b>assenstelsel</b>.</li>
+          <li>In <b>R(2, −3)</b> heten 2 en −3 de <b>coördinaten</b>.</li>
+          <li>Het eerste getal is de <b>x-coördinaat</b>: links (−) of rechts (+).</li>
+          <li>Het tweede getal is de <b>y-coördinaat</b>: omlaag (−) of omhoog (+).</li>
+          <li>R(2, −3): vanuit O <b>2 naar rechts en 3 omlaag</b>.</li>
+          <li>Je schrijft altijd: <b>haakje openen, x, komma, y, haakje sluiten</b>.</li>
+        </ul>
+      </div>
+      <p class="small"><b>Probeer:</b> klik in het assenstelsel en zeg eerst zelf de coördinaten. Klopt het met wat eronder verschijnt?</p>
+    </div>
+    <div><div class="grid-wrap" id="g-afspraak" style="max-width:500px"></div><button class="btn ghost small" id="clrAfspraak">Wis punten</button></div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker orange">Kijk mee</span>
+  <h2>Een punt tekenen: (−3, 2)</h2>
+  <div class="cols">
+    <div>
+      <ol id="m1" class="steps big">
+        <li>“Ik zet mijn vinger op <b>O</b>.”</li>
+        <li>“Het eerste getal is −3. Min is links: <b>3 naar links</b>.”</li>
+        <li>“Het tweede getal is 2. Plus is omhoog: <b>2 omhoog</b>.”</li>
+        <li>“Daar zet ik een stip en schrijf ik de naam erbij.”</li>
+      </ol>
+      <button class="btn" id="m1b">Volgende denkstap</button>
+      <div style="margin-top:18px"><p><b>Nu jij:</b> klik in het assenstelsel op <b>(4, −3)</b>.</p><p class="feedback" id="fbM1"></p></div>
+    </div>
+    <div><div class="grid-wrap" id="g-m1" style="max-width:500px"></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker orange">Kijk mee</span>
+  <h2>Een punt aflezen: P</h2>
+  <div class="cols">
+    <div>
+      <ol id="m2" class="steps big">
+        <li>“Vanuit O ga ik langs de x-as tot recht boven of onder P: <b>4 naar links</b>. Dus x = −4.”</li>
+        <li>“Dan naar P: <b>2 omlaag</b>. Dus y = −2.”</li>
+        <li>“Ik schrijf: <b>P(−4, −2)</b>. Haakjes eromheen, eerst x, dan een komma, dan y.”</li>
+      </ol>
+      <button class="btn" id="m2b">Volgende denkstap</button>
+      <div id="nuQ" data-enterscope style="margin-top:18px"><p><b>Nu jij:</b> schrijf de coördinaten van Q op. Typ de haakjes en de komma zelf.</p>
+        <p>Q = <input class="coord" data-ans="-1,3"> <button class="btn small" id="cQ" data-enter>Controleer</button></p><p class="feedback" id="fbQ"></p></div>
+    </div>
+    <div><div class="grid-wrap" id="g-m2" style="max-width:500px"></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Uitleg</span>
+  <h2>Bijzondere punten</h2>
+  <div class="cols">
+    <div class="theory">
+      <ul>
+        <li>Op de <b>x-as</b> is de y-coördinaat 0, bijvoorbeeld (3, 0).</li>
+        <li>Op de <b>y-as</b> is de x-coördinaat 0, bijvoorbeeld (0, −2).</li>
+        <li>Een <b>roosterpunt</b> ligt op een kruising: beide coördinaten zijn gehele getallen.</li>
+        <li>T(−2, 1½) is <b>geen</b> roosterpunt.</li>
+      </ul>
+      <div class="grid-wrap" id="g-bijz" style="max-width:420px;margin-top:8px"></div>
+    </div>
+    <div id="bijzQ" data-enterscope>
+      <h3>Controlevraag</h3>
+      <p>a. (0, 4) ligt op de <select data-ans="y"><option value="">kies…</option><option value="x">x-as</option><option value="y">y-as</option></select></p>
+      <p>b. (−5, 0) ligt op de <select data-ans="x"><option value="">kies…</option><option value="x">x-as</option><option value="y">y-as</option></select></p>
+      <p>c. Is (2½, 1) een roosterpunt? <select data-ans="nee"><option value="">kies…</option><option value="ja">ja</option><option value="nee">nee</option></select></p>
+      <p>d. De oorsprong is O = <input class="coord" data-ans="0,0"></p>
+      <p><button class="btn" id="cBijz" data-enter>Controleer</button></p>
+      <p class="feedback" id="fbBijz"></p>
+      <div class="popbtns"><div class="hints"><div class="hint">Welk getal is 0: het eerste of het tweede?</div><div class="hint">Bij (0, 4) ga je 0 hokjes opzij. Waar blijf je dan?</div><div class="hint">Een roosterpunt heeft geen ½.</div></div>
+        <div class="solution">a. y-as (je gaat 0 opzij) · b. x-as (je gaat 0 omhoog) · c. nee, 2½ is geen geheel getal · d. O = (0, 0)</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker orange">Werkschema</span>
+  <h2>Een assenstelsel tekenen</h2>
+  <div class="cols r">
+    <div class="box">
+      <ol class="big">
+        <li>Kies de plaats van de <b>oorsprong</b>.</li>
+        <li>Teken de <b>x-as en de y-as</b>, met pijlpunten.</li>
+        <li>Zet de letters <b>O, x en y</b> erbij.</li>
+        <li>Zet er <b>getallen</b> bij: bij de lijnen, op gelijke afstanden.</li>
+      </ol>
+      <p style="margin-bottom:0"><b>Schrijf het werkschema over</b> in je schrift. Je hebt het de hele les nodig.</p>
+      <p class="small muted">Klik rechts stap voor stap door het voorbeeld.</p>
+    </div>
+    <div id="ws"></div>
+  </div>
+</section>
+
+<!-- ============ OEFENEN ============ -->
+<section class="slide" data-phase="Oefenen">
+  <span class="kicker green">Oefenen</span>
+  <h2>Lees af</h2>
+  <div class="tbox" id="tr1">
+    <div class="cols l">
+      <div><div class="tfig grid-wrap" style="max-width:560px"></div></div>
+      <div>
+        <p class="tq" style="margin-top:0"></p>
+        <p>P = <input class="coord"> <button class="btn small tcheck">Controleer</button></p>
+        <p class="feedback tfb"></p>
+        <p>Haal <b>5 keer op rij</b> goed: <span class="streak big tstreak">○○○○○</span></p>
+        <p><label class="small"><input type="checkbox" id="axRead"> ook punten op een as</label> &nbsp; <button class="btn ghost small tnew">Ander punt</button></p>
+        <div class="popbtns"><div class="hints"><div class="hint">Ga vanuit O eerst langs de x-as tot recht boven of onder P.</div><div class="hint">Eerst x (links/rechts), dan y (omhoog/omlaag). Let op de mintekens.</div><div class="hint">Schrijf het zo: (x, y). Haakjes eromheen en een komma ertussen.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker green">Oefenen</span>
+  <h2>In de dierentuin</h2>
+  <div class="cols r" id="zoo" data-enterscope>
+    <div><div class="grid-wrap" id="g-zoo" style="max-width:470px"></div>
+      <p class="small" style="margin:.3em 0 0">🦁 leeuw · 🐘 olifant · 🦒 giraf · 🐧 pinguïn · 🐒 aap · 🐢 schildpad · 🦓 zebra</p></div>
+    <div>
+      <p style="margin-top:0">Zeg de route vanuit O eerst hardop voor jezelf. Vul dan in.</p>
+      <p><b>a.</b> Bij (3, 2) woont de <select data-ans="olifant"><option value="">kies…</option><option>leeuw</option><option>olifant</option><option>zebra</option><option>aap</option></select></p>
+      <p><b>b.</b> Bij (−2, −3) woont de <select data-ans="giraf"><option value="">kies…</option><option>pinguïn</option><option>giraf</option><option>schildpad</option><option>zebra</option></select></p>
+      <p><b>c.</b> Pinguïn 🐧 = <input class="coord" data-ans="4,-2"></p>
+      <p><b>d.</b> Leeuw 🦁 = <input class="coord" data-ans="-4,3"></p>
+      <p><b>e.</b> Zebra 🦓 = <input class="coord" data-ans="1,-1"></p>
+      <p><b>f.</b> Op de y-as woont de <select data-ans="aap"><option value="">kies…</option><option>schildpad</option><option>aap</option><option>zebra</option><option>leeuw</option></select></p>
+      <p><b>g.</b> Schildpad 🐢 = <input class="coord" data-ans="-3,0"></p>
+      <p><button class="btn" id="czoo" data-enter>Controleer</button> <span class="feedback" id="fbzoo"></span></p>
+      <div class="popbtns"><div class="hints"><div class="hint">Begin altijd met je vinger op O. Eerst opzij (x), dan op of neer (y).</div><div class="hint">Links van O en onder O krijg je een minteken.</div><div class="hint">Op de x-as ga je niet omhoog en niet omlaag: de y-coördinaat is 0.</div></div>
+        <div class="solution">a. olifant · b. giraf · c. (4, −2) · d. (−4, 3) · e. (1, −1) · f. aap, die staat bij (0, 3) · g. (−3, 0)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IN JE SCHRIFT ============ -->
+<section class="slide" data-phase="In je schrift">
+  <span class="kicker orange">In je schrift</span>
+  <h2>Teken een huis in een assenstelsel</h2>
+  <div class="cols l">
+    <div class="schrift">
+      <ol>
+        <li>Teken met het werkschema een assenstelsel. De x-as loopt van −5 tot en met 5, de y-as van −4 tot en met 7.</li>
+        <li>De muren: verbind <b>A</b>(−4, −3), <b>B</b>(4, −3), <b>C</b>(4, 2), <b>D</b>(−4, 2) en terug naar <b>A</b>.</li>
+        <li>Het dak: verbind <b>D</b>(−4, 2), <b>E</b>(0, 6) en <b>C</b>(4, 2).</li>
+        <li>De deur: verbind <b>F</b>(−1, −3), <b>G</b>(−1, 0), <b>H</b>(1, 0) en <b>K</b>(1, −3).</li>
+        <li>De schoorsteen: verbind <b>L</b>(2, 4), <b>M</b>(2, 5½), <b>N</b>(3, 5½) en <b>P</b>(3, 3).</li>
+      </ol>
+      <div class="popbtns"><div class="hints"><div class="hint">Je hebt 10 hokjes in de breedte en 11 in de hoogte nodig. Zet O 5 hokjes van links en 4 hokjes van onder.</div><div class="hint">Zet bij elk punt eerst je potlood op O. Bij A: 4 naar links, 3 omlaag.</div><div class="hint">5½ ligt precies midden tussen 5 en 6: zet M en N op de helft van een hokje.</div></div></div>
+    </div>
+    <div class="box">
+      <h3 style="margin-top:0">Werkschema</h3>
+      <ol><li>Oorsprong kiezen</li><li>x-as en y-as tekenen</li><li>O, x en y erbij</li><li>Getallen erbij</li></ol>
+      <p class="small muted" style="margin-bottom:0">Klaar? Ga naar de volgende dia en controleer je tekening.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Controleer je tekening</span>
+  <h2>Klopt alles?</h2>
+  <div class="cols">
+    <div>
+      <p class="small muted" style="margin-top:0">Vink alleen aan wat écht klopt in jouw schrift. Daarna kun je je tekening vergelijken met het voorbeeld.</p>
+      <div id="chk1"></div>
+      <p><button class="btn ghost" id="cmpBtn" disabled title="Vink eerst alles af">Toon de voorbeeldtekening</button></p>
+    </div>
+    <div><div class="grid-wrap" id="g-huis" style="max-width:430px"></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Vragen bij je tekening</span>
+  <h2>Kijk naar je huis</h2>
+  <div class="cols">
+    <div id="q1" data-enterscope>
+      <p style="margin-top:0"><b>a.</b> Welk punt ligt op de y-as? <select data-ans="E"><option value="">kies…</option><option>D</option><option>E</option><option>G</option><option>L</option></select></p>
+      <p><b>b.</b> Welke punten zijn geen roosterpunt? <select data-ans="MN"><option value="">kies…</option><option value="LM">L en M</option><option value="MN">M en N</option><option value="NP">N en P</option></select></p>
+      <p><b>c.</b> Welke punten hebben dezelfde y-coördinaat als A? <select data-ans="BFK"><option value="">kies…</option><option value="BC">B en C</option><option value="BFK">B, F en K</option><option value="GH">G en H</option></select></p>
+      <p><b>d.</b> Het punt midden onder de deur, tussen F en K, is <input class="coord" data-ans="0,-3"></p>
+      <p><b>e.</b> De muur AB is <input class="num" data-ans="8"> hokjes lang.</p>
+      <p><button class="btn" id="cq1" data-enter>Controleer</button></p>
+      <p class="feedback" id="fbq1"></p>
+      <div class="popbtns"><div class="hints"><div class="hint">Op de y-as is de x-coördinaat 0.</div><div class="hint">Een roosterpunt heeft twee gehele getallen. Zoek de ½.</div><div class="hint">A heeft y-coördinaat −3. Welke punten nog meer?</div><div class="hint">e: van −4 naar 4 tellen: eerst tot 0, dan verder.</div></div>
+        <div class="solution">a. E(0, 6) · b. M en N (5½) · c. B, F en K · d. (0, −3) · e. van −4 tot 0 is 4, van 0 tot 4 is 4: samen 8 hokjes</div></div>
+    </div>
+    <div class="box">
+      <h3 style="margin-top:0">Klaar? Zo ga je verder</h3>
+      <p style="border-left:5px solid var(--brand2);padding-left:10px"><b>Oefenen op niveau</b> (dia 14): kies Basis, Plus of Extra. Bij elke opgave krijg je hints, en na een poging de uitwerking.</p>
+      <p style="border-left:5px solid var(--ok);padding-left:10px"><b>Eindeloos oefenen</b> (dia 15): steeds nieuwe vragen. Haal 5 op rij.</p>
+      <p><button class="btn small" data-goto="14">Naar oefenen op niveau →</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OEFENEN OP NIVEAU ============ -->
+<section class="slide" data-phase="Oefenen op niveau">
+  <span class="kicker green">Oefenen op niveau</span>
+  <h2>Kies je niveau</h2>
+  <div id="lv"></div>
+</section>
+
+<section class="slide">
+  <span class="kicker green">Eindeloos oefenen</span>
+  <h2>Steeds een nieuwe vraag</h2>
+  <div class="tbox" id="tr2">
+    <div class="cols l">
+      <div><div class="tfig grid-wrap" style="max-width:520px"></div></div>
+      <div>
+        <p class="tq" style="margin-top:0"></p>
+        <p><span class="tlab"></span> <input class="coord"> <button class="btn small tcheck">Controleer</button></p>
+        <p class="feedback tfb"></p>
+        <p>Op rij: <span class="streak big tstreak">○○○○○</span></p>
+        <p class="small muted tscore"></p>
+        <p><button class="btn ghost small tnew">Andere vraag</button></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AFSLUITING ============ -->
+<section class="slide" data-phase="Afsluiting">
+  <span class="kicker orange">Exit ticket</span>
+  <h2>Laat zien wat je kunt</h2>
+  <div class="cols r" id="exit" data-enterscope>
+    <div>
+      <p style="margin-top:0"><b>1.</b> Lees af. &nbsp; P = <input class="coord" data-ans="3,2"> &nbsp; Q = <input class="coord" data-ans="-4,-1"></p>
+      <div class="grid-wrap" id="g-exit" style="max-width:380px"></div>
+      <p><b>2.</b> 3 hokjes onder (−2, 1) ligt <input class="coord" data-ans="-2,-2"></p>
+      <p><b>3.</b> (0, −4) ligt op de <select data-ans="y"><option value="">kies…</option><option value="x">x-as</option><option value="y">y-as</option><option value="geen">geen van beide</option></select></p>
+    </div>
+    <div>
+      <p style="margin-top:0"><b>4.</b> Klik op het punt <b>(−4, 2)</b>.</p>
+      <div class="grid-wrap" id="g-exit2" style="max-width:380px"></div>
+      <p><button class="btn" id="cExit" data-enter>Controleer</button> <span class="feedback" id="fbExit"></span></p>
+      <p class="small" id="exitAdvice"></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Terug naar het leerdoel</span>
+  <h2>Hoe ver ben je?</h2>
+  <div class="cols">
+    <div class="box" style="border-left:6px solid var(--brand2)">
+      <p class="big" style="margin-top:0">“Ik kan een assenstelsel tekenen, en punten tekenen en aflezen.”</p>
+      <div class="qbtns" id="ldc">
+        <button data-msg="Mooi! Maak de Extra-opgaven op dia 14 en ga daarna door naar les 2.">Ja</button>
+        <button data-msg="Bijna. Maak Basis en Plus op dia 14 en oefen op dia 15 tot je 5 op rij hebt.">Bijna</button>
+        <button data-msg="Nog niet. Kijk dia 4 t/m 8 nog eens rustig door, maak daarna Basis op dia 14. Vraag je docent om hulp als het blijft haperen.">Nog niet</button>
+      </div>
+      <p class="feedback good" id="ldcMsg"></p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Reflectie</h3>
+      <p style="margin:.2em 0">Maak de zinnen af. Typ op de plek van de puntjes.</p>
+      <textarea class="reflect" style="min-height:130px">Het eerste getal vertelt … , het tweede getal vertelt … . Bij het tekenen van een assenstelsel let ik op: …</textarea>
+      <p style="margin:.3em 0"><button class="btn small reflectchk">Klaar</button> <span class="feedback reflectfb"></span></p>
+      <p><b>Volgende les:</b> figuren in een assenstelsel, roosterpunten tellen en regelmaat.</p>
+      <p class="nextles"></p>
+    </div>
+  </div>
+</section>
+</div>
+<footer class="dk-bot"><button class="nav" id="prevS">← Vorige</button><div class="pills"></div><span class="count"></span><button class="fs" id="fsBtn" title="Volledig scherm">⛶</button><button class="nav" id="nextS">Volgende →</button></footer>
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+function fmt(v) {
+  const neg = v < 0, a = Math.abs(v);
+  let s;
+  if (Number.isInteger(a)) s = String(a);
+  else if (Math.abs(a * 2 - Math.round(a * 2)) < 1e-9) s = (Math.floor(a) ? Math.floor(a) : '') + '½';
+  else s = String(Math.round(a * 100) / 100).replace('.', ',');
+  return (neg ? '−' : '') + s;
+}
+function pt(x, y) { return `(${fmt(x)}, ${fmt(y)})`; }
+
+function parseNum(raw) {
+  if (raw == null) return NaN;
+  let s = String(raw).trim().replace(/[−–—]/g, '-').replace(/\s+/g, ' ');
+  if (!s) return NaN;
+  let neg = false;
+  if (s[0] === '-') { neg = true; s = s.slice(1).trim(); }
+  let v;
+  let m;
+  if ((m = s.match(/^(\d+)?\s*½$/))) v = (m[1] ? +m[1] : 0) + 0.5;
+  else if ((m = s.match(/^(\d+)\s+(\d+)\/(\d+)$/))) v = +m[1] + (+m[2] / +m[3]);
+  else if ((m = s.match(/^(\d+)\/(\d+)$/))) v = +m[1] / +m[2];
+  else v = parseFloat(s.replace(',', '.'));
+  if (!/^[\d.,\/½ ]+$/.test(s)) return NaN;
+  return neg ? -v : v;
+}
+
+/* ---------- assenstelsel ---------- */
+function drawGrid(container, opts) {
+  const o = Object.assign({
+    xmin: -5, xmax: 5, ymin: -5, ymax: 5, size: 40, numbers: true, axes: true,
+    points: [], segments: [], polygons: [], interactive: false, snap: 1,
+    quadrants: false, onPick: null, readout: true, step: 1, markers: []
+  }, opts);
+  const pad = 30;
+  const W = (o.xmax - o.xmin) * o.size, H = (o.ymax - o.ymin) * o.size;
+  const X = x => pad + (x - o.xmin) * o.size, Y = y => pad + (o.ymax - y) * o.size;
+  const has0x = o.xmin <= 0 && o.xmax >= 0, has0y = o.ymin <= 0 && o.ymax >= 0;
+  let s = `<svg class="grid-svg" viewBox="0 0 ${W + 2 * pad} ${H + 2 * pad}" xmlns="http://www.w3.org/2000/svg">`;
+  s += `<defs><marker id="arr${container.id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2433"/></marker></defs>`;
+  if (o.quadrants && has0x && has0y) {
+    const q = [
+      { x1: 0, x2: o.xmax, y1: o.ymax, y2: 0, c: 'var(--q1)', n: 'I' },
+      { x1: o.xmin, x2: 0, y1: o.ymax, y2: 0, c: 'var(--q2)', n: 'II' },
+      { x1: o.xmin, x2: 0, y1: 0, y2: o.ymin, c: 'var(--q3)', n: 'III' },
+      { x1: 0, x2: o.xmax, y1: 0, y2: o.ymin, c: 'var(--q4)', n: 'IV' }];
+    q.forEach(r => {
+      s += `<rect x="${X(r.x1)}" y="${Y(r.y1)}" width="${X(r.x2) - X(r.x1)}" height="${Y(r.y2) - Y(r.y1)}" fill="${r.c}"/>`;
+      s += `<text x="${(X(r.x1) + X(r.x2)) / 2}" y="${(Y(r.y1) + Y(r.y2)) / 2 + 12}" text-anchor="middle" font-size="34" font-weight="800" fill="rgba(29,36,51,.28)" font-family="Georgia,serif">${r.n}</text>`;
+    });
+  }
+  for (let x = Math.ceil(o.xmin); x <= o.xmax; x++)
+    s += `<line x1="${X(x)}" y1="${Y(o.ymax)}" x2="${X(x)}" y2="${Y(o.ymin)}" stroke="#9ec9ea" stroke-width="1"/>`;
+  for (let y = Math.ceil(o.ymin); y <= o.ymax; y++)
+    s += `<line x1="${X(o.xmin)}" y1="${Y(y)}" x2="${X(o.xmax)}" y2="${Y(y)}" stroke="#9ec9ea" stroke-width="1"/>`;
+  if (o.axes && has0x && has0y) {
+    s += `<line x1="${X(o.xmin) - 8}" y1="${Y(0)}" x2="${X(o.xmax) + 14}" y2="${Y(0)}" stroke="#1d2433" stroke-width="2.2" marker-end="url(#arr${container.id})"/>`;
+    s += `<line x1="${X(0)}" y1="${Y(o.ymin) + 8}" x2="${X(0)}" y2="${Y(o.ymax) - 14}" stroke="#1d2433" stroke-width="2.2" marker-end="url(#arr${container.id})"/>`;
+    if (o.labels !== false) {
+    s += `<text x="${X(o.xmax) + 14}" y="${Y(0) - 8}" font-size="17" font-style="italic" font-family="Georgia,serif">x</text>`;
+    s += `<text x="${X(0) + 8}" y="${Y(o.ymax) - 10}" font-size="17" font-style="italic" font-family="Georgia,serif">y</text>`;
+    s += `<text x="${X(0) - 6}" y="${Y(0) + 18}" text-anchor="end" font-size="15" font-style="italic" font-family="Georgia,serif">O</text>`;
+    }
+    if (o.numbers) {
+      for (let x = Math.ceil(o.xmin); x <= o.xmax; x += o.step) if (x !== 0)
+        s += `<text x="${X(x)}" y="${Y(0) + 18}" text-anchor="middle" font-size="14" fill="#1d2433">${fmt(x)}</text>`;
+      for (let y = Math.ceil(o.ymin); y <= o.ymax; y += o.step) if (y !== 0)
+        s += `<text x="${X(0) - 6}" y="${Y(y) + 5}" text-anchor="end" font-size="14" fill="#1d2433">${fmt(y)}</text>`;
+    }
+  }
+  o.polygons.forEach(p => {
+    s += `<polygon points="${p.pts.map(q => X(q[0]) + ',' + Y(q[1])).join(' ')}" fill="${p.fill || 'rgba(228,87,46,.15)'}" stroke="${p.color || '#e4572e'}" stroke-width="2.5"/>`;
+  });
+  o.segments.forEach(g => {
+    s += `<line x1="${X(g.from[0])}" y1="${Y(g.from[1])}" x2="${X(g.to[0])}" y2="${Y(g.to[1])}" stroke="${g.color || '#e4572e'}" stroke-width="${g.w || 2.5}" ${g.dash ? 'stroke-dasharray="6 5"' : ''} ${g.arrow ? `marker-end="url(#arr${container.id})"` : ''}/>`;
+  });
+  o.markers.forEach(m => {
+    s += `<text x="${X(m.x)}" y="${Y(m.y) + 10}" text-anchor="middle" font-size="${m.size || 30}" font-weight="900" fill="${m.color || '#e4572e'}">${m.t}</text>`;
+  });
+  o.points.forEach(p => {
+    s += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="5.5" fill="${p.color || '#e4572e'}" stroke="#fff" stroke-width="1.5"/>`;
+    if (p.label) {
+      const dx = p.dx ?? 9, dy = p.dy ?? -9;
+      s += `<text x="${X(p.x) + dx}" y="${Y(p.y) + dy}" font-size="17" font-weight="800" font-style="italic" font-family="Georgia,serif" fill="#1d2433" paint-order="stroke" stroke="#fff" stroke-width="4">${p.label}</text>`;
+    }
+  });
+  s += `<g class="userpts"></g><g class="ghost" style="display:none"><circle r="7" fill="none" stroke="#2a7fbf" stroke-width="2.5"/><text font-size="15" font-weight="800" fill="#1f4e8c" paint-order="stroke" stroke="#fff" stroke-width="4"></text></g>`;
+  if (o.interactive) s += `<rect class="hit" x="${X(o.xmin)}" y="${Y(o.ymax)}" width="${W}" height="${H}" fill="transparent" style="cursor:crosshair"/>`;
+  s += `</svg>`;
+  container.innerHTML = s + (o.interactive && o.readout ? `<div class="grid-read" aria-live="polite"></div>` : '');
+  if (!o.interactive) return;
+  const svg = $('svg', container), ghost = $('.ghost', svg), gc = $('circle', ghost), gt = $('text', ghost), read = $('.grid-read', container);
+  const toData = ev => {
+    const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+    const sx = (ev.clientX - r.left) * vb.width / r.width, sy = (ev.clientY - r.top) * vb.height / r.height;
+    let x = o.xmin + (sx - pad) / o.size, y = o.ymax - (sy - pad) / o.size;
+    x = Math.round(x / o.snap) * o.snap; y = Math.round(y / o.snap) * o.snap;
+    x = Math.max(o.xmin, Math.min(o.xmax, x)); y = Math.max(o.ymin, Math.min(o.ymax, y));
+    return [x, y];
+  };
+  svg.addEventListener('pointermove', ev => {
+    const [x, y] = toData(ev);
+    ghost.style.display = '';
+    gc.setAttribute('cx', X(x)); gc.setAttribute('cy', Y(y));
+    gt.setAttribute('x', X(x) + 10); gt.setAttribute('y', Y(y) - 10); gt.textContent = pt(x, y);
+  });
+  svg.addEventListener('pointerleave', () => ghost.style.display = 'none');
+  svg.addEventListener('click', ev => {
+    const [x, y] = toData(ev);
+    if (o.onPick) { o.onPick(x, y, { svg, X, Y, read, mark: (c) => mark(x, y, c) }); return; }
+    mark(x, y);
+    if (read) read.textContent = 'Je klikte op ' + pt(x, y) + (o.describe ? ' — ' + o.describe(x, y) : '');
+  });
+  function mark(x, y, color) {
+    const g = $('.userpts', svg);
+    const ns = 'http://www.w3.org/2000/svg';
+    const c = document.createElementNS(ns, 'circle');
+    c.setAttribute('cx', X(x)); c.setAttribute('cy', Y(y)); c.setAttribute('r', 6);
+    c.setAttribute('fill', color || '#2a7fbf'); c.setAttribute('stroke', '#fff'); c.setAttribute('stroke-width', 1.5);
+    const t = document.createElementNS(ns, 'text');
+    t.setAttribute('x', X(x) + 9); t.setAttribute('y', Y(y) + 20); t.setAttribute('font-size', 14); t.setAttribute('font-weight', 700);
+    t.setAttribute('fill', '#1f4e8c'); t.setAttribute('paint-order', 'stroke'); t.setAttribute('stroke', '#fff'); t.setAttribute('stroke-width', 4);
+    t.textContent = pt(x, y);
+    g.appendChild(c); g.appendChild(t);
+  }
+  container.clearPoints = () => { $('.userpts', svg).innerHTML = ''; if (read) read.textContent = ''; };
+}
+
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+/* ---------- werkschema stap voor stap ---------- */
+function werkschema(host, opts) {
+  const o = Object.assign({ xmin: -5, xmax: 5, ymin: -4, ymax: 4 }, opts || {});
+  const steps = [
+    'Begin met roosterpapier: hokjes van 1 bij 1 cm.',
+    '<b>Stap 1 · Kies de plaats van de oorsprong.</b> Tel eerst hoeveel hokjes je links, rechts, boven en onder nodig hebt. Zet O op een kruising van twee roosterlijnen.',
+    '<b>Stap 2 · Teken de x-as en de y-as</b> met je geodriehoek, door O, met een pijlpunt aan het eind.',
+    '<b>Stap 3 · Zet de letters O, x en y erbij.</b> O linksonder bij de oorsprong, x rechts bij de pijlpunt van de x-as, y bovenaan bij de y-as.',
+    '<b>Stap 4 · Zet er getallen bij.</b> Bij de roosterlijnen (niet in de hokjes), op gelijke afstanden. Rechts en boven positief, links en onder negatief.'
+  ];
+  host.innerHTML = `<div class="grid-wrap ws-grid"></div><p class="ws-text"></p>
+    <p><button class="btn ghost small ws-prev">← Vorige</button> <button class="btn small ws-next">Volgende stap →</button> <span class="small muted ws-count"></span></p>`;
+  let k = 0;
+  const g = $('.ws-grid', host);
+  function show() {
+    const base = Object.assign({}, o, { axes: k >= 2, labels: k >= 3, numbers: k >= 4, points: k === 1 ? [{ x: 0, y: 0, color: '#1f4e8c' }] : [] });
+    drawGrid(g, base);
+    $('.ws-text', host).innerHTML = steps[k];
+    $('.ws-count', host).textContent = `stap ${k} van 4`;
+    $('.ws-prev', host).disabled = k === 0;
+    $('.ws-next', host).disabled = k === 4;
+  }
+  $('.ws-prev', host).onclick = () => { k = Math.max(0, k - 1); show(); };
+  $('.ws-next', host).onclick = () => { k = Math.min(4, k + 1); show(); };
+  show();
+}
+
+/* ---------- zoek de fouten in een verkeerd getekend assenstelsel ---------- */
+function foutenZoeker(host) {
+  const size = 34, pad = 26, W = 10 * size, H = 8 * size;
+  const X = x => pad + (x + 5) * size, Y = y => pad + (4 - y) * size;
+  let s = `<svg class="grid-svg" viewBox="0 0 ${W + 2 * pad} ${H + 2 * pad}">`;
+  for (let x = -5; x <= 5; x++) s += `<line x1="${X(x)}" y1="${Y(4)}" x2="${X(x)}" y2="${Y(-4)}" stroke="#9ec9ea"/>`;
+  for (let y = -4; y <= 4; y++) s += `<line x1="${X(-5)}" y1="${Y(y)}" x2="${X(5)}" y2="${Y(y)}" stroke="#9ec9ea"/>`;
+  s += `<defs><marker id="fz" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2433"/></marker></defs>`;
+  s += `<line x1="${X(-5) - 6}" y1="${Y(0)}" x2="${X(5) + 12}" y2="${Y(0)}" stroke="#1d2433" stroke-width="2.2" marker-end="url(#fz)"/>`;
+  s += `<line x1="${X(0)}" y1="${Y(-4) + 6}" x2="${X(0)}" y2="${Y(4) - 12}" stroke="#1d2433" stroke-width="2.2" marker-end="url(#fz)"/>`;
+  s += `<text x="${X(5) + 10}" y="${Y(0) - 8}" font-size="17" font-style="italic" font-family="Georgia,serif">x</text>`;
+  s += `<text x="${X(0) + 8}" y="${Y(4) - 8}" font-size="17" font-style="italic" font-family="Georgia,serif">y</text>`;
+  // fout 1: getallen op de x-as in het midden van de hokjes; fout 2: de 4 ontbreekt (5 staat waar 4 hoort)
+  const xl = [-5, -4, -3, -2, -1, 1, 2, 3, 5];
+  [-5, -4, -3, -2, -1, 0, 1, 2, 3].forEach((c, i) => { s += `<text x="${X(c) + size / 2}" y="${Y(0) + 18}" text-anchor="middle" font-size="13">${fmt(xl[i])}</text>`; });
+  // fout 3: negatieve getallen boven op de y-as
+  for (let y = -4; y <= 4; y++) if (y) s += `<text x="${X(0) - 6}" y="${Y(y) + 5}" text-anchor="end" font-size="13">${fmt(-y)}</text>`;
+  // fout 4: geen O
+  s += `</svg>`;
+  const items = [
+    ['De letter O ontbreekt bij de oorsprong.', true],
+    ['De getallen op de x-as staan in de hokjes in plaats van bij de roosterlijnen.', true],
+    ['Op de y-as staan de negatieve getallen boven.', true],
+    ['Op de x-as ontbreekt een getal: de stappen zijn niet gelijk.', true],
+    ['De assen hebben geen pijlpunten.', false],
+    ['De letters x en y ontbreken.', false]
+  ];
+  host.innerHTML = `<div class="grid-wrap" style="max-width:440px">${s}</div>
+    <p>Vink <b>alle</b> fouten aan die je ziet.</p>
+    <div class="fz-list">${items.map((it, i) => `<label class="chk"><input type="checkbox" data-i="${i}"> ${it[0]}</label>`).join('')}</div>
+    <p><button class="btn small fz-check">Controleer</button></p><p class="feedback fz-fb"></p>`;
+  $('.fz-check', host).onclick = () => {
+    let goed = 0, fout = 0;
+    $$('input', host).forEach(c => {
+      const truth = items[+c.dataset.i][1];
+      c.parentElement.classList.remove('good', 'bad');
+      if (c.checked && truth) { goed++; c.parentElement.classList.add('good'); }
+      if (c.checked && !truth) { fout++; c.parentElement.classList.add('bad'); }
+    });
+    const fb = $('.fz-fb', host);
+    if (goed === 4 && fout === 0) { fb.className = 'feedback fz-fb good'; fb.textContent = 'Alle vier de fouten gevonden! Let in je eigen tekening op precies deze dingen.'; }
+    else { fb.className = 'feedback fz-fb bad'; fb.textContent = `${goed} van de 4 fouten gevonden` + (fout ? `, en ${fout} keer iets aangevinkt dat wel goed is.` : '.') + ' Kijk nog eens naar O, de plek van de getallen en de volgorde op de assen.'; }
+  };
+}
+
+/* ---------- afvinklijst voor de eigen tekening ---------- */
+function checklist(host, items, onAll) {
+  host.innerHTML = items.map((t, i) => `<label class="chk"><input type="checkbox"> ${t}</label>`).join('');
+  const boxes = $$('input', host);
+  boxes.forEach(b => b.onchange = () => { if (boxes.every(x => x.checked)) onAll && onAll(); });
+}
+/* meerkeuze: <div class="mc" data-fb="id"><button data-ok data-why="...">..</button> */
+function initMC(root) {
+  $$('.mc', root).forEach(mc => {
+    const fb = document.getElementById(mc.dataset.fb);
+    $$('button', mc).forEach(b => b.onclick = () => {
+      $$('button', mc).forEach(x => x.classList.remove('good', 'bad'));
+      const ok = b.hasAttribute('data-ok');
+      b.classList.add(ok ? 'good' : 'bad');
+      if (fb) { fb.className = 'feedback ' + (ok ? 'good' : 'bad'); fb.innerHTML = b.dataset.why || (ok ? 'Goed!' : 'Nog niet. Probeer opnieuw.'); }
+    });
+  });
+}
+
+/* klik-opdracht met foutanalyse */
+function clickTask(el, target, opts, fbEl, onOk) {
+  const [tx, ty] = target;
+  drawGrid(el, Object.assign({ xmin: -5, xmax: 5, ymin: -4, ymax: 4, interactive: true, readout: false }, opts, {
+    onPick: (x, y, h) => {
+      if (x === tx && y === ty) {
+        h.mark('#1e8a4c');
+        fbEl.className = 'feedback good';
+        fbEl.textContent = 'Goed! ' + pt(x, y) + ' ✔';
+        onOk && onOk();
+        return;
+      }
+      h.mark('#e4572e');
+      let why = 'Je klikte op ' + pt(x, y) + '. ';
+      if (x === ty && y === tx) why += 'Je hebt de getallen omgedraaid. Eerst het eerste getal: naar links of rechts. Dan pas omhoog of omlaag.';
+      else if (x === -tx && y === ty) why += 'Kijk naar het teken van het eerste getal: min is naar links, plus is naar rechts.';
+      else if (x === tx && y === -ty) why += 'Kijk naar het teken van het tweede getal: min is omlaag, plus is omhoog.';
+      else if (Math.abs(x - tx) === 1 && y === ty || Math.abs(y - ty) === 1 && x === tx) why += 'Bijna! Tel opnieuw vanaf O, en zet je vinger op O voordat je begint.';
+      else why += 'Begin in O. Ga eerst ' + fmt(Math.abs(tx)) + (tx < 0 ? ' naar links' : ' naar rechts') + ', dan ' + fmt(Math.abs(ty)) + (ty < 0 ? ' omlaag.' : ' omhoog.');
+      fbEl.className = 'feedback bad';
+      fbEl.textContent = why;
+    }
+  }));
+}
+
+function on(sel, ev, fn) { const e = typeof sel === 'string' ? $(sel) : sel; if (e) e.addEventListener(ev, fn); return e; }
+
+function showPop(slide, kind, title, html, footer) {
+  const p = $('.pop', slide);
+  p.className = 'pop show ' + kind;
+  p.innerHTML = `<div class="poph"><span>${title}</span><button class="x" aria-label="Sluiten">✕</button></div><div class="popbody">${html}</div>${footer ? `<div class="popfoot">${footer}</div>` : ''}`;
+  $('.x', p).onclick = () => p.classList.remove('show');
+  return p;
+}
+
+/* ---------- H3: grafieken, tabellen en formules ---------- */
+function rnd(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+const dots5 = n => '●'.repeat(Math.min(n, 5)) + '○'.repeat(Math.max(0, 5 - n));
+const nl = v => String(Math.round(v * 1000) / 1000).replace('.', ',').replace('-', '−');
+function stepper(olSel, btnSel, onStep) {
+  const lis = $$(olSel + ' li'); lis.forEach(li => li.style.visibility = 'hidden');
+  let k = 0;
+  on(btnSel, 'click', () => { if (k < lis.length) { lis[k].style.visibility = 'visible'; k++; onStep && onStep(k); } if (k >= lis.length) $(btnSel).disabled = true; });
+  onStep && onStep(0);
+}
+function pickOne(host, msgEl) { $$('button', host).forEach(b => b.onclick = () => { $$('button', host).forEach(x => x.classList.remove('good')); b.classList.add('good'); msgEl.textContent = b.dataset.msg; }); }
+
+/* vloeiende kromme door punten (Catmull-Rom) */
+function smoothPath(P) {
+  if (P.length < 3) return 'M' + P.map(p => p.join(',')).join(' L');
+  let d = `M${P[0][0]},${P[0][1]}`;
+  for (let i = 0; i < P.length - 1; i++) {
+    const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${p2[0]},${p2[1]}`;
+  }
+  return d;
+}
+
+/* grafiek in het eerste kwadrant (of met negatieve waarden), met titel, assen en eenheden
+   o.x / o.y: {min, max, step, every (getal bij elke n-de lijn), lab (tekst bij as), fmt}
+   o.series: [{pts:[[x,y]], color, smooth, dots, w, dash, name}] */
+function chart(el, o) {
+  const x = o.x, y = o.y, W = o.w || 520, H = o.h || 320;
+  const L = 62, T = o.title ? 46 : 22, R = 30, B = 46;
+  const X = v => L + (v - x.min) / (x.max - x.min) * W, Y = v => T + (y.max - v) / (y.max - y.min) * H;
+  const fx = x.fmt || nl, fy = y.fmt || nl;
+  let s = `<svg class="grid-svg" viewBox="0 0 ${L + W + R} ${T + H + B}" xmlns="http://www.w3.org/2000/svg" style="background:#fff">`;
+  if (o.title) s += `<text x="${L - 50}" y="16" font-size="14" font-weight="700" letter-spacing=".05em" fill="#5b6476">${o.title}</text>`;
+  if (y.lab) s += `<text x="${L - 50}" y="${T - 8}" font-size="13" fill="#5b6476">${y.lab}</text>`;
+  if (x.lab) s += `<text x="${L + W}" y="${T + H + 40}" text-anchor="end" font-size="13" fill="#5b6476">${x.lab}</text>`;
+  if (o.grid !== false) {
+    for (let v = x.min, i = 0; v <= x.max + 1e-9; v += x.step, i++) s += `<line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${T + H}" stroke="#9ec9ea" stroke-width="1"/>`;
+    for (let v = y.min, i = 0; v <= y.max + 1e-9; v += y.step, i++) s += `<line x1="${L}" y1="${Y(v)}" x2="${L + W}" y2="${Y(v)}" stroke="#9ec9ea" stroke-width="1"/>`;
+  }
+  const y0 = (y.min <= 0 && y.max >= 0) ? Y(0) : T + H, x0 = (x.min <= 0 && x.max >= 0) ? X(0) : L;
+  s += `<line x1="${L}" y1="${y0}" x2="${L + W + 12}" y2="${y0}" stroke="#1d2433" stroke-width="2"/><path d="M${L + W + 14},${y0} l-9,-5 v10z" fill="#1d2433"/>`;
+  s += `<line x1="${x0}" y1="${T + H}" x2="${x0}" y2="${T - 12}" stroke="#1d2433" stroke-width="2"/><path d="M${x0},${T - 14} l-5,9 h10z" fill="#1d2433"/>`;
+  if (o.breakY) s += `<path d="M${x0 - 7},${T + H - 10} l14,-6 l-14,-6 l14,-6" fill="none" stroke="#1d2433" stroke-width="2"/>`;
+  if (o.numbers !== false) {
+    const ex = x.every || 1, ey = y.every || 1;
+    for (let v = x.min, i = 0; v <= x.max + 1e-9; v += x.step, i++) if (!x.hide && i % ex === 0 && (Math.abs(v) > 1e-9 || o.zeroX)) s += `<text x="${X(v)}" y="${T + H + 20}" text-anchor="middle" font-size="14">${fx(v)}</text>`;
+    for (let v = y.min, i = 0; v <= y.max + 1e-9; v += y.step, i++) if (!y.hide && i % ey === 0 && (Math.abs(v) > 1e-9 || o.zeroY)) s += `<text x="${x0 - 7}" y="${Y(v) + 5}" text-anchor="end" font-size="14">${fy(v)}</text>`;
+  }
+  if (x.min <= 0 && y.min <= 0 && o.noO !== true) s += `<text x="${x0 - 7}" y="${y0 + 18}" text-anchor="end" font-size="14" font-style="italic" font-family="Georgia,serif">O</text>`;
+  (o.series || []).forEach(se => {
+    const P = se.pts.map(p => [X(p[0]), Y(p[1])]);
+    if (P.length > 1 && se.w !== 0) s += `<path d="${se.smooth ? smoothPath(P) : 'M' + P.map(p => p.join(',')).join(' L')}" fill="none" stroke="${se.color || '#e4572e'}" stroke-width="${se.w ?? 3}" ${se.dash ? 'stroke-dasharray="7 6"' : ''} stroke-linejoin="round" stroke-linecap="round"/>`;
+    if (se.dots) P.forEach(p => s += `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${se.color || '#e4572e'}" stroke="#fff" stroke-width="1.5"/>`);
+    if (se.name) { const q = se.nameAt || se.pts[se.pts.length - 1]; s += `<text x="${X(q[0]) + 6}" y="${Y(q[1]) - 8}" font-size="15" font-weight="700" fill="${se.color || '#e4572e'}" paint-order="stroke" stroke="#fff" stroke-width="4">${se.name}</text>`; }
+  });
+  (o.labels || []).forEach(l => s += `<text x="${X(l[0])}" y="${Y(l[1])}" font-size="${l[3] || 17}" font-weight="800" font-style="italic" font-family="Georgia,serif" fill="#1f4e8c" paint-order="stroke" stroke="#fff" stroke-width="4">${l[2]}</text>`);
+  s += `<g class="userpts"></g><g class="guide"></g>`;
+  if (o.read || o.onPick) s += `<rect class="hit" x="${L}" y="${T}" width="${W}" height="${H}" fill="transparent" style="cursor:crosshair"/>`;
+  s += `</svg>`;
+  el.innerHTML = s + (o.read ? '<div class="grid-read" aria-live="polite"></div>' : '');
+  const svg = $('svg', el);
+  const api = { X, Y, svg, o };
+  const toData = ev => {
+    const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+    const sx = (ev.clientX - r.left) * vb.width / r.width, sy = (ev.clientY - r.top) * vb.height / r.height;
+    let vx = x.min + (sx - L) / W * (x.max - x.min), vy = y.max - (sy - T) / H * (y.max - y.min);
+    const snx = o.snapX || x.step, sny = o.snapY || y.step;
+    vx = Math.round((vx - x.min) / snx) * snx + x.min; vy = Math.round((vy - y.min) / sny) * sny + y.min;
+    return [Math.max(x.min, Math.min(x.max, +vx.toFixed(4))), Math.max(y.min, Math.min(y.max, +vy.toFixed(4)))];
+  };
+  const guide = $('.guide', svg);
+  if (o.read) {
+    const rd = $('.grid-read', el);
+    const showAt = (vx, vy) => {
+      guide.innerHTML = `<line x1="${X(vx)}" y1="${y0}" x2="${X(vx)}" y2="${Y(vy)}" stroke="#2a7fbf" stroke-width="2" stroke-dasharray="5 4"/><line x1="${x0}" y1="${Y(vy)}" x2="${X(vx)}" y2="${Y(vy)}" stroke="#2a7fbf" stroke-width="2" stroke-dasharray="5 4"/><circle cx="${X(vx)}" cy="${Y(vy)}" r="6" fill="#2a7fbf"/>`;
+      rd.textContent = (o.readText || ((a, b) => `(${fx(a)}, ${fy(b)})`))(vx, vy);
+    };
+    svg.addEventListener('click', ev => { const [vx, vy] = o.readCurve ? (t => [t, o.readCurve(t)])(toData(ev)[0]) : toData(ev); showAt(vx, vy); });
+    api.showAt = showAt;
+  }
+  if (o.onPick) svg.addEventListener('click', ev => { const [vx, vy] = toData(ev); o.onPick(vx, vy, api); });
+  api.mark = (vx, vy, c) => { $('.userpts', svg).insertAdjacentHTML('beforeend', `<circle cx="${X(vx)}" cy="${Y(vy)}" r="6" fill="${c || '#2a7fbf'}" stroke="#fff" stroke-width="1.5"/>`); };
+  return api;
+}
+
+/* punten uitzetten: klik om een punt te zetten of weg te halen; controle tegen de tabel */
+function plotTask(el, base, target, fb, opts) {
+  opts = opts || {};
+  const sel = new Map();
+  let done = false;
+  const draw = () => {
+    const pts = [...sel.values()].sort((a, b) => a[0] - b[0]);
+    const series = (base.series || []).slice();
+    if (done) series.push({ pts: target, color: '#e4572e', smooth: opts.smooth !== false, w: 3 });
+    series.push({ pts, color: '#2a7fbf', dots: true, w: 0 });
+    chart(el, Object.assign({}, base, { series, onPick: (x, y) => { if (done) return; const k = x + ',' + y; sel.has(k) ? sel.delete(k) : sel.set(k, [x, y]); draw(); } }));
+  };
+  draw();
+  return {
+    check() {
+      const want = new Set(target.map(p => p[0] + ',' + p[1]));
+      const got = [...sel.keys()], good = got.filter(k => want.has(k)).length, wrong = got.length - good;
+      if (good === target.length && !wrong) { done = true; draw(); fb.className = 'feedback good'; fb.textContent = 'Alle punten staan goed! ' + (opts.doneMsg || 'De grafiek is erbij getekend.'); return true; }
+      const wrongPts = [...sel.values()].filter(p => !want.has(p[0] + ',' + p[1]));
+      let why = `${good} van de ${target.length} punten goed` + (wrong ? `, ${wrong} punt(en) fout` : '') + '.';
+      if (wrongPts.length) { const p = wrongPts[0], t = target.find(q => q[0] === p[0]); if (t) why += ` Bij ${nl(p[0])} hoort ${nl(t[1])}, niet ${nl(p[1])}.`; else why += ' Kijk in de bovenste rij van de tabel welke waarden er horen.'; }
+      fb.className = 'feedback bad'; fb.textContent = why; return false;
+    },
+    clear() { sel.clear(); done = false; draw(); fb.textContent = ''; },
+    showAll() { target.forEach(p => sel.set(p[0] + ',' + p[1], p)); done = true; draw(); }
+  };
+}
+
+/* tabel invullen met controle */
+function tableHTML(head, rows, cls) {
+  return `<table class="dt ${cls || ''}"><tr><th>${head[0]}</th>${head.slice(1).map(h => `<td>${h}</td>`).join('')}</tr>` +
+    rows.map(r => `<tr><th>${r[0]}</th>${r.slice(1).map(c => `<td>${c}</td>`).join('')}</tr>`).join('') + '</table>';
+}
+const inp = a => `<input class="num" data-ans="${a}">`;
+
+/* ---------- coördinaten: de leerling typt zelf (x, y) ---------- */
+function parseCoord(raw) {
+  let s = String(raw || '').trim().replace(/[−–—]/g, '-').replace(/\s+/g, ' ');
+  if (!s) return { err: 'leeg' };
+  if (s[0] !== '(' || s[s.length - 1] !== ')') return { err: 'haakjes' };
+  const inner = s.slice(1, -1).trim();
+  if (/[;:]/.test(inner)) return { err: 'komma' };
+  let parts;
+  const n = (inner.match(/,/g) || []).length;
+  if (n === 1) parts = inner.split(',');
+  else if (n > 1) { parts = inner.split(/,\s+/); if (parts.length !== 2) return { err: 'spatie' }; }
+  else return { err: 'komma' };
+  const x = parseNum(parts[0]), y = parseNum(parts[1]);
+  if (isNaN(x) || isNaN(y)) return { err: 'getal' };
+  return { x, y };
+}
+const COORD_MSG = {
+  leeg: 'Je hebt nog niets ingevuld.',
+  haakjes: 'Vergeet de haakjes niet. Schrijf het zo: (x, y).',
+  komma: 'Zet een komma tussen de twee getallen, zo: (x, y).',
+  spatie: 'Zet een spatie na de komma tussen de twee getallen, zo: (1½, 2).',
+  getal: 'Er staat iets wat geen getal is. Schrijf het zo: (x, y).'
+};
+function coordWhy(inp) {
+  const a = inp.dataset.ans.split(',').map(Number), c = parseCoord(inp.value);
+  if (c.err) return COORD_MSG[c.err];
+  const eq = (p, q) => Math.abs(p - q) < 1e-6;
+  if (eq(c.x, a[0]) && eq(c.y, a[1])) return '';
+  if (eq(c.x, a[1]) && eq(c.y, a[0])) return 'Je hebt de getallen omgedraaid: eerst x (opzij), dan y (op of neer).';
+  if ((eq(c.x, -a[0]) && eq(c.y, a[1])) || (eq(c.x, a[0]) && eq(c.y, -a[1])) || (eq(c.x, -a[0]) && eq(c.y, -a[1]))) return 'Let op het minteken: links en omlaag zijn negatief.';
+  if (eq(c.x, a[0])) return 'De x-coördinaat klopt, kijk nog eens naar de y-coördinaat.';
+  if (eq(c.y, a[1])) return 'De y-coördinaat klopt, kijk nog eens naar de x-coördinaat.';
+  return 'Tel de hokjes nog eens na.';
+}
+
+/* controle van invulvelden: input.num[data-ans], input.coord[data-ans="x,y"], select[data-ans], input.txt[data-ans="a|b"] */
+function checkInputs(scope, fbEl) {
+  let ok = 0, all = 0, firstWhy = '';
+  $$('input[data-ans], select[data-ans]', scope).forEach(i => {
+    all++;
+    let good;
+    if (i.tagName === 'SELECT') {
+      good = i.value === i.dataset.ans;
+    } else if (i.classList.contains('coord')) {
+      const w = coordWhy(i); good = w === '';
+      if (!good && !firstWhy) firstWhy = w;
+    } else if (i.classList.contains('txt')) {
+      const norm = v => v.toLowerCase().replace(/[−–—]/g, '-').replace(/\s+/g, '').replace(/·|\*/g, '×');
+      good = i.dataset.ans.split('|').some(a => norm(a) === norm(i.value));
+    } else {
+      good = Math.abs(parseNum(i.value) - parseFloat(i.dataset.ans)) < 1e-6;
+    }
+    i.classList.toggle('good', good); i.classList.toggle('bad', !good);
+    if (good) ok++;
+  });
+  if (fbEl) {
+    fbEl.className = fbEl.className.replace(/\b(good|bad)\b/g, '').trim() + ' ' + (ok === all ? 'good' : 'bad');
+    if (!fbEl.classList.contains('feedback')) fbEl.classList.add('feedback');
+    fbEl.textContent = ok === all ? 'Helemaal goed! ✔' : (all === 1 && firstWhy ? firstWhy : `${ok} van de ${all} goed. Kijk nog eens naar de rode vakjes.` + (firstWhy ? ' ' + firstWhy : ''));
+  }
+  return ok === all;
+}
+function checkPoint(scope, fbEl) { return checkInputs(scope, fbEl); }
+
+/* ---------- dia-motor (leerlingversie, zelfstandig werken) ---------- */
+function initDeck() {
+  const slides = $$('.slide');
+  const stage = $('#stage');
+  const phases = [];
+  slides.forEach((s, i) => {
+    if (s.dataset.phase) phases.push({ name: s.dataset.phase, first: i });
+    s.dataset.phidx = phases.length - 1;
+    s.insertAdjacentHTML('beforeend', `<div class="dianr">dia ${i + 1}</div><div class="pop"></div>`);
+  });
+  const pills = $('.dk-bot .pills');
+  phases.forEach(p => {
+    const b = document.createElement('button');
+    b.textContent = p.name;
+    b.onclick = () => go(p.first);
+    pills.appendChild(b);
+  });
+  function fit() {
+    const s = Math.min(stage.clientWidth / 1300, stage.clientHeight / 736);
+    slides.forEach(sl => sl.style.transform = `translate(-50%,-50%) scale(${s})`);
+  }
+  window.addEventListener('resize', fit);
+  let cur = 0;
+  function go(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, j) => s.classList.toggle('active', j === cur));
+    const ph = +slides[cur].dataset.phidx;
+    $$('button', pills).forEach((b, k) => b.classList.toggle('active', k === ph));
+    $('.dk-bot .count').textContent = `${cur + 1} / ${slides.length}`;
+    $('#prevS').disabled = cur === 0; $('#nextS').disabled = cur === slides.length - 1;
+    $('.dk-top .bar>div').style.width = Math.round(100 * (cur + 1) / slides.length) + '%';
+    try { history.replaceState(null, '', '#dia' + (cur + 1)); } catch (e) {}
+    fit();
+  }
+  $('#prevS').onclick = () => go(cur - 1);
+  $('#nextS').onclick = () => go(cur + 1);
+  document.addEventListener('keydown', e => {
+    if (e.target.matches('input,textarea,select')) {
+      if (e.key === 'Enter' && e.target.matches('input')) { const sl = e.target.closest('.slide, .lvcard, .tbox'); const b = sl && $('[data-enter]', e.target.closest('[data-enterscope]') || sl); if (b) b.click(); }
+      return;
+    }
+    if (['ArrowRight', 'PageDown'].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+    if (e.key === 'Escape') $$('.pop.show').forEach(p => p.classList.remove('show'));
+  });
+  on('#fsBtn', 'click', () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (e) {} });
+  $$('[data-goto]').forEach(b => b.onclick = () => go(+b.dataset.goto - 1));
+  initPopups(document);
+  $$('[data-reveal]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.reveal).classList.toggle('show')));
+  const h = location.hash.match(/^#dia(\d+)$/);
+  go(h ? +h[1] - 1 : 0);
+  fit();
+  window.goSlide = go;
+}
+
+/* hints: één voor één in een venster; .solution: uitwerking in een venster */
+function initPopups(root) {
+  $$('.hints', root).forEach(h => {
+    if (h.dataset.ready) return; h.dataset.ready = 1;
+    const list = $$('.hint', h).map(x => x.innerHTML);
+    if (!list.length) return;
+    const slide = h.closest('.slide');
+    const b = document.createElement('button');
+    b.className = 'hintbtn'; b.textContent = '💡 Hint';
+    let n = 0;
+    function render() {
+      const p = showPop(slide, '', `💡 Hint ${n} van ${list.length}`, list.slice(0, n).map(t => `<p style="margin:.3em 0">${t}</p>`).join(''),
+        n < list.length ? '<button class="btn small nexth">Nog een hint</button>' : '');
+      const nb = $('.nexth', p); if (nb) nb.onclick = () => { n++; render(); };
+    }
+    b.onclick = () => { n = Math.max(1, n); render(); };
+    h.prepend(b);
+  });
+  $$('.solution', root).forEach(a => {
+    if (a.dataset.ready) return; a.dataset.ready = 1;
+    const slide = a.closest('.slide');
+    const b = document.createElement('button');
+    b.className = 'solbtn2'; b.textContent = a.dataset.label || '✔ Uitwerking';
+    b.onclick = () => showPop(slide, 'sol', a.dataset.title || 'Uitwerking', a.innerHTML);
+    a.after(b);
+  });
+}
+
+/* ---------- eindeloos oefenen: gen() -> {q, a:[...], why, show, draw?} ----------
+   a: per invulvak een getal, of [x, y] voor een coördinaatvak */
+function trainer(box, gen, opts) {
+  opts = opts || {};
+  let cur, st = 0, best = 0, tot = 0, goodN = 0;
+  const qEl = $('.tq', box), fb = $('.tfb', box), sEl = $('.tstreak', box), fig = $('.tfig', box), sc = $('.tscore', box);
+  const next = () => {
+    cur = gen(); qEl.innerHTML = cur.q;
+    if (fig) { fig.innerHTML = ''; if (cur.draw) cur.draw(fig); }
+    const ins = $$('input.num, input.coord, input.txt', box);
+    ins.forEach((i, k) => {
+      const a = cur.a[k];
+      i.dataset.ans = Array.isArray(a) ? a.join(',') : a;
+      i.value = ''; i.classList.remove('good', 'bad');
+      const pre = i.previousElementSibling, lab = cur.labels && cur.labels[k];
+      if (i.dataset.lab !== undefined) i.dataset.lab = lab || '';
+    });
+    $$('.tlab', box).forEach((l, k) => l.innerHTML = (cur.labels && cur.labels[k]) || '');
+    if (fb) { fb.textContent = ''; fb.className = 'feedback tfb'; }
+    const first = ins[0]; if (first && opts.focus !== false && box.closest('.slide.active')) first.focus();
+  };
+  const check = () => {
+    const ok = checkInputs(box, null);
+    tot++; if (ok) goodN++;
+    st = ok ? st + 1 : 0; best = Math.max(best, st);
+    if (sEl) sEl.textContent = dots5(st);
+    if (sc) sc.textContent = `${goodN} van de ${tot} goed · langste reeks: ${best}`;
+    let why = '';
+    if (!ok) { const c = $$('input.coord.bad', box)[0]; why = c ? coordWhy(c) : ''; }
+    fb.className = 'feedback tfb ' + (ok ? 'good' : 'bad');
+    fb.innerHTML = ok ? (st === 5 ? 'Vijf op rij! 🎉 Je beheerst dit. Ga gerust door of naar de volgende dia.' : 'Goed! ✔') : 'Nog niet. ' + (why ? why + ' ' : '') + (cur.why ? '<br><span class="small">Zo zit het: ' + cur.why + '</span>' : '');
+    if (ok) setTimeout(next, 1100);
+  };
+  on($('.tnew', box), 'click', next);
+  const cb = $('.tcheck', box); on(cb, 'click', check); if (cb) cb.setAttribute('data-enter', '');
+  box.setAttribute('data-enterscope', '');
+  next();
+  return { next };
+}
+
+/* ---------- oefenen op niveau: basis, plus, extra ----------
+   sets = {basis:[item], plus:[item], extra:[item]}
+   item = {q:'html met invulvakken', hints:[...], sol:'html', fig?: el => tekenfunctie, wide?:bool} */
+function levels(host, sets) {
+  const names = [['basis', 'Basis', 'var(--brand2)'], ['plus', 'Plus', 'var(--ok)'], ['extra', 'Extra', 'var(--accent)']];
+  let lv = 'basis', k = 0;
+  const done = { basis: [], plus: [], extra: [] };
+  host.innerHTML = `<div class="lvtabs">${names.map(n => `<button data-lv="${n[0]}" style="--c:${n[2]}">${n[1]}</button>`).join('')}<span class="lvdots"></span></div><div class="lvcard" data-enterscope></div>`;
+  const card = $('.lvcard', host), slide = host.closest('.slide');
+  function render() {
+    const it = sets[lv][k];
+    $$('.lvtabs [data-lv]', host).forEach(b => b.classList.toggle('active', b.dataset.lv === lv));
+    $('.lvdots', host).innerHTML = sets[lv].map((_, i) => `<button data-k="${i}" class="${i === k ? 'active' : ''} ${done[lv][i] ? 'done' : ''}">${done[lv][i] ? '✓' : i + 1}</button>`).join('');
+    $$('.lvdots button', host).forEach(b => b.onclick = () => { k = +b.dataset.k; render(); });
+    card.innerHTML = `<div class="${it.fig ? 'lvgrid' : ''}">${it.fig ? '<div class="lvfig"></div>' : ''}<div><div class="lvq">${it.q}</div>
+      <p class="lvbtns"><button class="btn lvcheck" data-enter>Controleer</button> <button class="hintbtn lvhint">💡 Hint</button> <button class="solbtn2 lvsol" disabled title="Probeer het eerst zelf">✔ Uitwerking</button>
+      ${k < sets[lv].length - 1 ? '<button class="btn ghost small lvnext">Volgende opgave →</button>' : ''}</p><p class="feedback lvfb"></p></div></div>`;
+    if (it.fig) it.fig($('.lvfig', card));
+    if (it.init) it.init(card);
+    let n = 0;
+    $('.lvhint', card).onclick = () => {
+      n = Math.min(it.hints.length, n + 1);
+      const p = showPop(slide, '', `💡 Hint ${n} van ${it.hints.length}`, it.hints.slice(0, n).map(t => `<p style="margin:.3em 0">${t}</p>`).join(''), n < it.hints.length ? '<button class="btn small nexth">Nog een hint</button>' : '');
+      const nb = $('.nexth', p); if (nb) nb.onclick = () => $('.lvhint', card).click();
+    };
+    $('.lvsol', card).onclick = () => showPop(slide, 'sol', 'Uitwerking', it.sol);
+    $('.lvcheck', card).onclick = () => {
+      const ok = it.check ? it.check(card, $('.lvfb', card)) : checkInputs(card, $('.lvfb', card));
+      $('.lvsol', card).disabled = false; $('.lvsol', card).title = '';
+      if (ok && !done[lv][k]) { done[lv][k] = true; const b = $(`.lvdots [data-k="${k}"]`, host); b.classList.add('done'); b.textContent = '✓'; }
+    };
+    const nx = $('.lvnext', card); if (nx) nx.onclick = () => { k++; render(); };
+  }
+  $$('.lvtabs [data-lv]', host).forEach(b => b.onclick = () => { lv = b.dataset.lv; k = 0; render(); });
+  render();
+}
+
+/* reflectie: open vraag, de leerling vult de puntjes in */
+function initReflect() {
+  $$('.reflectchk').forEach(b => b.onclick = () => {
+    const box = b.closest('div'), ta = $('textarea.reflect', box), fb = $('.reflectfb', box);
+    const t = ta.value.trim(), open = (t.match(/…|\.\.\./g) || []).length;
+    if (open) { fb.className = 'feedback reflectfb bad'; fb.textContent = `Er staan nog ${open} keer puntjes. Vul die in met je eigen woorden.`; return; }
+    if (t.split(/\s+/).length < 12) { fb.className = 'feedback reflectfb bad'; fb.textContent = 'Schrijf iets meer: maak er hele zinnen van.'; return; }
+    fb.className = 'feedback reflectfb good'; fb.textContent = 'Mooi verwoord! ✔ Lees je zinnen nog één keer: klopt het met wat je geleerd hebt?';
+  });
+}
+
+</script>
+<script>
+/* ---------- les 1 · assenstelsels ---------- */
+function stepperL(olSel, btnSel, onStep) {
+  const lis = $$(olSel + ' li'); lis.forEach(li => li.style.visibility = 'hidden');
+  let k = 0;
+  on(btnSel, 'click', () => { if (k < lis.length) { lis[k].style.visibility = 'visible'; k++; onStep(k); } if (k >= lis.length) $(btnSel).disabled = true; });
+  onStep(0);
+}
+const G = { xmin: -5, xmax: 5, ymin: -4, ymax: 4, size: 44 };
+
+drawGrid($('#g-schat'), { xmin: -4, xmax: 4, ymin: -4, ymax: 4, size: 44, axes: false, numbers: false, labels: false,
+  markers: [{ x: 0, y: 0, t: '⚓', size: 30 }, { x: -3, y: 2, t: '💰', size: 30 }, { x: 4, y: -1, t: '🦜', size: 30 }, { x: 2, y: 3, t: '🌴', size: 26 }, { x: -2, y: -3, t: '🌴', size: 26 }] });
+
+/* parkeergarage (verticale getallenlijn) */
+(function () {
+  let s = '<svg viewBox="0 0 260 520" style="height:470px;width:auto;display:block;margin:auto"><rect x="70" y="20" width="90" height="440" rx="10" fill="#eef6ff" stroke="#9cc3ec" stroke-width="3"/>';
+  for (let v = -5; v <= 5; v++) { const y = 240 - v * 40; s += `<line x1="70" y1="${y}" x2="160" y2="${y}" stroke="${v === 0 ? '#1e8a4c' : '#9cc3ec'}" stroke-width="${v === 0 ? 4 : 2}"/><text x="172" y="${y + 8}" font-size="24" font-weight="${v === 0 ? 800 : 400}" fill="#1d2433">${fmt(v)}</text>`; }
+  s += '<text x="12" y="248" font-size="18" fill="#1e8a4c" font-weight="800">straat</text><text x="100" y="236" font-size="28">🛗</text>';
+  $('#lift').innerHTML = s + '</svg>';
+})();
+on('#cWarm', 'click', () => checkInputs($('#warm'), $('#fbWarm')));
+
+/* afspraak */
+const drawAfspraak = () => drawGrid($('#g-afspraak'), Object.assign({}, G, { interactive: true, snap: .5, points: [{ x: 2, y: -3, label: 'R' }] }));
+drawAfspraak(); on('#clrAfspraak', 'click', drawAfspraak);
+
+/* kijk mee: tekenen (−3, 2), daarna zelf (4, −3) aanklikken */
+function drawM1(k) {
+  const seg = [];
+  if (k >= 2) seg.push({ from: [0, 0], to: [-3, 0], color: '#2a7fbf', arrow: true });
+  if (k >= 3) seg.push({ from: [-3, 0], to: [-3, 2], color: '#2a7fbf', arrow: true });
+  drawGrid($('#g-m1'), Object.assign({}, G, { segments: seg,
+    points: k >= 4 ? [{ x: -3, y: 2, label: '(−3, 2)', color: '#2a7fbf' }] : (k >= 1 ? [{ x: 0, y: 0, color: '#1f4e8c' }] : []),
+    interactive: true, readout: false, onPick: (x, y, h) => {
+      const fb = $('#fbM1');
+      if (x === 4 && y === -3) { h.mark('#1e8a4c'); fb.className = 'feedback good'; fb.textContent = 'Goed! 4 naar rechts, 3 omlaag.'; }
+      else { h.mark('#e4572e'); fb.className = 'feedback bad'; fb.textContent = (x === -3 && y === 4) ? 'Je hebt de getallen omgedraaid: eerst 4 naar rechts, dan 3 omlaag.' : (x === 4 && y === 3) ? 'Let op het teken: −3 is omlaag.' : (x === -4 && y === -3) ? 'Let op het teken: 4 is naar rechts.' : `Je klikte op ${pt(x, y)}. Begin in O: eerst 4 naar rechts, dan 3 omlaag.`; }
+    } }));
+}
+stepperL('#m1', '#m1b', drawM1);
+
+/* kijk mee: aflezen P(−4, −2); zelf Q(−1, 3) */
+function drawM2(k) {
+  const seg = [];
+  if (k >= 1) seg.push({ from: [0, 0], to: [-4, 0], color: '#e4572e', arrow: true });
+  if (k >= 2) seg.push({ from: [-4, 0], to: [-4, -2], color: '#e4572e', arrow: true });
+  drawGrid($('#g-m2'), Object.assign({}, G, { segments: seg, points: [{ x: -4, y: -2, label: 'P' }, { x: -1, y: 3, label: 'Q', color: '#2a7fbf' }] }));
+}
+stepperL('#m2', '#m2b', drawM2);
+on('#cQ', 'click', () => checkInputs($('#nuQ'), $('#fbQ')));
+
+/* bijzondere punten */
+drawGrid($('#g-bijz'), { xmin: -5, xmax: 5, ymin: -3, ymax: 2, size: 36, points: [{ x: 3, y: 0, label: '(3, 0)', dy: -10 }, { x: 0, y: -2, label: '(0, −2)' }, { x: -2, y: 1.5, label: 'T', color: '#2a7fbf' }] });
+on('#cBijz', 'click', () => checkInputs($('#bijzQ'), $('#fbBijz')));
+
+werkschema($('#ws'), { xmin: -5, xmax: 5, ymin: -4, ymax: 4, size: 40 });
+
+/* oefenen: lees af */
+trainer($('#tr1'), () => {
+  const ax = $('#axRead').checked;
+  let p;
+  do { p = [rnd(-5, 5), rnd(-4, 4)]; if (ax && Math.random() < .4) p[Math.random() < .5 ? 0 : 1] = 0; }
+  while ((p[0] === 0 && p[1] === 0) || (!ax && (p[0] === 0 || p[1] === 0)));
+  return { q: 'Wat zijn de coördinaten van P?', a: [p], why: `vanuit O ${Math.abs(p[0])} naar ${p[0] < 0 ? 'links' : 'rechts'} en ${Math.abs(p[1])} ${p[1] < 0 ? 'omlaag' : 'omhoog'}, dus P = ${pt(p[0], p[1])}.`,
+    draw: el => drawGrid(el, Object.assign({}, G, { size: 48, points: [{ x: p[0], y: p[1], label: 'P' }] })) };
+});
+on('#axRead', 'change', () => $('#tr1 .tnew').click());
+
+/* dierentuin */
+drawGrid($('#g-zoo'), Object.assign({}, G, { size: 42,
+  markers: [[-4, 3, '🦁'], [3, 2, '🐘'], [-2, -3, '🦒'], [4, -2, '🐧'], [0, 3, '🐒'], [-3, 0, '🐢'], [1, -1, '🦓']].map(m => ({ x: m[0], y: m[1], t: m[2], size: 26 })) }));
+on('#czoo', 'click', () => checkInputs($('#zoo'), $('#fbzoo')));
+
+/* schrift: huis */
+const HUIS = { xmin: -5, xmax: 5, ymin: -4, ymax: 7, size: 32 };
+const drawHuis = () => drawGrid($('#g-huis'), Object.assign({}, HUIS, {
+  polygons: [
+    { pts: [[-4, -3], [4, -3], [4, 2], [-4, 2]], fill: 'rgba(31,78,140,.10)', color: '#1f4e8c' },
+    { pts: [[-4, 2], [0, 6], [4, 2]], fill: 'rgba(228,87,46,.15)' },
+    { pts: [[2, 4], [2, 5.5], [3, 5.5], [3, 3]], fill: 'rgba(91,100,118,.25)', color: '#5b6476' }],
+  segments: [{ from: [-1, -3], to: [-1, 0], color: '#1e8a4c', w: 3 }, { from: [-1, 0], to: [1, 0], color: '#1e8a4c', w: 3 }, { from: [1, 0], to: [1, -3], color: '#1e8a4c', w: 3 }],
+  points: [['A', -4, -3], ['B', 4, -3], ['C', 4, 2], ['D', -4, 2], ['E', 0, 6], ['F', -1, -3], ['G', -1, 0], ['H', 1, 0], ['K', 1, -3], ['L', 2, 4], ['M', 2, 5.5], ['N', 3, 5.5], ['P', 3, 3]]
+    .map(p => ({ label: p[0], x: p[1], y: p[2], color: '#1f4e8c' })) }));
+checklist($('#chk1'), ['Assen met geodriehoek getekend, met pijlpunten.', 'x-as van −5 t/m 5, y-as van −4 t/m 7.', 'O, x en y staan erbij.', 'Getallen bij de lijnen, op gelijke afstanden.', 'Links en onder staan de negatieve getallen.', 'Alle punten A t/m P staan erin, met hun letter.'], () => { $('#cmpBtn').disabled = false; $('#cmpBtn').title = ''; });
+on('#cmpBtn', 'click', drawHuis);
+on('#cq1', 'click', () => checkInputs($('#q1'), $('#fbq1')));
+
+/* oefenen op niveau */
+const gridFig = (opts) => el => drawGrid(el, Object.assign({}, G, { size: 40 }, opts));
+const C = a => `<input class="coord" data-ans="${a}">`, N = a => `<input class="num" data-ans="${a}">`;
+const SEL = (ans, opts) => `<select data-ans="${ans}"><option value="">kies…</option>${opts.map(o => `<option value="${o[0]}">${o[1]}</option>`).join('')}</select>`;
+levels($('#lv'), {
+  basis: [
+    { fig: gridFig({ points: [{ x: 2, y: 4, label: 'A' }, { x: -3, y: 1, label: 'B' }, { x: 0, y: -2, label: 'C' }, { x: 4, y: -3, label: 'D' }] }),
+      q: '<p>Schrijf de coördinaten op.</p><p>A = ' + C('2,4') + '</p><p>B = ' + C('-3,1') + '</p><p>C = ' + C('0,-2') + '</p><p>D = ' + C('4,-3') + '</p>',
+      hints: ['Begin in O. Ga eerst opzij tot recht boven of onder het punt.', 'C ligt op de y-as: je gaat niet opzij, dus x = 0.', 'Schrijf zo: (x, y), met haakjes en een komma.'],
+      sol: 'A(2, 4): 2 rechts, 4 omhoog · B(−3, 1): 3 links, 1 omhoog · C(0, −2): 0 opzij, 2 omlaag · D(4, −3): 4 rechts, 3 omlaag' },
+    { fig: gridFig({ points: [{ x: -4, y: -1, label: 'K' }, { x: -1, y: -4, label: 'L' }, { x: 1, y: 4, label: 'M' }, { x: 4, y: 1, label: 'N' }] }),
+      q: '<p>Welk punt hoort erbij?</p><p>a. (−4, −1) is punt ' + SEL('K', [['K', 'K'], ['L', 'L'], ['M', 'M'], ['N', 'N']]) + '</p><p>b. (4, 1) is punt ' + SEL('N', [['K', 'K'], ['L', 'L'], ['M', 'M'], ['N', 'N']]) + '</p><p>c. (−1, −4) is punt ' + SEL('L', [['K', 'K'], ['L', 'L'], ['M', 'M'], ['N', 'N']]) + '</p>',
+      hints: ['Let op de volgorde: het eerste getal is opzij, het tweede op of neer.', 'K en L hebben dezelfde getallen, maar in een andere volgorde.'],
+      sol: 'a. K: 4 links, 1 omlaag · b. N: 4 rechts, 1 omhoog · c. L: 1 links, 4 omlaag. Bij L en K zie je waarom de volgorde zo belangrijk is.' },
+    { q: '<p>a. (0, −6) ligt op de ' + SEL('y', [['x', 'x-as'], ['y', 'y-as'], ['geen', 'geen van beide']]) + '</p><p>b. (7, 0) ligt op de ' + SEL('x', [['x', 'x-as'], ['y', 'y-as'], ['geen', 'geen van beide']]) + '</p><p>c. (−2, −2) ligt op de ' + SEL('geen', [['x', 'x-as'], ['y', 'y-as'], ['geen', 'geen van beide']]) + '</p><p>d. Schrijf een punt op dat op de x-as ligt, 2 hokjes rechts van O: ' + C('2,0') + '</p>',
+      hints: ['Op de x-as is de y-coördinaat 0.', 'Op de y-as is de x-coördinaat 0.', 'Is geen van beide getallen 0? Dan ligt het punt niet op een as.'],
+      sol: 'a. y-as (x = 0) · b. x-as (y = 0) · c. geen van beide · d. (2, 0)' }
+  ],
+  plus: [
+    { q: '<p>a. Punt P ligt 3 hokjes links van O en 5 hokjes boven O. P = ' + C('-3,5') + '</p><p>b. Punt Q ligt 6 hokjes onder O, recht onder O. Q = ' + C('0,-6') + '</p><p>c. Punt R ligt 2 hokjes rechts van O en 4 hokjes onder O. R = ' + C('2,-4') + '</p>',
+      hints: ['Links en onder geven een minteken.', 'Recht onder O: je gaat niet opzij.'],
+      sol: 'a. (−3, 5) · b. (0, −6) · c. (2, −4)' },
+    { fig: gridFig({ polygons: [], segments: [{ from: [-3, -2], to: [2, -2] }, { from: [2, -2], to: [2, 1] }], points: [{ x: -3, y: -2, label: 'A' }, { x: 2, y: -2, label: 'B' }, { x: 2, y: 1, label: 'C' }] }),
+      q: '<p>ABCD is een rechthoek. Punt D ontbreekt.</p><p>a. A = ' + C('-3,-2') + ' &nbsp; C = ' + C('2,1') + '</p><p>b. D = ' + C('-3,1') + '</p><p>c. De zijde AB is ' + N(5) + ' hokjes lang.</p>',
+      hints: ['D ligt recht boven A.', 'D ligt even hoog als C.', 'c: van −3 tot 0 en dan van 0 tot 2.'],
+      sol: 'a. A(−3, −2), C(2, 1) · b. D ligt recht boven A (x = −3) en even hoog als C (y = 1): D(−3, 1) · c. 3 + 2 = 5 hokjes' },
+    { q: '<p>a. Je start in (1, −2). Je gaat 4 naar links en 3 omhoog. Je komt uit in ' + C('-3,1') + '</p><p>b. Je start in (−2, 3). Je gaat 5 naar rechts en 6 omlaag. Je komt uit in ' + C('3,-3') + '</p>',
+      hints: ['Naar links of rechts verandert alleen het eerste getal.', 'Omhoog of omlaag verandert alleen het tweede getal.', 'a: 1 − 4 = −3 en −2 + 3 = 1.'],
+      sol: 'a. x: 1 − 4 = −3, y: −2 + 3 = 1, dus (−3, 1) · b. x: −2 + 5 = 3, y: 3 − 6 = −3, dus (3, −3)' }
+  ],
+  extra: [
+    { fig: gridFig({ segments: [{ from: [-2, 3], to: [4, 3] }], points: [{ x: -2, y: 3, label: 'A' }, { x: 4, y: 3, label: 'B' }] }),
+      q: '<p>a. Het punt precies in het midden van AB is ' + C('1,3') + '</p><p>b. Het punt precies in het midden tussen (−3, −1) en (−3, 4) is ' + C('-3,1.5') + '</p>',
+      hints: ['AB is 6 hokjes lang. Het midden ligt 3 hokjes van A.', 'b: de x-coördinaat blijft −3. Tussen −1 en 4 zitten 5 hokjes; de helft is 2½.', 'Een half schrijf je als ½ of 0,5. Let op: zet dan een spatie na de komma tussen de getallen.'],
+      sol: 'a. A ligt op x = −2, B op x = 4. Het midden: −2 + 3 = 1, dus (1, 3) · b. van −1 naar 4 is 5 hokjes, de helft is 2½: −1 + 2½ = 1½, dus (−3, 1½)' },
+    { q: '<p>Spiegelen in de x-as: je gaat naar de andere kant van de x-as, even ver.</p><p>a. A(3, −2) gespiegeld in de x-as wordt ' + C('3,2') + '</p><p>b. B(−4, 1) gespiegeld in de x-as wordt ' + C('-4,-1') + '</p><p>c. Spiegelen in de y-as: C(−5, 2) wordt ' + C('5,2') + '</p>',
+      hints: ['Teken het punt eerst in een assenstelsel in je schrift.', 'Bij spiegelen in de x-as blijft x hetzelfde en krijgt y het andere teken.', 'Bij spiegelen in de y-as blijft y hetzelfde.'],
+      sol: 'a. (3, 2) · b. (−4, −1) · c. (5, 2). Bij spiegelen verandert alleen het teken van één coördinaat.' },
+    { q: '<p>Daan zegt: “(4, −1) en (−1, 4) zijn hetzelfde punt, want er staan dezelfde getallen in.”</p><p>a. Heeft Daan gelijk? ' + SEL('nee', [['ja', 'ja'], ['nee', 'nee']]) + '</p><p>b. Welk punt ligt 4 hokjes boven (−1, 4)? ' + C('-1,8') + '</p><p>c. Hoeveel hokjes ligt (4, −1) rechts van (−1, −1)? ' + N(5) + '</p>',
+      hints: ['Teken beide punten. Komen ze op dezelfde plek?', 'Omhoog: alleen y verandert.', 'c: van −1 tot 4 tellen.'],
+      sol: 'a. Nee: (4, −1) is 4 rechts en 1 omlaag, (−1, 4) is 1 links en 4 omhoog · b. (−1, 8) · c. van −1 tot 4 is 5 hokjes' }
+  ]
+});
+
+/* eindeloos oefenen */
+trainer($('#tr2'), () => {
+  const t = rnd(0, 2);
+  if (t === 0) {
+    let p; do { p = [rnd(-5, 5), rnd(-4, 4)]; } while (p[0] === 0 && p[1] === 0);
+    return { q: 'Wat zijn de coördinaten van A?', labels: ['A ='], a: [p], why: `${Math.abs(p[0])} naar ${p[0] < 0 ? 'links' : 'rechts'} en ${Math.abs(p[1])} ${p[1] < 0 ? 'omlaag' : 'omhoog'}: ${pt(p[0], p[1])}`,
+      draw: el => drawGrid(el, Object.assign({}, G, { size: 44, points: [{ x: p[0], y: p[1], label: 'A' }] })) };
+  }
+  if (t === 1) {
+    const a = rnd(-5, 5), b = rnd(-4, 4);
+    const w = (a ? `${Math.abs(a)} naar ${a < 0 ? 'links' : 'rechts'}` : 'niet opzij') + ' en ' + (b ? `${Math.abs(b)} ${b < 0 ? 'omlaag' : 'omhoog'}` : 'niet omhoog of omlaag');
+    return { q: `Je start in O. Je gaat ${w}. Waar kom je uit?`, labels: [''], a: [[a, b]], why: `opzij geeft x = ${fmt(a)}, op of neer geeft y = ${fmt(b)}: ${pt(a, b)}`,
+      draw: el => drawGrid(el, Object.assign({}, G, { size: 44, points: [{ x: 0, y: 0, color: '#1f4e8c' }] })) };
+  }
+  const p = [rnd(-4, 4), rnd(-3, 3)], n = rnd(2, 6), d = rnd(0, 3), words = ['naar rechts', 'naar links', 'omhoog', 'omlaag'];
+  const r = d === 0 ? [p[0] + n, p[1]] : d === 1 ? [p[0] - n, p[1]] : d === 2 ? [p[0], p[1] + n] : [p[0], p[1] - n];
+  return { q: `Je start in ${pt(p[0], p[1])}. Je gaat ${n} hokjes ${words[d]}. Waar kom je uit?`, labels: [''], a: [r],
+    why: d < 2 ? `alleen x verandert: ${fmt(p[0])} ${d === 0 ? '+' : '−'} ${n} = ${fmt(r[0])}` : `alleen y verandert: ${fmt(p[1])} ${d === 2 ? '+' : '−'} ${n} = ${fmt(r[1])}`,
+    draw: el => drawGrid(el, { xmin: -10, xmax: 10, ymin: -9, ymax: 9, size: 22, step: 2, points: [{ x: p[0], y: p[1], label: 'start', color: '#1f4e8c' }] }) };
+});
+
+/* exit */
+drawGrid($('#g-exit'), { xmin: -5, xmax: 5, ymin: -3, ymax: 4, size: 30, points: [{ x: 3, y: 2, label: 'P' }, { x: -4, y: -1, label: 'Q', dy: 20 }] });
+let exitClick = null;
+drawGrid($('#g-exit2'), { xmin: -5, xmax: 5, ymin: -4, ymax: 3, size: 30, interactive: true, readout: false, onPick: (x, y, h) => { $('#g-exit2 .userpts').innerHTML = ''; h.mark('#2a7fbf'); exitClick = [x, y]; } });
+on('#cExit', 'click', () => {
+  checkInputs($('#exit'), null);
+  const ins = $$('#exit input.coord').map(i => i.classList.contains('good'));
+  const q1 = ins[0] && ins[1], q2 = ins[2], q3 = $('#exit select').value === 'y', q4 = !!exitClick && exitClick[0] === -4 && exitClick[1] === 2;
+  const ok = [q1, q2, q3, q4].filter(Boolean).length;
+  $('#fbExit').className = 'feedback ' + (ok === 4 ? 'good' : 'bad');
+  $('#fbExit').textContent = `Score: ${ok} van de 4`;
+  const tips = [];
+  if (!q1) tips.push('Vraag 1: ' + (coordWhy($$('#exit input.coord')[ins[0] ? 1 : 0]) || 'kijk nog eens.'));
+  if (!q2) tips.push('Vraag 2: omlaag verandert alleen het tweede getal.');
+  if (!q4) tips.push('Vraag 4: 4 naar links, dan 2 omhoog.');
+  $('#exitAdvice').textContent = (ok === 4 ? 'Top! Ga door met Extra op dia 14.' : ok >= 2 ? 'Bijna! Oefen Basis en Plus op dia 14. ' : 'Nog niet. Kijk dia 4 t/m 8 nog eens en maak daarna Basis op dia 14. ') + tips.join(' ');
+});
+pickOne($('#ldc'), $('#ldcMsg'));
+$$('.nextles').forEach(e => e.innerHTML = '<a href="les02_figuren_roosterpunten_regelmaat.html">Naar Les 2 · Figuren, roosterpunten en regelmaat →</a>');
+initMC(document);
+initReflect();
+initDeck();
+</script>
+</body></html>
