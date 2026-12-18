@@ -40,7 +40,6 @@ section.phase.active{display:block;animation:fade .25s ease}
 .hintbtn{background:#fff;border:2px solid var(--hintline);color:#7a5600;border-radius:10px;padding:.3rem .8rem;font-weight:700}
 .hintbtn[disabled]{opacity:.45;cursor:default}
 .answer{display:none;background:var(--ans);border:1px solid var(--ansline);border-radius:10px;padding:.55rem .85rem;margin-top:.7rem}
-.answer::before{content:"Antwoord (docent)";display:block;font-size:.75rem;font-weight:800;text-transform:uppercase;color:var(--ok);letter-spacing:.04em}
 .reveal{display:none} .reveal.show{display:block;animation:fade .2s ease}
 .grid-wrap{position:relative;max-width:520px}
 .grid-svg{width:100%;height:auto;display:block;background:#fff;border-radius:10px;touch-action:none}
@@ -475,13 +474,13 @@ select.good{background-color:#effaf3}
 </section>
 
 <!-- ============ OEFENEN OP NIVEAU ============ -->
-<section class="slide" data-phase="Oefenen op niveau">
+<section class="slide" data-phase="Oefenen op niveau" data-name="lv">
   <span class="kicker green">Oefenen op niveau</span>
   <h2>Kies je niveau</h2>
   <div id="lv"></div>
 </section>
 
-<section class="slide">
+<section class="slide" data-name="eind">
   <span class="kicker green">Eindeloos oefenen</span>
   <h2>Steeds een nieuwe vraag</h2>
   <div class="tbox" id="tr2">
@@ -1079,6 +1078,8 @@ function trainer(box, gen, opts) {
   const next = () => {
     cur = gen(); qEl.innerHTML = cur.q;
     if (fig) { fig.innerHTML = ''; if (cur.draw) cur.draw(fig); }
+    const tin = $('.tin', box);
+    if (tin) tin.innerHTML = cur.a.map((a, k) => `${(cur.labels && cur.labels[k]) || ''} <input class="${Array.isArray(a) ? 'coord' : 'num'}">${(cur.units && cur.units[k]) || ''}`).join(' &nbsp; ');
     const ins = $$('input.num, input.coord, input.txt', box);
     ins.forEach((i, k) => {
       const a = cur.a[k];
@@ -1087,7 +1088,7 @@ function trainer(box, gen, opts) {
       const pre = i.previousElementSibling, lab = cur.labels && cur.labels[k];
       if (i.dataset.lab !== undefined) i.dataset.lab = lab || '';
     });
-    $$('.tlab', box).forEach((l, k) => l.innerHTML = (cur.labels && cur.labels[k]) || '');
+    if (!tin) $$('.tlab', box).forEach((l, k) => l.innerHTML = (cur.labels && cur.labels[k]) || '');
     if (fb) { fb.textContent = ''; fb.className = 'feedback tfb'; }
     const first = ins[0]; if (first && opts.focus !== false && box.closest('.slide.active')) first.focus();
   };
@@ -1136,8 +1137,10 @@ function levels(host, sets) {
       const nb = $('.nexth', p); if (nb) nb.onclick = () => $('.lvhint', card).click();
     };
     $('.lvsol', card).onclick = () => showPop(slide, 'sol', 'Uitwerking', it.sol);
+    const fbEl = $('.lvfb', card);
     $('.lvcheck', card).onclick = () => {
-      const ok = it.check ? it.check(card, $('.lvfb', card)) : checkInputs(card, $('.lvfb', card));
+      const ok = it.check ? it.check(card, fbEl) : checkInputs(card, fbEl);
+      fbEl.classList.add('lvfb');
       $('.lvsol', card).disabled = false; $('.lvsol', card).title = '';
       if (ok && !done[lv][k]) { done[lv][k] = true; const b = $(`.lvdots [data-k="${k}"]`, host); b.classList.add('done'); b.textContent = '✓'; }
     };

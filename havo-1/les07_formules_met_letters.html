@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les 7 · Formules met letters · wis4all</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>:root{
+  --ink:#1d2433; --muted:#5b6476; --bg:#f6f7fb; --card:#ffffff; --line:#d9deea;
+  --brand:#1f4e8c; --brand2:#2a7fbf; --accent:#e4572e; --ok:#1e8a4c; --warn:#b26b00;
+  --hint:#fff7e0; --hintline:#f0c64a; --ans:#e9f7ef; --ansline:#5cbf86;
+  --q1:#dbeafe; --q2:#fde2e2; --q3:#e6f4d9; --q4:#fdf0d5;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:19px;line-height:1.5}
+h1,h2,h3{font-family:"Nunito","Segoe UI",system-ui,sans-serif;line-height:1.2;margin:.2em 0 .5em}
+h1{font-size:1.5rem} h2{font-size:1.7rem;color:var(--brand)} h3{font-size:1.2rem}
+button{font:inherit;cursor:pointer}
+main{max-width:1180px;margin:0 auto;padding:1.2rem 1rem 4rem}
+section.phase{display:none}
+section.phase.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.3rem;margin:0 0 1rem;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.row{display:flex;gap:1.2rem;flex-wrap:wrap}
+.row>.col{flex:1 1 360px;min-width:0}
+.goal{border-left:6px solid var(--brand2)}
+.goal ul{margin:.2rem 0 0 1.1rem;padding:0}
+.label{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--brand2);border-radius:6px;padding:.05rem .45rem;margin-bottom:.4rem}
+.label.orange{background:var(--accent)} .label.green{background:var(--ok)} .label.gray{background:#6b7280}
+.big{font-size:1.35rem}
+.huge{font-size:2.6rem;font-weight:800;text-align:center;margin:.5rem 0}
+.muted{color:var(--muted)}
+.btn{background:var(--brand2);color:#fff;border:0;border-radius:10px;padding:.45rem 1rem;font-weight:700}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:#fff;color:var(--brand2);border:2px solid var(--brand2)}
+.btn.orange{background:var(--accent)}
+.btn.small{padding:.25rem .65rem;font-size:.9rem}
+.hints{margin-top:.7rem}
+.hint{display:none;background:var(--hint);border:1px solid var(--hintline);border-radius:10px;padding:.5rem .8rem;margin-top:.45rem}
+.hint.show{display:block;animation:fade .2s ease}
+.hint b{color:var(--warn)}
+.hintbtn{background:#fff;border:2px solid var(--hintline);color:#7a5600;border-radius:10px;padding:.3rem .8rem;font-weight:700}
+.hintbtn[disabled]{opacity:.45;cursor:default}
+.answer{display:none;background:var(--ans);border:1px solid var(--ansline);border-radius:10px;padding:.55rem .85rem;margin-top:.7rem}
+.reveal{display:none} .reveal.show{display:block;animation:fade .2s ease}
+.grid-wrap{position:relative;max-width:520px}
+.grid-svg{width:100%;height:auto;display:block;background:#fff;border-radius:10px;touch-action:none}
+.grid-read{font-weight:800;color:var(--brand);min-height:1.6em;margin-top:.3rem}
+.feedback{font-weight:700;margin-top:.4rem;min-height:1.4em}
+.feedback.good{color:var(--ok)} .feedback.bad{color:var(--accent)}
+input.num{width:4.2em;font:inherit;font-size:1.05rem;padding:.15rem .3rem;border:2px solid var(--line);border-radius:8px;text-align:center}
+input.num.good{border-color:var(--ok);background:#effaf3} input.num.bad{border-color:var(--accent);background:#fff1ec}
+select{font:inherit;padding:.15rem .3rem;border:2px solid var(--line);border-radius:8px}
+.task-nav{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.8rem}
+.dots{display:flex;gap:.3rem;flex-wrap:wrap}
+.dots button{width:2.1rem;height:2.1rem;border-radius:50%;border:2px solid var(--line);background:#fff;font-weight:800;color:var(--muted);font-size:.9rem}
+.dots button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.task-card h3{font-size:1.55rem;color:var(--accent);margin-bottom:.3rem}
+.task-card .prompt{font-size:1.3rem}
+.lvl{font-size:.8rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.6rem;margin-top:.8rem}
+.group{background:#fff;border:2px solid var(--brand2);border-radius:12px;padding:.5rem .7rem}
+.group h4{margin:0 0 .25rem;color:var(--brand2)}
+textarea{width:100%;font:inherit;font-size:.95rem;border:2px solid var(--line);border-radius:10px;padding:.5rem;min-height:7rem}
+.norms{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6rem}
+.norm{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem}
+.norm .ic{font-size:1.6rem}
+.theory{background:#eef6ff;border:2px solid #9cc3ec;border-radius:14px;padding:.8rem 1rem}
+.theory b{color:var(--brand)}
+table.signs{border-collapse:collapse;width:100%;font-size:1.1rem}
+table.signs th,table.signs td{border:1px solid var(--line);padding:.4rem .6rem;text-align:center}
+table.signs th{background:#f0f3fa}
+.qcell{cursor:pointer;color:var(--muted)} .qcell.show{color:var(--ink);font-weight:800}
+.pill{display:inline-block;background:#eef2ff;border-radius:999px;padding:.05rem .6rem;font-weight:700;color:var(--brand)}
+.qbtns{display:flex;gap:.4rem;flex-wrap:wrap;margin:.4rem 0}
+.qbtns button{border:2px solid var(--brand2);background:#fff;color:var(--brand2);border-radius:10px;padding:.3rem .8rem;font-weight:800;min-width:3.2rem}
+.qbtns button.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.qbtns button.bad{background:var(--accent);border-color:var(--accent);color:#fff}
+.alltasks .task-card{page-break-inside:avoid}
+.notes-temp{border:2px dashed var(--brand2);border-radius:14px;padding:.8rem 1rem;background:#fff}
+.small{font-size:.88rem}
+footer.note{max-width:1180px;margin:0 auto 2rem;padding:0 1rem;color:var(--muted);font-size:.85rem}
+li.reveal.show{display:list-item}
+.chk{display:block;background:#fff;border:2px solid var(--line);border-radius:10px;padding:.35rem .7rem;margin:.3rem 0;cursor:pointer}
+.chk.good{border-color:var(--ok);background:#effaf3}.chk.bad{border-color:var(--accent);background:#fff1ec}
+.chk input{transform:scale(1.2);margin-right:.4rem}
+.schrift{background:#fffdf5;border:2px solid #e9d9a6;border-radius:14px;padding:.8rem 1rem}
+.schrift h3::before{content:"✏️ "}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.kd{font-size:.8rem;color:var(--muted)}
+
+/* lichtblauwe invulvakken en keuzelijsten, donkere tekst */
+:root{color-scheme:light}
+input.num,select,textarea{background-color:#e7f1fb;color:#1d2433}
+input.num.good{background-color:#effaf3}input.num.bad{background-color:#fff1ec}
+option{color:#1d2433;background-color:#fff}
+/* ---------- dia-opmaak: alles past op één scherm ---------- */
+html,body{height:100%;overflow:hidden;background:#e9edf5}
+.dk-top{position:fixed;top:0;left:0;right:0;height:46px;background:var(--brand);color:#fff;display:flex;align-items:center;gap:.7rem;padding:0 1rem;z-index:30}
+.dk-top .title{font-weight:800;font-size:1rem;margin-right:auto;line-height:1.1}
+.dk-top .title small{display:block;font-weight:600;opacity:.8;font-size:.72rem}
+.dk-bot{position:fixed;bottom:0;left:0;right:0;height:50px;background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;gap:.5rem;padding:0 .8rem;z-index:30}
+.dk-bot .pills{display:flex;gap:.3rem;flex-wrap:nowrap;overflow:hidden;margin:0 auto}
+.dk-bot .pills button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.15rem .7rem;font-size:.82rem;color:var(--muted);white-space:nowrap}
+.dk-bot .pills button .min{font-weight:800;color:var(--brand2);margin-right:.25rem}
+.dk-bot .pills button.active{background:var(--brand2);border-color:var(--brand2);color:#fff}
+.dk-bot .pills button.active .min{color:#fff}
+.dk-bot .nav{background:var(--brand2);color:#fff;border:0;border-radius:10px;padding:.35rem .9rem;font-weight:800}
+.dk-bot .nav[disabled]{opacity:.35}
+.dk-bot .count{font-weight:800;color:var(--brand);min-width:4.5em;text-align:center;font-size:.9rem}
+.dk-bot .fs{background:#fff;border:1px solid var(--line);border-radius:8px;padding:.25rem .5rem}
+#stage{position:fixed;top:46px;bottom:50px;left:0;right:0;overflow:hidden}
+.slide{position:absolute;left:50%;top:50%;width:1280px;height:720px;background:#fff;border-radius:18px;box-shadow:0 4px 24px rgba(20,40,80,.12);padding:26px 40px 22px;display:none;font-size:22px;line-height:1.4;overflow:hidden}
+.slide.active{display:block}
+.slide h2{font-size:34px;margin:0 0 14px;color:var(--brand)}
+.slide h3{font-size:24px;margin:.2em 0 .4em}
+.slide .kicker{display:inline-block;font-size:14px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px;margin-bottom:6px}
+.slide .kicker.orange{background:var(--accent)} .slide .kicker.green{background:var(--ok)} .slide .kicker.gray{background:#6b7280}
+.slide .dianr{position:absolute;top:14px;right:22px;font-size:15px;font-weight:800;color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.cols.l{grid-template-columns:1.25fr 1fr} .cols.r{grid-template-columns:1fr 1.25fr} .cols.three{grid-template-columns:1fr 1fr 1fr;gap:22px}
+.box{background:#f6f8fc;border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.slide .theory{font-size:21px}
+.slide ul,.slide ol{margin:.2em 0 .4em 1.2em;padding:0}
+.slide li{margin:.15em 0}
+.slide .feedback{min-height:1.5em;font-size:19px}
+.slide .small{font-size:17px}
+.slide input.num{font-size:20px;width:3.6em}
+.slide select{font-size:19px}
+.slide textarea{min-height:90px;font-size:19px}
+.slide .chk{font-size:19px;padding:.3rem .6rem;margin:.25rem 0}
+.slide .grid-read{font-size:19px}
+.big{font-size:26px}
+/* knoppen voor hints, antwoorden en tips */
+.popbtns{display:inline-flex;gap:.4rem;flex-wrap:wrap;vertical-align:middle}
+.hintbtn{font-size:18px}
+.ansbtn,.tipbtn,.solbtn2{border:2px solid var(--ansline);background:#fff;color:#1e6b3e;border-radius:10px;padding:.25rem .7rem;font-weight:800;font-size:17px}
+.tipbtn{border-color:#c9bdf5;color:#5b3fc4}
+.slide .answer,.slide .tipnote,.slide .solution,.slide .hint{display:none!important}
+/* venster op de dia */
+.pop{position:absolute;right:26px;bottom:22px;width:520px;max-height:430px;overflow:auto;background:#fff;border:3px solid var(--hintline);border-radius:16px;box-shadow:0 10px 34px rgba(0,0,0,.22);padding:14px 18px 14px;z-index:20;display:none;font-size:20px}
+.pop.show{display:block;animation:fade .18s ease}
+.pop.ans{border-color:var(--ansline)} .pop.tip{border-color:#c9bdf5} .pop.sol{border-color:var(--ansline)}
+.pop .poph{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:6px}
+.pop .x{border:0;background:#eef2f8;border-radius:8px;width:32px;height:32px;font-size:18px}
+.pop .popfoot{margin-top:10px;text-align:right}
+@media print{body{overflow:visible}.dk-top,.dk-bot{display:none}#stage{position:static}.slide{position:relative;display:block!important;transform:none!important;left:0;top:0;margin:10px auto;page-break-after:always}}
+.streak{letter-spacing:.15rem}
+.fz2{display:grid;grid-template-columns:470px 1fr;column-gap:34px;align-items:start}
+.fz2>.grid-wrap{grid-row:1/span 4;max-width:470px!important}
+.fz2>p:first-of-type{margin-top:0}
+.slide .schrift{font-size:21px}
+.slide table.signs.tight td{padding:3px 8px}
+.mc{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.mc button{text-align:left;border:2px solid var(--line);background:#fff;color:#1d2433;border-radius:10px;padding:8px 12px;font-size:20px}
+.mc button.good{border-color:var(--ok);background:#effaf3}.mc button.bad{border-color:var(--accent);background:#fff1ec}
+.slide .qbtns button{font-size:20px}
+.cols.three ol.steps{min-height:150px;margin-bottom:8px}
+
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:4px 0 14px}
+.cards4 div{background:#fff;border:3px solid var(--brand2);border-radius:14px;text-align:center;font-size:34px;font-weight:800;padding:8px 0;color:var(--brand)}
+table.reg{border-collapse:collapse;margin:4px 0 12px}
+table.reg td{border:1px solid var(--line);padding:6px 14px;text-align:center}
+table.reg td.arrow{border:0;color:var(--accent);font-weight:800;font-size:18px}
+
+table.dt{border-collapse:collapse;font-size:20px;margin:6px 0}
+table.dt th,table.dt td{border:1px solid #9cc3ec;padding:4px 10px;text-align:center;min-width:44px}
+table.dt th{background:#eef6ff;text-align:left;white-space:nowrap}
+table.dt input.num{width:3.4em}
+.tq{font-size:30px;font-weight:800;color:var(--brand);margin:10px 0 14px;line-height:1.3}
+.slide input[type=range]{width:100%;accent-color:var(--brand2)}
+.formula{display:inline-block;background:#eef6ff;border:2px solid #9cc3ec;border-radius:12px;padding:6px 14px;font-size:24px;font-weight:700}
+.sketches{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sketches>div{border:2px solid var(--line);border-radius:12px;padding:6px;text-align:center;font-weight:800}
+/* ---------- wis4all-zelfstudie ---------- */
+.dk-top .home{color:#fff;text-decoration:none;font-weight:800;background:rgba(255,255,255,.16);border-radius:10px;padding:.25rem .75rem;font-size:.95rem;white-space:nowrap}
+.dk-top .home:hover{background:rgba(255,255,255,.3)}
+.dk-top .bar{width:170px;height:9px;background:rgba(255,255,255,.25);border-radius:9px;overflow:hidden;flex:none}
+.dk-top .bar>div{height:100%;width:0;background:#ffd166;transition:width .25s}
+input.coord,input.txt{font:inherit;font-size:20px;width:6.6em;padding:.15rem .4rem;border:2px solid var(--line);border-radius:8px;text-align:center;background-color:#e7f1fb;color:#1d2433;font-variant-numeric:tabular-nums}
+input.txt{width:9em}
+input.coord.good,input.txt.good{border-color:var(--ok);background-color:#effaf3}
+input.coord.bad,input.txt.bad{border-color:var(--accent);background-color:#fff1ec}
+select.good{background-color:#effaf3}
+.solbtn2[disabled]{opacity:.4;cursor:not-allowed}
+.lvtabs{display:flex;gap:10px;align-items:center;margin:0 0 12px}
+.lvtabs [data-lv]{border:3px solid var(--c);background:#fff;color:var(--c);border-radius:12px;padding:6px 22px;font-weight:800;font-size:22px}
+.lvtabs [data-lv].active{background:var(--c);color:#fff}
+.lvdots{display:flex;gap:8px;margin-left:22px}
+.lvdots button{width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:#fff;font-weight:800;color:var(--muted);font-size:18px}
+.lvdots button.active{border-color:var(--brand2);color:var(--brand2);box-shadow:0 0 0 3px #cfe3f5}
+.lvdots button.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.lvcard{background:#f6f8fc;border:1px solid var(--line);border-radius:14px;padding:14px 20px;min-height:470px}
+.lvgrid{display:grid;grid-template-columns:440px 1fr;gap:30px;align-items:start}
+.lvfig .grid-svg,.lvfig svg{max-width:440px}
+.lvq p{margin:.35em 0}
+.lvbtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.tbox .tq{font-size:28px}
+.nextles a{display:inline-block;background:var(--brand2);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:.4rem 1rem}
+.slide textarea{background-color:#e7f1fb}
+</style></head><body>
+<header class="dk-top"><a class="home" href="https://www.wis4all.online/" title="Naar de homepage wis4all.online">🏠 wis4all.online</a><a class="home" href="https://www.wis4all.online/havo-1/" title="Naar alle lessen van HAVO 1">📚 HAVO 1</a><div class="title">Les 7 · Formules met letters <small>MAVO/HAVO 1 · Onderwerp: formules met letters invullen en terugrekenen</small></div><div class="bar" title="Hoe ver je bent in deze les"><div></div></div></header>
+<div id="stage">
+<!-- ============ START ============ -->
+<section class="slide" data-phase="Start">
+  <span class="kicker orange">Denkopdracht</span>
+  <h2>Kan het korter?</h2>
+  <div class="cols">
+    <div>
+      <p style="margin-top:0">Een supermarkt bezorgt boodschappen. Eerst stond er op de website deze woordformule:</p>
+      <p><span class="formula">bezorgkosten in euro's = 3 · aantal kratten + 5</span></p>
+      <p>Op de nieuwe website staat:</p>
+      <p><span class="formula">K = 3 · k + 5</span></p>
+    </div>
+    <div>
+      <p style="margin-top:0"><b>1.</b> Noem een voordeel en een nadeel van de nieuwe formule.</p>
+      <textarea placeholder="Voordeel: …&#10;Nadeel: …"></textarea>
+      <p><b>2.</b> Wat zou de supermarkt onder de formule moeten zetten, zodat iedereen hem snapt?</p>
+      <div class="popbtns">
+        <div class="hints"><div class="hint">Welke formule schrijf je sneller op?</div><div class="hint">Weet iedereen wat de letters K en k betekenen? En in welke eenheid de kosten zijn?</div></div>
+        <div class="solution" data-label="👀 Vergelijk met een voorbeeld" data-title="Voordeel en nadeel">Voordeel: de formule met letters is <b>korter</b> en sneller op te schrijven.<br>Nadeel: je weet niet meer <b>wat de letters betekenen</b>, en ook niet of de kosten in euro’s zijn.<br>Daarom zet je eronder: <i>“Hierin is K de bezorgkosten in euro’s en k het aantal kratten.”</i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker gray">Opwarmer</span>
+  <h2>Nog één keer een woordformule</h2>
+  <div class="cols" id="warm" data-enterscope>
+    <div>
+      <p style="margin-top:0">Een kano huren: <span class="formula">huurprijs in euro's = 9 + 6 · aantal uren</span></p>
+      <p><b>a.</b> 4 uur huren kost € <input class="num" data-ans="33"></p>
+      <p><b>b.</b> 7 uur huren kost € <input class="num" data-ans="51"></p>
+      <p><b>c.</b> Je betaalt € 39. Je huurde <input class="num" data-ans="5"> uur.</p>
+      <p><button class="btn" id="cWarm" data-enter>Controleer</button> <span class="feedback" id="fbWarm"></span></p>
+    </div>
+    <div class="box"><div class="popbtns"><div class="hints"><div class="hint">Eerst keer: 6 · 4. Dan plus 9.</div><div class="hint">c: 39 − 9 = 30. Hoeveel keer 6 is 30?</div></div>
+      <div class="solution">a. 9 + 24 = 33 · b. 9 + 42 = 51 · c. 39 − 9 = 30, 30 : 6 = 5 uur</div></div></div>
+  </div>
+</section>
+
+<!-- ============ LEERDOEL ============ -->
+<section class="slide" data-phase="Leerdoel">
+  <span class="kicker">Leerdoel</span>
+  <h2>Wat leer je vandaag, en waarom?</h2>
+  <div class="cols">
+    <div class="box" style="border-left:6px solid var(--brand2)">
+      <p class="big" style="margin-top:0"><b>Ik kan rekenen met formules waar letters in voorkomen.</b></p>
+      <b>Zo weet je dat het gelukt is</b>
+      <ul><li>Ik weet wat de letter in een formule betekent.</li><li>Ik kan een getal invullen voor de letter en uitrekenen.</li><li>Ik kan terugrekenen naar de waarde van de letter.</li></ul>
+    </div>
+    <div><div class="box">
+      <h3 style="margin-top:0">Woorden van vandaag</h3>
+      <table class="signs tight" style="font-size:18px;text-align:left">
+        <tr><td style="text-align:left"><b>formule</b></td><td style="text-align:left">rekenregel, korter geschreven met letters</td></tr>
+        <tr><td style="text-align:left"><b>letter</b></td><td style="text-align:left">staat voor een getal dat je zelf invult, bijvoorbeeld u voor uren</td></tr>
+        <tr><td style="text-align:left"><b>invullen</b></td><td style="text-align:left">het getal op de plaats van de letter zetten</td></tr>
+        <tr><td style="text-align:left"><b>“hierin is …”</b></td><td style="text-align:left">zin die zegt wat de letter betekent</td></tr>
+      </table>
+    </div>
+      <p style="margin:12px 0 0;font-size:20px"><b>Waarom?</b> In de natuurkunde, op je rekenmachine en in spreadsheets werk je met formules met letters. <b>NaSk:</b> afstand = snelheid · tijd wordt s = v · t.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ UITLEG ============ -->
+<section class="slide" data-phase="Uitleg">
+  <span class="kicker">Uitleg</span>
+  <h2>Een letter in plaats van woorden</h2>
+  <div class="cols">
+    <div>
+      <div class="theory">
+        <ul>
+          <li>Woordformule voor een supboard huren: <b>huurprijs = 9 + 6 · aantal uren</b></li>
+          <li>Korter: <b>huurprijs = 9 + 6 · u</b>. <i>Hierin is u het aantal uren.</i></li>
+          <li>Voor u kun je allerlei getallen invullen.</li>
+          <li>Huur je 4 uur, dan is u = 4: huurprijs = 9 + 6 · 4 = 9 + 24 = 33 euro.</li>
+          <li>Zeg altijd <b>wat de letter betekent</b>.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="box">
+      <p style="margin-top:0"><b>Kies u:</b> <input type="range" id="uSl" min="0" max="10" value="4"></p>
+      <p class="big" id="uOut" style="line-height:1.7"></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker orange">Kijk mee</span>
+  <h2>Het gewicht van een babyneushoorn</h2>
+  <div class="cols">
+    <div>
+      <p style="margin-top:0"><span class="formula">gewicht = 50 + 2 · d</span><br>Hierin is <b>d</b> het aantal dagen na de geboorte en het gewicht in kg.</p>
+      <ol id="m1" class="steps" style="font-size:21px">
+        <li>“Na <b>6 dagen</b>: d = 6.”</li>
+        <li>“gewicht = 50 + 2 · 6 = 50 + 12 = <b>62 kg</b>.”</li>
+        <li>“Na een <b>jaar</b>: een jaar is 365 dagen, dus d = 365.”</li>
+        <li>“gewicht = 50 + 2 · 365 = 50 + 730 = <b>780 kg</b>.”</li>
+      </ol>
+      <button class="btn" id="m1b">Volgende denkstap</button>
+      <div id="nuQ" data-enterscope style="margin-top:12px"><p><b>Nu jij:</b> d = 30 geeft gewicht = <input class="num" data-ans="110"> kg <button class="btn small" id="cQ" data-enter>Controleer</button> <span class="feedback" id="fbQ"></span></p></div>
+    </div>
+    <div class="box">
+      <h3 style="margin-top:0">Netjes opschrijven</h3>
+      <p style="font-size:22px;margin:0;line-height:1.6">d = 6 geeft<br>gewicht = 50 + 2 · 6<br>gewicht = 50 + 12 = 62<br>De neushoorn weegt 62 kg.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker orange">Kijk mee</span>
+  <h2>Wat zegt de formule? En terugrekenen</h2>
+  <div class="cols">
+    <div>
+      <p style="margin-top:0"><span class="formula">lengte = 10 + 1,5 · w</span><br>Hierin is <b>w</b> het aantal weken dat een kitten oud is, en de lengte in cm.</p>
+      <ol id="m2" class="steps" style="font-size:21px">
+        <li>“Bij de geboorte is w = 0: lengte = 10 cm. Dat is het <b>getal vooraan</b>.”</li>
+        <li>“Elke week komt er <b>1,5 cm</b> bij: het getal vóór de letter.”</li>
+        <li>“Na hoeveel weken is hij 19 cm? Er is 19 − 10 = 9 cm bij gekomen.”</li>
+        <li>“9 : 1,5 = <b>6 weken</b>.”</li>
+      </ol>
+      <button class="btn" id="m2b">Volgende denkstap</button>
+      <div id="nuQ2" data-enterscope style="margin-top:12px"><p><b>Nu jij:</b> na hoeveel weken is de kitten 25 cm? <input class="num" data-ans="10"> weken <button class="btn small" id="cQ2" data-enter>Controleer</button> <span class="feedback" id="fbQ2"></span></p></div>
+    </div>
+    <div class="box">
+      <div id="m2tab"></div>
+      <div class="popbtns" style="margin-top:8px"><div class="hints"><div class="hint">Hoeveel cm is erbij gekomen sinds de geboorte?</div><div class="hint">Deel dat door 1,5.</div></div>
+        <div class="solution">25 − 10 = 15 cm erbij. 15 : 1,5 = 10 weken.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OEFENEN ============ -->
+<section class="slide" data-phase="Oefenen">
+  <span class="kicker green">Oefenen</span>
+  <h2>Vul in en reken uit</h2>
+  <div class="tbox" id="tr1">
+    <p class="tq"></p>
+    <p>Antwoord: <span class="tin"></span> <button class="btn tcheck">Controleer</button></p>
+    <p class="feedback tfb"></p>
+    <p>Haal <b>5 keer op rij</b> goed: <span class="streak big tstreak">○○○○○</span></p>
+    <p><button class="btn ghost small tnew">Andere vraag</button></p>
+    <div class="popbtns"><div class="hints"><div class="hint">Zet het getal op de plaats van de letter. Eerst keer, dan plus of min.</div><div class="hint">Terugrekenen: eerst het getal vooraan eraf, dan delen door het getal vóór de letter.</div></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker green">Oefenen</span>
+  <h2>Welke formule hoort erbij?</h2>
+  <div class="cols">
+    <div>
+      <p style="margin-top:0"><b>a.</b> Bij de bowlingbaan huur je schoenen voor € 3 en betaal je € 5 per spelletje. Hierin is s het aantal spelletjes.</p>
+      <div class="mc" data-fb="fbA">
+        <button data-why="Dan betaal je 3 euro per spelletje en 5 euro voor de schoenen. Omgedraaid!">bedrag = 3 · s + 5</button>
+        <button data-ok data-why="Goed: 3 betaal je één keer, 5 per spelletje.">bedrag = 3 + 5 · s</button>
+        <button data-why="Hier staat 8 · s: dan zou elk spelletje 8 euro kosten.">bedrag = (3 + 5) · s</button>
+      </div>
+      <p class="feedback" id="fbA"></p>
+    </div>
+    <div>
+      <p style="margin-top:0"><b>b.</b> Een vliegtuig vliegt op 9 km hoogte en gaat landen. Elke minuut komt het 0,5 km lager. Hierin is m het aantal minuten.</p>
+      <div class="mc" data-fb="fbB">
+        <button data-ok data-why="Goed: je begint bij 9 en per minuut gaat er 0,5 af.">hoogte = 9 − 0,5 · m</button>
+        <button data-why="Lager betekent: er gaat iets af. Hier komt er iets bij.">hoogte = 9 + 0,5 · m</button>
+        <button data-why="Dan begin je bij 0,5 km en gaat er 9 km per minuut af.">hoogte = 0,5 − 9 · m</button>
+      </div>
+      <p class="feedback" id="fbB"></p>
+      <div class="popbtns"><div class="hints"><div class="hint">Wat heb je aan het begin (bij 0 spelletjes of 0 minuten)? Dat getal staat vooraan.</div><div class="hint">Wat komt er per stuk bij of af? Dat getal staat vóór de letter.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IN JE SCHRIFT ============ -->
+<section class="slide" data-phase="In je schrift">
+  <span class="kicker orange">In je schrift</span>
+  <h2>De kartbaan</h2>
+  <div class="cols l">
+    <div class="schrift">
+      <p style="margin-top:0">Een kartbaan rekent: <span class="formula">K = 15 + 4 · r</span></p>
+      <ol>
+        <li>Schrijf op: “Hierin is K … en r …” Kies zelf een goede betekenis en eenheid.</li>
+        <li>Bereken de prijs voor 3 rondes en voor 6 rondes. Schrijf: r = 3 geeft …</li>
+        <li>Maak een tabel voor r = 0, 1, 2, 3, 4, 5.</li>
+        <li>Lisa betaalt € 55. Hoeveel rondes heeft ze gereden? Schrijf je berekening op.</li>
+        <li>Wat betekent de 15 in de formule? En de 4?</li>
+      </ol>
+      <div class="popbtns"><div class="hints"><div class="hint">r = 3 geeft K = 15 + 4 · 3 = …</div><div class="hint">Vraag 4: 55 − 15 = 40. Hoeveel keer 4 is 40?</div><div class="hint">Vraag 5: wat betaal je bij 0 rondes?</div></div></div>
+    </div>
+    <div class="box">
+      <h3 style="margin-top:0">Denk aan</h3>
+      <ul><li>“Hierin is …”</li><li>“r = … geeft”</li><li>Eerst keer, dan plus</li><li>Antwoord in een zin</li></ul>
+      <p class="small muted" style="margin-bottom:0">Klaar? Ga naar de volgende dia en controleer.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Controleer je antwoorden</span>
+  <h2>Klopt het?</h2>
+  <div class="cols">
+    <div id="q1" data-enterscope>
+      <p style="margin-top:0"><b>2.</b> 3 rondes: € <input class="num" data-ans="27"> &nbsp; 6 rondes: € <input class="num" data-ans="39"></p>
+      <p><b>3.</b> Tabel: <span id="t-kart"></span></p>
+      <p><b>4.</b> Lisa reed <input class="num" data-ans="10"> rondes.</p>
+      <p><b>5.</b> De 15 is <select data-ans="vast"><option value="">kies…</option><option value="vast">het vaste bedrag dat je altijd betaalt</option><option value="ronde">het bedrag per ronde</option><option value="aantal">het aantal rondes</option></select></p>
+      <p><button class="btn" id="cq1" data-enter>Controleer</button> <span class="feedback" id="fbq1"></span></p>
+      <div class="popbtns"><div class="solution">1. Hierin is K de prijs in euro’s en r het aantal rondes · 2. 15 + 12 = 27 en 15 + 24 = 39 · 3. 15, 19, 23, 27, 31, 35 · 4. 55 − 15 = 40, 40 : 4 = 10 rondes · 5. de 15 betaal je altijd; de 4 betaal je per ronde</div></div>
+    </div>
+    <div class="box">
+      <h3 style="margin-top:0">Klaar? Zo ga je verder</h3>
+      <p style="border-left:5px solid var(--brand2);padding-left:10px"><b>Oefenen op niveau</b> (dia 11): kies Basis, Plus of Extra. Bij elke opgave krijg je hints, en na een poging de uitwerking.</p>
+      <p style="border-left:5px solid var(--ok);padding-left:10px"><b>Eindeloos oefenen</b> (dia 12): steeds nieuwe formules. Haal 5 op rij.</p>
+      <p><button class="btn small" data-goto="11">Naar oefenen op niveau →</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OEFENEN OP NIVEAU ============ -->
+<section class="slide" data-phase="Oefenen op niveau" data-name="lv">
+  <span class="kicker green">Oefenen op niveau</span>
+  <h2>Kies je niveau</h2>
+  <div id="lv"></div>
+</section>
+
+<section class="slide" data-name="eind">
+  <span class="kicker green">Eindeloos oefenen</span>
+  <h2>Steeds een nieuwe formule</h2>
+  <div class="tbox" id="tr2">
+    <p class="tq"></p>
+    <p>Antwoord: <span class="tin"></span> <button class="btn tcheck">Controleer</button></p>
+    <p class="feedback tfb"></p>
+    <p>Op rij: <span class="streak big tstreak">○○○○○</span></p>
+    <p class="small muted tscore"></p>
+    <p><button class="btn ghost small tnew">Andere vraag</button></p>
+  </div>
+</section>
+
+<!-- ============ AFSLUITING ============ -->
+<section class="slide" data-phase="Afsluiting">
+  <span class="kicker orange">Exit ticket</span>
+  <h2>Punten bij een quiz</h2>
+  <div class="cols" id="exit" data-enterscope>
+    <div>
+      <p style="margin-top:0">Bij een schoolquiz krijgt een team punten: <span class="formula">P = 20 + 5 · v</span></p>
+      <p><b>1.</b> Wat betekent v? <select data-ans="v"><option value="">kies…</option><option value="v">het aantal goede antwoorden</option><option value="p">het aantal punten</option><option value="t">het aantal teams</option></select></p>
+      <p><b>2.</b> Een team heeft 6 vragen goed. P = <input class="num" data-ans="50"></p>
+      <p><b>3.</b> Een team heeft geen vraag goed. P = <input class="num" data-ans="20"></p>
+      <p><b>4.</b> Een team heeft 65 punten. Het had <input class="num" data-ans="9"> vragen goed.</p>
+      <p><button class="btn" id="cExit" data-enter>Controleer</button> <span class="feedback" id="fbExit"></span></p>
+      <p class="small" id="exitAdvice"></p>
+    </div>
+    <div class="box"><p style="margin-top:0">P is het aantal punten.</p><p class="small muted">Tip: “v = 6 geeft …”. Bij terugrekenen: eerst 20 eraf, dan delen door 5.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Terug naar het leerdoel</span>
+  <h2>Hoe ver ben je?</h2>
+  <div class="cols">
+    <div class="box" style="border-left:6px solid var(--brand2)">
+      <p class="big" style="margin-top:0">“Ik kan rekenen met formules waar letters in voorkomen.”</p>
+      <div class="qbtns" id="ldc">
+        <button data-msg="Mooi! Maak de Extra-opgaven op dia 11 en ga daarna door naar les 8.">Ja</button>
+        <button data-msg="Bijna. Maak Basis en Plus op dia 11. Begin elke berekening met “… = … geeft”.">Bijna</button>
+        <button data-msg="Nog niet. Kijk dia 4 t/m 6 nog eens rustig door en maak daarna Basis op dia 11. Vraag je docent om hulp als het blijft haperen.">Nog niet</button>
+      </div>
+      <p class="feedback good" id="ldcMsg"></p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Reflectie</h3>
+      <p style="margin:.2em 0">Maak de zinnen af. Typ op de plek van de puntjes.</p>
+      <textarea class="reflect" style="min-height:130px">Een letter in een formule staat voor … . Onder een formule schrijf ik altijd … .</textarea>
+      <p style="margin:.3em 0"><button class="btn small reflectchk">Klaar</button> <span class="feedback reflectfb"></span></p>
+      <p><b>Volgende les:</b> wat betekent 10u? En rekenen met negatieve getallen in formules.</p>
+      <p class="nextles"></p>
+    </div>
+  </div>
+</section>
+</div>
+<footer class="dk-bot"><button class="nav" id="prevS">← Vorige</button><div class="pills"></div><span class="count"></span><button class="fs" id="fsBtn" title="Volledig scherm">⛶</button><button class="nav" id="nextS">Volgende →</button></footer>
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+function fmt(v) {
+  const neg = v < 0, a = Math.abs(v);
+  let s;
+  if (Number.isInteger(a)) s = String(a);
+  else if (Math.abs(a * 2 - Math.round(a * 2)) < 1e-9) s = (Math.floor(a) ? Math.floor(a) : '') + '½';
+  else s = String(Math.round(a * 100) / 100).replace('.', ',');
+  return (neg ? '−' : '') + s;
+}
+function pt(x, y) { return `(${fmt(x)}, ${fmt(y)})`; }
+
+function parseNum(raw) {
+  if (raw == null) return NaN;
+  let s = String(raw).trim().replace(/[−–—]/g, '-').replace(/\s+/g, ' ');
+  if (!s) return NaN;
+  let neg = false;
+  if (s[0] === '-') { neg = true; s = s.slice(1).trim(); }
+  let v;
+  let m;
+  if ((m = s.match(/^(\d+)?\s*½$/))) v = (m[1] ? +m[1] : 0) + 0.5;
+  else if ((m = s.match(/^(\d+)\s+(\d+)\/(\d+)$/))) v = +m[1] + (+m[2] / +m[3]);
+  else if ((m = s.match(/^(\d+)\/(\d+)$/))) v = +m[1] / +m[2];
+  else v = parseFloat(s.replace(',', '.'));
+  if (!/^[\d.,\/½ ]+$/.test(s)) return NaN;
+  return neg ? -v : v;
+}
+
+/* ---------- assenstelsel ---------- */
+function drawGrid(container, opts) {
+  const o = Object.assign({
+    xmin: -5, xmax: 5, ymin: -5, ymax: 5, size: 40, numbers: true, axes: true,
+    points: [], segments: [], polygons: [], interactive: false, snap: 1,
+    quadrants: false, onPick: null, readout: true, step: 1, markers: []
+  }, opts);
+  const pad = 30;
+  const W = (o.xmax - o.xmin) * o.size, H = (o.ymax - o.ymin) * o.size;
+  const X = x => pad + (x - o.xmin) * o.size, Y = y => pad + (o.ymax - y) * o.size;
+  const has0x = o.xmin <= 0 && o.xmax >= 0, has0y = o.ymin <= 0 && o.ymax >= 0;
+  let s = `<svg class="grid-svg" viewBox="0 0 ${W + 2 * pad} ${H + 2 * pad}" xmlns="http://www.w3.org/2000/svg">`;
+  s += `<defs><marker id="arr${container.id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2433"/></marker></defs>`;
+  if (o.quadrants && has0x && has0y) {
+    const q = [
+      { x1: 0, x2: o.xmax, y1: o.ymax, y2: 0, c: 'var(--q1)', n: 'I' },
+      { x1: o.xmin, x2: 0, y1: o.ymax, y2: 0, c: 'var(--q2)', n: 'II' },
+      { x1: o.xmin, x2: 0, y1: 0, y2: o.ymin, c: 'var(--q3)', n: 'III' },
+      { x1: 0, x2: o.xmax, y1: 0, y2: o.ymin, c: 'var(--q4)', n: 'IV' }];
+    q.forEach(r => {
+      s += `<rect x="${X(r.x1)}" y="${Y(r.y1)}" width="${X(r.x2) - X(r.x1)}" height="${Y(r.y2) - Y(r.y1)}" fill="${r.c}"/>`;
+      s += `<text x="${(X(r.x1) + X(r.x2)) / 2}" y="${(Y(r.y1) + Y(r.y2)) / 2 + 12}" text-anchor="middle" font-size="34" font-weight="800" fill="rgba(29,36,51,.28)" font-family="Georgia,serif">${r.n}</text>`;
+    });
+  }
+  for (let x = Math.ceil(o.xmin); x <= o.xmax; x++)
+    s += `<line x1="${X(x)}" y1="${Y(o.ymax)}" x2="${X(x)}" y2="${Y(o.ymin)}" stroke="#9ec9ea" stroke-width="1"/>`;
+  for (let y = Math.ceil(o.ymin); y <= o.ymax; y++)
+    s += `<line x1="${X(o.xmin)}" y1="${Y(y)}" x2="${X(o.xmax)}" y2="${Y(y)}" stroke="#9ec9ea" stroke-width="1"/>`;
+  if (o.axes && has0x && has0y) {
+    s += `<line x1="${X(o.xmin) - 8}" y1="${Y(0)}" x2="${X(o.xmax) + 14}" y2="${Y(0)}" stroke="#1d2433" stroke-width="2.2" marker-end="url(#arr${container.id})"/>`;
+    s += `<line x1="${X(0)}" y1="${Y(o.ymin) + 8}" x2="${X(0)}" y2="${Y(o.ymax) - 14}" stroke="#1d2433" stroke-width="2.2" marker-end="url(#arr${container.id})"/>`;
+    if (o.labels !== false) {
+    s += `<text x="${X(o.xmax) + 14}" y="${Y(0) - 8}" font-size="17" font-style="italic" font-family="Georgia,serif">x</text>`;
+    s += `<text x="${X(0) + 8}" y="${Y(o.ymax) - 10}" font-size="17" font-style="italic" font-family="Georgia,serif">y</text>`;
+    s += `<text x="${X(0) - 6}" y="${Y(0) + 18}" text-anchor="end" font-size="15" font-style="italic" font-family="Georgia,serif">O</text>`;
+    }
+    if (o.numbers) {
+      for (let x = Math.ceil(o.xmin); x <= o.xmax; x += o.step) if (x !== 0)
+        s += `<text x="${X(x)}" y="${Y(0) + 18}" text-anchor="middle" font-size="14" fill="#1d2433">${fmt(x)}</text>`;
+      for (let y = Math.ceil(o.ymin); y <= o.ymax; y += o.step) if (y !== 0)
+        s += `<text x="${X(0) - 6}" y="${Y(y) + 5}" text-anchor="end" font-size="14" fill="#1d2433">${fmt(y)}</text>`;
+    }
+  }
+  o.polygons.forEach(p => {
+    s += `<polygon points="${p.pts.map(q => X(q[0]) + ',' + Y(q[1])).join(' ')}" fill="${p.fill || 'rgba(228,87,46,.15)'}" stroke="${p.color || '#e4572e'}" stroke-width="2.5"/>`;
+  });
+  o.segments.forEach(g => {
+    s += `<line x1="${X(g.from[0])}" y1="${Y(g.from[1])}" x2="${X(g.to[0])}" y2="${Y(g.to[1])}" stroke="${g.color || '#e4572e'}" stroke-width="${g.w || 2.5}" ${g.dash ? 'stroke-dasharray="6 5"' : ''} ${g.arrow ? `marker-end="url(#arr${container.id})"` : ''}/>`;
+  });
+  o.markers.forEach(m => {
+    s += `<text x="${X(m.x)}" y="${Y(m.y) + 10}" text-anchor="middle" font-size="${m.size || 30}" font-weight="900" fill="${m.color || '#e4572e'}">${m.t}</text>`;
+  });
+  o.points.forEach(p => {
+    s += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="5.5" fill="${p.color || '#e4572e'}" stroke="#fff" stroke-width="1.5"/>`;
+    if (p.label) {
+      const dx = p.dx ?? 9, dy = p.dy ?? -9;
+      s += `<text x="${X(p.x) + dx}" y="${Y(p.y) + dy}" font-size="17" font-weight="800" font-style="italic" font-family="Georgia,serif" fill="#1d2433" paint-order="stroke" stroke="#fff" stroke-width="4">${p.label}</text>`;
+    }
+  });
+  s += `<g class="userpts"></g><g class="ghost" style="display:none"><circle r="7" fill="none" stroke="#2a7fbf" stroke-width="2.5"/><text font-size="15" font-weight="800" fill="#1f4e8c" paint-order="stroke" stroke="#fff" stroke-width="4"></text></g>`;
+  if (o.interactive) s += `<rect class="hit" x="${X(o.xmin)}" y="${Y(o.ymax)}" width="${W}" height="${H}" fill="transparent" style="cursor:crosshair"/>`;
+  s += `</svg>`;
+  container.innerHTML = s + (o.interactive && o.readout ? `<div class="grid-read" aria-live="polite"></div>` : '');
+  if (!o.interactive) return;
+  const svg = $('svg', container), ghost = $('.ghost', svg), gc = $('circle', ghost), gt = $('text', ghost), read = $('.grid-read', container);
+  const toData = ev => {
+    const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+    const sx = (ev.clientX - r.left) * vb.width / r.width, sy = (ev.clientY - r.top) * vb.height / r.height;
+    let x = o.xmin + (sx - pad) / o.size, y = o.ymax - (sy - pad) / o.size;
+    x = Math.round(x / o.snap) * o.snap; y = Math.round(y / o.snap) * o.snap;
+    x = Math.max(o.xmin, Math.min(o.xmax, x)); y = Math.max(o.ymin, Math.min(o.ymax, y));
+    return [x, y];
+  };
+  svg.addEventListener('pointermove', ev => {
+    const [x, y] = toData(ev);
+    ghost.style.display = '';
+    gc.setAttribute('cx', X(x)); gc.setAttribute('cy', Y(y));
+    gt.setAttribute('x', X(x) + 10); gt.setAttribute('y', Y(y) - 10); gt.textContent = pt(x, y);
+  });
+  svg.addEventListener('pointerleave', () => ghost.style.display = 'none');
+  svg.addEventListener('click', ev => {
+    const [x, y] = toData(ev);
+    if (o.onPick) { o.onPick(x, y, { svg, X, Y, read, mark: (c) => mark(x, y, c) }); return; }
+    mark(x, y);
+    if (read) read.textContent = 'Je klikte op ' + pt(x, y) + (o.describe ? ' — ' + o.describe(x, y) : '');
+  });
+  function mark(x, y, color) {
+    const g = $('.userpts', svg);
+    const ns = 'http://www.w3.org/2000/svg';
+    const c = document.createElementNS(ns, 'circle');
+    c.setAttribute('cx', X(x)); c.setAttribute('cy', Y(y)); c.setAttribute('r', 6);
+    c.setAttribute('fill', color || '#2a7fbf'); c.setAttribute('stroke', '#fff'); c.setAttribute('stroke-width', 1.5);
+    const t = document.createElementNS(ns, 'text');
+    t.setAttribute('x', X(x) + 9); t.setAttribute('y', Y(y) + 20); t.setAttribute('font-size', 14); t.setAttribute('font-weight', 700);
+    t.setAttribute('fill', '#1f4e8c'); t.setAttribute('paint-order', 'stroke'); t.setAttribute('stroke', '#fff'); t.setAttribute('stroke-width', 4);
+    t.textContent = pt(x, y);
+    g.appendChild(c); g.appendChild(t);
+  }
+  container.clearPoints = () => { $('.userpts', svg).innerHTML = ''; if (read) read.textContent = ''; };
+}
+
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+/* ---------- werkschema stap voor stap ---------- */
+function werkschema(host, opts) {
+  const o = Object.assign({ xmin: -5, xmax: 5, ymin: -4, ymax: 4 }, opts || {});
+  const steps = [
+    'Begin met roosterpapier: hokjes van 1 bij 1 cm.',
+    '<b>Stap 1 · Kies de plaats van de oorsprong.</b> Tel eerst hoeveel hokjes je links, rechts, boven en onder nodig hebt. Zet O op een kruising van twee roosterlijnen.',
+    '<b>Stap 2 · Teken de x-as en de y-as</b> met je geodriehoek, door O, met een pijlpunt aan het eind.',
+    '<b>Stap 3 · Zet de letters O, x en y erbij.</b> O linksonder bij de oorsprong, x rechts bij de pijlpunt van de x-as, y bovenaan bij de y-as.',
+    '<b>Stap 4 · Zet er getallen bij.</b> Bij de roosterlijnen (niet in de hokjes), op gelijke afstanden. Rechts en boven positief, links en onder negatief.'
+  ];
+  host.innerHTML = `<div class="grid-wrap ws-grid"></div><p class="ws-text"></p>
+    <p><button class="btn ghost small ws-prev">← Vorige</button> <button class="btn small ws-next">Volgende stap →</button> <span class="small muted ws-count"></span></p>`;
+  let k = 0;
+  const g = $('.ws-grid', host);
+  function show() {
+    const base = Object.assign({}, o, { axes: k >= 2, labels: k >= 3, numbers: k >= 4, points: k === 1 ? [{ x: 0, y: 0, color: '#1f4e8c' }] : [] });
+    drawGrid(g, base);
+    $('.ws-text', host).innerHTML = steps[k];
+    $('.ws-count', host).textContent = `stap ${k} van 4`;
+    $('.ws-prev', host).disabled = k === 0;
+    $('.ws-next', host).disabled = k === 4;
+  }
+  $('.ws-prev', host).onclick = () => { k = Math.max(0, k - 1); show(); };
+  $('.ws-next', host).onclick = () => { k = Math.min(4, k + 1); show(); };
+  show();
+}
+
+/* ---------- zoek de fouten in een verkeerd getekend assenstelsel ---------- */
+function foutenZoeker(host) {
+  const size = 34, pad = 26, W = 10 * size, H = 8 * size;
+  const X = x => pad + (x + 5) * size, Y = y => pad + (4 - y) * size;
+  let s = `<svg class="grid-svg" viewBox="0 0 ${W + 2 * pad} ${H + 2 * pad}">`;
+  for (let x = -5; x <= 5; x++) s += `<line x1="${X(x)}" y1="${Y(4)}" x2="${X(x)}" y2="${Y(-4)}" stroke="#9ec9ea"/>`;
+  for (let y = -4; y <= 4; y++) s += `<line x1="${X(-5)}" y1="${Y(y)}" x2="${X(5)}" y2="${Y(y)}" stroke="#9ec9ea"/>`;
+  s += `<defs><marker id="fz" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2433"/></marker></defs>`;
+  s += `<line x1="${X(-5) - 6}" y1="${Y(0)}" x2="${X(5) + 12}" y2="${Y(0)}" stroke="#1d2433" stroke-width="2.2" marker-end="url(#fz)"/>`;
+  s += `<line x1="${X(0)}" y1="${Y(-4) + 6}" x2="${X(0)}" y2="${Y(4) - 12}" stroke="#1d2433" stroke-width="2.2" marker-end="url(#fz)"/>`;
+  s += `<text x="${X(5) + 10}" y="${Y(0) - 8}" font-size="17" font-style="italic" font-family="Georgia,serif">x</text>`;
+  s += `<text x="${X(0) + 8}" y="${Y(4) - 8}" font-size="17" font-style="italic" font-family="Georgia,serif">y</text>`;
+  // fout 1: getallen op de x-as in het midden van de hokjes; fout 2: de 4 ontbreekt (5 staat waar 4 hoort)
+  const xl = [-5, -4, -3, -2, -1, 1, 2, 3, 5];
+  [-5, -4, -3, -2, -1, 0, 1, 2, 3].forEach((c, i) => { s += `<text x="${X(c) + size / 2}" y="${Y(0) + 18}" text-anchor="middle" font-size="13">${fmt(xl[i])}</text>`; });
+  // fout 3: negatieve getallen boven op de y-as
+  for (let y = -4; y <= 4; y++) if (y) s += `<text x="${X(0) - 6}" y="${Y(y) + 5}" text-anchor="end" font-size="13">${fmt(-y)}</text>`;
+  // fout 4: geen O
+  s += `</svg>`;
+  const items = [
+    ['De letter O ontbreekt bij de oorsprong.', true],
+    ['De getallen op de x-as staan in de hokjes in plaats van bij de roosterlijnen.', true],
+    ['Op de y-as staan de negatieve getallen boven.', true],
+    ['Op de x-as ontbreekt een getal: de stappen zijn niet gelijk.', true],
+    ['De assen hebben geen pijlpunten.', false],
+    ['De letters x en y ontbreken.', false]
+  ];
+  host.innerHTML = `<div class="grid-wrap" style="max-width:440px">${s}</div>
+    <p>Vink <b>alle</b> fouten aan die je ziet.</p>
+    <div class="fz-list">${items.map((it, i) => `<label class="chk"><input type="checkbox" data-i="${i}"> ${it[0]}</label>`).join('')}</div>
+    <p><button class="btn small fz-check">Controleer</button></p><p class="feedback fz-fb"></p>`;
+  $('.fz-check', host).onclick = () => {
+    let goed = 0, fout = 0;
+    $$('input', host).forEach(c => {
+      const truth = items[+c.dataset.i][1];
+      c.parentElement.classList.remove('good', 'bad');
+      if (c.checked && truth) { goed++; c.parentElement.classList.add('good'); }
+      if (c.checked && !truth) { fout++; c.parentElement.classList.add('bad'); }
+    });
+    const fb = $('.fz-fb', host);
+    if (goed === 4 && fout === 0) { fb.className = 'feedback fz-fb good'; fb.textContent = 'Alle vier de fouten gevonden! Let in je eigen tekening op precies deze dingen.'; }
+    else { fb.className = 'feedback fz-fb bad'; fb.textContent = `${goed} van de 4 fouten gevonden` + (fout ? `, en ${fout} keer iets aangevinkt dat wel goed is.` : '.') + ' Kijk nog eens naar O, de plek van de getallen en de volgorde op de assen.'; }
+  };
+}
+
+/* ---------- afvinklijst voor de eigen tekening ---------- */
+function checklist(host, items, onAll) {
+  host.innerHTML = items.map((t, i) => `<label class="chk"><input type="checkbox"> ${t}</label>`).join('');
+  const boxes = $$('input', host);
+  boxes.forEach(b => b.onchange = () => { if (boxes.every(x => x.checked)) onAll && onAll(); });
+}
+/* meerkeuze: <div class="mc" data-fb="id"><button data-ok data-why="...">..</button> */
+function initMC(root) {
+  $$('.mc', root).forEach(mc => {
+    const fb = document.getElementById(mc.dataset.fb);
+    $$('button', mc).forEach(b => b.onclick = () => {
+      $$('button', mc).forEach(x => x.classList.remove('good', 'bad'));
+      const ok = b.hasAttribute('data-ok');
+      b.classList.add(ok ? 'good' : 'bad');
+      if (fb) { fb.className = 'feedback ' + (ok ? 'good' : 'bad'); fb.innerHTML = b.dataset.why || (ok ? 'Goed!' : 'Nog niet. Probeer opnieuw.'); }
+    });
+  });
+}
+
+/* klik-opdracht met foutanalyse */
+function clickTask(el, target, opts, fbEl, onOk) {
+  const [tx, ty] = target;
+  drawGrid(el, Object.assign({ xmin: -5, xmax: 5, ymin: -4, ymax: 4, interactive: true, readout: false }, opts, {
+    onPick: (x, y, h) => {
+      if (x === tx && y === ty) {
+        h.mark('#1e8a4c');
+        fbEl.className = 'feedback good';
+        fbEl.textContent = 'Goed! ' + pt(x, y) + ' ✔';
+        onOk && onOk();
+        return;
+      }
+      h.mark('#e4572e');
+      let why = 'Je klikte op ' + pt(x, y) + '. ';
+      if (x === ty && y === tx) why += 'Je hebt de getallen omgedraaid. Eerst het eerste getal: naar links of rechts. Dan pas omhoog of omlaag.';
+      else if (x === -tx && y === ty) why += 'Kijk naar het teken van het eerste getal: min is naar links, plus is naar rechts.';
+      else if (x === tx && y === -ty) why += 'Kijk naar het teken van het tweede getal: min is omlaag, plus is omhoog.';
+      else if (Math.abs(x - tx) === 1 && y === ty || Math.abs(y - ty) === 1 && x === tx) why += 'Bijna! Tel opnieuw vanaf O, en zet je vinger op O voordat je begint.';
+      else why += 'Begin in O. Ga eerst ' + fmt(Math.abs(tx)) + (tx < 0 ? ' naar links' : ' naar rechts') + ', dan ' + fmt(Math.abs(ty)) + (ty < 0 ? ' omlaag.' : ' omhoog.');
+      fbEl.className = 'feedback bad';
+      fbEl.textContent = why;
+    }
+  }));
+}
+
+function on(sel, ev, fn) { const e = typeof sel === 'string' ? $(sel) : sel; if (e) e.addEventListener(ev, fn); return e; }
+
+function showPop(slide, kind, title, html, footer) {
+  const p = $('.pop', slide);
+  p.className = 'pop show ' + kind;
+  p.innerHTML = `<div class="poph"><span>${title}</span><button class="x" aria-label="Sluiten">✕</button></div><div class="popbody">${html}</div>${footer ? `<div class="popfoot">${footer}</div>` : ''}`;
+  $('.x', p).onclick = () => p.classList.remove('show');
+  return p;
+}
+
+/* ---------- H3: grafieken, tabellen en formules ---------- */
+function rnd(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+const dots5 = n => '●'.repeat(Math.min(n, 5)) + '○'.repeat(Math.max(0, 5 - n));
+const nl = v => String(Math.round(v * 1000) / 1000).replace('.', ',').replace('-', '−');
+function stepper(olSel, btnSel, onStep) {
+  const lis = $$(olSel + ' li'); lis.forEach(li => li.style.visibility = 'hidden');
+  let k = 0;
+  on(btnSel, 'click', () => { if (k < lis.length) { lis[k].style.visibility = 'visible'; k++; onStep && onStep(k); } if (k >= lis.length) $(btnSel).disabled = true; });
+  onStep && onStep(0);
+}
+function pickOne(host, msgEl) { $$('button', host).forEach(b => b.onclick = () => { $$('button', host).forEach(x => x.classList.remove('good')); b.classList.add('good'); msgEl.textContent = b.dataset.msg; }); }
+
+/* vloeiende kromme door punten (Catmull-Rom) */
+function smoothPath(P) {
+  if (P.length < 3) return 'M' + P.map(p => p.join(',')).join(' L');
+  let d = `M${P[0][0]},${P[0][1]}`;
+  for (let i = 0; i < P.length - 1; i++) {
+    const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${p2[0]},${p2[1]}`;
+  }
+  return d;
+}
+
+/* grafiek in het eerste kwadrant (of met negatieve waarden), met titel, assen en eenheden
+   o.x / o.y: {min, max, step, every (getal bij elke n-de lijn), lab (tekst bij as), fmt}
+   o.series: [{pts:[[x,y]], color, smooth, dots, w, dash, name}] */
+function chart(el, o) {
+  const x = o.x, y = o.y, W = o.w || 520, H = o.h || 320;
+  const L = 62, T = o.title ? 46 : 22, R = 30, B = 46;
+  const X = v => L + (v - x.min) / (x.max - x.min) * W, Y = v => T + (y.max - v) / (y.max - y.min) * H;
+  const fx = x.fmt || nl, fy = y.fmt || nl;
+  let s = `<svg class="grid-svg" viewBox="0 0 ${L + W + R} ${T + H + B}" xmlns="http://www.w3.org/2000/svg" style="background:#fff">`;
+  if (o.title) s += `<text x="${L - 50}" y="16" font-size="14" font-weight="700" letter-spacing=".05em" fill="#5b6476">${o.title}</text>`;
+  if (y.lab) s += `<text x="${L - 50}" y="${T - 8}" font-size="13" fill="#5b6476">${y.lab}</text>`;
+  if (x.lab) s += `<text x="${L + W}" y="${T + H + 40}" text-anchor="end" font-size="13" fill="#5b6476">${x.lab}</text>`;
+  if (o.grid !== false) {
+    for (let v = x.min, i = 0; v <= x.max + 1e-9; v += x.step, i++) s += `<line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${T + H}" stroke="#9ec9ea" stroke-width="1"/>`;
+    for (let v = y.min, i = 0; v <= y.max + 1e-9; v += y.step, i++) s += `<line x1="${L}" y1="${Y(v)}" x2="${L + W}" y2="${Y(v)}" stroke="#9ec9ea" stroke-width="1"/>`;
+  }
+  const y0 = (y.min <= 0 && y.max >= 0) ? Y(0) : T + H, x0 = (x.min <= 0 && x.max >= 0) ? X(0) : L;
+  s += `<line x1="${L}" y1="${y0}" x2="${L + W + 12}" y2="${y0}" stroke="#1d2433" stroke-width="2"/><path d="M${L + W + 14},${y0} l-9,-5 v10z" fill="#1d2433"/>`;
+  s += `<line x1="${x0}" y1="${T + H}" x2="${x0}" y2="${T - 12}" stroke="#1d2433" stroke-width="2"/><path d="M${x0},${T - 14} l-5,9 h10z" fill="#1d2433"/>`;
+  if (o.breakY) s += `<path d="M${x0 - 7},${T + H - 10} l14,-6 l-14,-6 l14,-6" fill="none" stroke="#1d2433" stroke-width="2"/>`;
+  if (o.numbers !== false) {
+    const ex = x.every || 1, ey = y.every || 1;
+    for (let v = x.min, i = 0; v <= x.max + 1e-9; v += x.step, i++) if (!x.hide && i % ex === 0 && (Math.abs(v) > 1e-9 || o.zeroX)) s += `<text x="${X(v)}" y="${T + H + 20}" text-anchor="middle" font-size="14">${fx(v)}</text>`;
+    for (let v = y.min, i = 0; v <= y.max + 1e-9; v += y.step, i++) if (!y.hide && i % ey === 0 && (Math.abs(v) > 1e-9 || o.zeroY)) s += `<text x="${x0 - 7}" y="${Y(v) + 5}" text-anchor="end" font-size="14">${fy(v)}</text>`;
+  }
+  if (x.min <= 0 && y.min <= 0 && o.noO !== true) s += `<text x="${x0 - 7}" y="${y0 + 18}" text-anchor="end" font-size="14" font-style="italic" font-family="Georgia,serif">O</text>`;
+  (o.series || []).forEach(se => {
+    const P = se.pts.map(p => [X(p[0]), Y(p[1])]);
+    if (P.length > 1 && se.w !== 0) s += `<path d="${se.smooth ? smoothPath(P) : 'M' + P.map(p => p.join(',')).join(' L')}" fill="none" stroke="${se.color || '#e4572e'}" stroke-width="${se.w ?? 3}" ${se.dash ? 'stroke-dasharray="7 6"' : ''} stroke-linejoin="round" stroke-linecap="round"/>`;
+    if (se.dots) P.forEach(p => s += `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${se.color || '#e4572e'}" stroke="#fff" stroke-width="1.5"/>`);
+    if (se.name) { const q = se.nameAt || se.pts[se.pts.length - 1]; s += `<text x="${X(q[0]) + 6}" y="${Y(q[1]) - 8}" font-size="15" font-weight="700" fill="${se.color || '#e4572e'}" paint-order="stroke" stroke="#fff" stroke-width="4">${se.name}</text>`; }
+  });
+  (o.labels || []).forEach(l => s += `<text x="${X(l[0])}" y="${Y(l[1])}" font-size="${l[3] || 17}" font-weight="800" font-style="italic" font-family="Georgia,serif" fill="#1f4e8c" paint-order="stroke" stroke="#fff" stroke-width="4">${l[2]}</text>`);
+  s += `<g class="userpts"></g><g class="guide"></g>`;
+  if (o.read || o.onPick) s += `<rect class="hit" x="${L}" y="${T}" width="${W}" height="${H}" fill="transparent" style="cursor:crosshair"/>`;
+  s += `</svg>`;
+  el.innerHTML = s + (o.read ? '<div class="grid-read" aria-live="polite"></div>' : '');
+  const svg = $('svg', el);
+  const api = { X, Y, svg, o };
+  const toData = ev => {
+    const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+    const sx = (ev.clientX - r.left) * vb.width / r.width, sy = (ev.clientY - r.top) * vb.height / r.height;
+    let vx = x.min + (sx - L) / W * (x.max - x.min), vy = y.max - (sy - T) / H * (y.max - y.min);
+    const snx = o.snapX || x.step, sny = o.snapY || y.step;
+    vx = Math.round((vx - x.min) / snx) * snx + x.min; vy = Math.round((vy - y.min) / sny) * sny + y.min;
+    return [Math.max(x.min, Math.min(x.max, +vx.toFixed(4))), Math.max(y.min, Math.min(y.max, +vy.toFixed(4)))];
+  };
+  const guide = $('.guide', svg);
+  if (o.read) {
+    const rd = $('.grid-read', el);
+    const showAt = (vx, vy) => {
+      guide.innerHTML = `<line x1="${X(vx)}" y1="${y0}" x2="${X(vx)}" y2="${Y(vy)}" stroke="#2a7fbf" stroke-width="2" stroke-dasharray="5 4"/><line x1="${x0}" y1="${Y(vy)}" x2="${X(vx)}" y2="${Y(vy)}" stroke="#2a7fbf" stroke-width="2" stroke-dasharray="5 4"/><circle cx="${X(vx)}" cy="${Y(vy)}" r="6" fill="#2a7fbf"/>`;
+      rd.textContent = (o.readText || ((a, b) => `(${fx(a)}, ${fy(b)})`))(vx, vy);
+    };
+    svg.addEventListener('click', ev => { const [vx, vy] = o.readCurve ? (t => [t, o.readCurve(t)])(toData(ev)[0]) : toData(ev); showAt(vx, vy); });
+    api.showAt = showAt;
+  }
+  if (o.onPick) svg.addEventListener('click', ev => { const [vx, vy] = toData(ev); o.onPick(vx, vy, api); });
+  api.mark = (vx, vy, c) => { $('.userpts', svg).insertAdjacentHTML('beforeend', `<circle cx="${X(vx)}" cy="${Y(vy)}" r="6" fill="${c || '#2a7fbf'}" stroke="#fff" stroke-width="1.5"/>`); };
+  return api;
+}
+
+/* punten uitzetten: klik om een punt te zetten of weg te halen; controle tegen de tabel */
+function plotTask(el, base, target, fb, opts) {
+  opts = opts || {};
+  const sel = new Map();
+  let done = false;
+  const draw = () => {
+    const pts = [...sel.values()].sort((a, b) => a[0] - b[0]);
+    const series = (base.series || []).slice();
+    if (done) series.push({ pts: target, color: '#e4572e', smooth: opts.smooth !== false, w: 3 });
+    series.push({ pts, color: '#2a7fbf', dots: true, w: 0 });
+    chart(el, Object.assign({}, base, { series, onPick: (x, y) => { if (done) return; const k = x + ',' + y; sel.has(k) ? sel.delete(k) : sel.set(k, [x, y]); draw(); } }));
+  };
+  draw();
+  return {
+    check() {
+      const want = new Set(target.map(p => p[0] + ',' + p[1]));
+      const got = [...sel.keys()], good = got.filter(k => want.has(k)).length, wrong = got.length - good;
+      if (good === target.length && !wrong) { done = true; draw(); fb.className = 'feedback good'; fb.textContent = 'Alle punten staan goed! ' + (opts.doneMsg || 'De grafiek is erbij getekend.'); return true; }
+      const wrongPts = [...sel.values()].filter(p => !want.has(p[0] + ',' + p[1]));
+      let why = `${good} van de ${target.length} punten goed` + (wrong ? `, ${wrong} punt(en) fout` : '') + '.';
+      if (wrongPts.length) { const p = wrongPts[0], t = target.find(q => q[0] === p[0]); if (t) why += ` Bij ${nl(p[0])} hoort ${nl(t[1])}, niet ${nl(p[1])}.`; else why += ' Kijk in de bovenste rij van de tabel welke waarden er horen.'; }
+      fb.className = 'feedback bad'; fb.textContent = why; return false;
+    },
+    clear() { sel.clear(); done = false; draw(); fb.textContent = ''; },
+    showAll() { target.forEach(p => sel.set(p[0] + ',' + p[1], p)); done = true; draw(); }
+  };
+}
+
+/* tabel invullen met controle */
+function tableHTML(head, rows, cls) {
+  return `<table class="dt ${cls || ''}"><tr><th>${head[0]}</th>${head.slice(1).map(h => `<td>${h}</td>`).join('')}</tr>` +
+    rows.map(r => `<tr><th>${r[0]}</th>${r.slice(1).map(c => `<td>${c}</td>`).join('')}</tr>`).join('') + '</table>';
+}
+const inp = a => `<input class="num" data-ans="${a}">`;
+
+/* ---------- coördinaten: de leerling typt zelf (x, y) ---------- */
+function parseCoord(raw) {
+  let s = String(raw || '').trim().replace(/[−–—]/g, '-').replace(/\s+/g, ' ');
+  if (!s) return { err: 'leeg' };
+  if (s[0] !== '(' || s[s.length - 1] !== ')') return { err: 'haakjes' };
+  const inner = s.slice(1, -1).trim();
+  if (/[;:]/.test(inner)) return { err: 'komma' };
+  let parts;
+  const n = (inner.match(/,/g) || []).length;
+  if (n === 1) parts = inner.split(',');
+  else if (n > 1) { parts = inner.split(/,\s+/); if (parts.length !== 2) return { err: 'spatie' }; }
+  else return { err: 'komma' };
+  const x = parseNum(parts[0]), y = parseNum(parts[1]);
+  if (isNaN(x) || isNaN(y)) return { err: 'getal' };
+  return { x, y };
+}
+const COORD_MSG = {
+  leeg: 'Je hebt nog niets ingevuld.',
+  haakjes: 'Vergeet de haakjes niet. Schrijf het zo: (x, y).',
+  komma: 'Zet een komma tussen de twee getallen, zo: (x, y).',
+  spatie: 'Zet een spatie na de komma tussen de twee getallen, zo: (1½, 2).',
+  getal: 'Er staat iets wat geen getal is. Schrijf het zo: (x, y).'
+};
+function coordWhy(inp) {
+  const a = inp.dataset.ans.split(',').map(Number), c = parseCoord(inp.value);
+  if (c.err) return COORD_MSG[c.err];
+  const eq = (p, q) => Math.abs(p - q) < 1e-6;
+  if (eq(c.x, a[0]) && eq(c.y, a[1])) return '';
+  if (eq(c.x, a[1]) && eq(c.y, a[0])) return 'Je hebt de getallen omgedraaid: eerst x (opzij), dan y (op of neer).';
+  if ((eq(c.x, -a[0]) && eq(c.y, a[1])) || (eq(c.x, a[0]) && eq(c.y, -a[1])) || (eq(c.x, -a[0]) && eq(c.y, -a[1]))) return 'Let op het minteken: links en omlaag zijn negatief.';
+  if (eq(c.x, a[0])) return 'De x-coördinaat klopt, kijk nog eens naar de y-coördinaat.';
+  if (eq(c.y, a[1])) return 'De y-coördinaat klopt, kijk nog eens naar de x-coördinaat.';
+  return 'Tel de hokjes nog eens na.';
+}
+
+/* controle van invulvelden: input.num[data-ans], input.coord[data-ans="x,y"], select[data-ans], input.txt[data-ans="a|b"] */
+function checkInputs(scope, fbEl) {
+  let ok = 0, all = 0, firstWhy = '';
+  $$('input[data-ans], select[data-ans]', scope).forEach(i => {
+    all++;
+    let good;
+    if (i.tagName === 'SELECT') {
+      good = i.value === i.dataset.ans;
+    } else if (i.classList.contains('coord')) {
+      const w = coordWhy(i); good = w === '';
+      if (!good && !firstWhy) firstWhy = w;
+    } else if (i.classList.contains('txt')) {
+      const norm = v => v.toLowerCase().replace(/[−–—]/g, '-').replace(/\s+/g, '').replace(/·|\*/g, '×');
+      good = i.dataset.ans.split('|').some(a => norm(a) === norm(i.value));
+    } else {
+      good = Math.abs(parseNum(i.value) - parseFloat(i.dataset.ans)) < 1e-6;
+    }
+    i.classList.toggle('good', good); i.classList.toggle('bad', !good);
+    if (good) ok++;
+  });
+  if (fbEl) {
+    fbEl.className = fbEl.className.replace(/\b(good|bad)\b/g, '').trim() + ' ' + (ok === all ? 'good' : 'bad');
+    if (!fbEl.classList.contains('feedback')) fbEl.classList.add('feedback');
+    fbEl.textContent = ok === all ? 'Helemaal goed! ✔' : (all === 1 && firstWhy ? firstWhy : `${ok} van de ${all} goed. Kijk nog eens naar de rode vakjes.` + (firstWhy ? ' ' + firstWhy : ''));
+  }
+  return ok === all;
+}
+function checkPoint(scope, fbEl) { return checkInputs(scope, fbEl); }
+
+/* ---------- dia-motor (leerlingversie, zelfstandig werken) ---------- */
+function initDeck() {
+  const slides = $$('.slide');
+  const stage = $('#stage');
+  const phases = [];
+  slides.forEach((s, i) => {
+    if (s.dataset.phase) phases.push({ name: s.dataset.phase, first: i });
+    s.dataset.phidx = phases.length - 1;
+    s.insertAdjacentHTML('beforeend', `<div class="dianr">dia ${i + 1}</div><div class="pop"></div>`);
+  });
+  const pills = $('.dk-bot .pills');
+  phases.forEach(p => {
+    const b = document.createElement('button');
+    b.textContent = p.name;
+    b.onclick = () => go(p.first);
+    pills.appendChild(b);
+  });
+  function fit() {
+    const s = Math.min(stage.clientWidth / 1300, stage.clientHeight / 736);
+    slides.forEach(sl => sl.style.transform = `translate(-50%,-50%) scale(${s})`);
+  }
+  window.addEventListener('resize', fit);
+  let cur = 0;
+  function go(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, j) => s.classList.toggle('active', j === cur));
+    const ph = +slides[cur].dataset.phidx;
+    $$('button', pills).forEach((b, k) => b.classList.toggle('active', k === ph));
+    $('.dk-bot .count').textContent = `${cur + 1} / ${slides.length}`;
+    $('#prevS').disabled = cur === 0; $('#nextS').disabled = cur === slides.length - 1;
+    $('.dk-top .bar>div').style.width = Math.round(100 * (cur + 1) / slides.length) + '%';
+    try { history.replaceState(null, '', '#dia' + (cur + 1)); } catch (e) {}
+    fit();
+  }
+  $('#prevS').onclick = () => go(cur - 1);
+  $('#nextS').onclick = () => go(cur + 1);
+  document.addEventListener('keydown', e => {
+    if (e.target.matches('input,textarea,select')) {
+      if (e.key === 'Enter' && e.target.matches('input')) { const sl = e.target.closest('.slide, .lvcard, .tbox'); const b = sl && $('[data-enter]', e.target.closest('[data-enterscope]') || sl); if (b) b.click(); }
+      return;
+    }
+    if (['ArrowRight', 'PageDown'].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+    if (e.key === 'Escape') $$('.pop.show').forEach(p => p.classList.remove('show'));
+  });
+  on('#fsBtn', 'click', () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (e) {} });
+  $$('[data-goto]').forEach(b => b.onclick = () => go(+b.dataset.goto - 1));
+  initPopups(document);
+  $$('[data-reveal]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.reveal).classList.toggle('show')));
+  const h = location.hash.match(/^#dia(\d+)$/);
+  go(h ? +h[1] - 1 : 0);
+  fit();
+  window.goSlide = go;
+}
+
+/* hints: één voor één in een venster; .solution: uitwerking in een venster */
+function initPopups(root) {
+  $$('.hints', root).forEach(h => {
+    if (h.dataset.ready) return; h.dataset.ready = 1;
+    const list = $$('.hint', h).map(x => x.innerHTML);
+    if (!list.length) return;
+    const slide = h.closest('.slide');
+    const b = document.createElement('button');
+    b.className = 'hintbtn'; b.textContent = '💡 Hint';
+    let n = 0;
+    function render() {
+      const p = showPop(slide, '', `💡 Hint ${n} van ${list.length}`, list.slice(0, n).map(t => `<p style="margin:.3em 0">${t}</p>`).join(''),
+        n < list.length ? '<button class="btn small nexth">Nog een hint</button>' : '');
+      const nb = $('.nexth', p); if (nb) nb.onclick = () => { n++; render(); };
+    }
+    b.onclick = () => { n = Math.max(1, n); render(); };
+    h.prepend(b);
+  });
+  $$('.solution', root).forEach(a => {
+    if (a.dataset.ready) return; a.dataset.ready = 1;
+    const slide = a.closest('.slide');
+    const b = document.createElement('button');
+    b.className = 'solbtn2'; b.textContent = a.dataset.label || '✔ Uitwerking';
+    b.onclick = () => showPop(slide, 'sol', a.dataset.title || 'Uitwerking', a.innerHTML);
+    a.after(b);
+  });
+}
+
+/* ---------- eindeloos oefenen: gen() -> {q, a:[...], why, show, draw?} ----------
+   a: per invulvak een getal, of [x, y] voor een coördinaatvak */
+function trainer(box, gen, opts) {
+  opts = opts || {};
+  let cur, st = 0, best = 0, tot = 0, goodN = 0;
+  const qEl = $('.tq', box), fb = $('.tfb', box), sEl = $('.tstreak', box), fig = $('.tfig', box), sc = $('.tscore', box);
+  const next = () => {
+    cur = gen(); qEl.innerHTML = cur.q;
+    if (fig) { fig.innerHTML = ''; if (cur.draw) cur.draw(fig); }
+    const tin = $('.tin', box);
+    if (tin) tin.innerHTML = cur.a.map((a, k) => `${(cur.labels && cur.labels[k]) || ''} <input class="${Array.isArray(a) ? 'coord' : 'num'}">${(cur.units && cur.units[k]) || ''}`).join(' &nbsp; ');
+    const ins = $$('input.num, input.coord, input.txt', box);
+    ins.forEach((i, k) => {
+      const a = cur.a[k];
+      i.dataset.ans = Array.isArray(a) ? a.join(',') : a;
+      i.value = ''; i.classList.remove('good', 'bad');
+      const pre = i.previousElementSibling, lab = cur.labels && cur.labels[k];
+      if (i.dataset.lab !== undefined) i.dataset.lab = lab || '';
+    });
+    if (!tin) $$('.tlab', box).forEach((l, k) => l.innerHTML = (cur.labels && cur.labels[k]) || '');
+    if (fb) { fb.textContent = ''; fb.className = 'feedback tfb'; }
+    const first = ins[0]; if (first && opts.focus !== false && box.closest('.slide.active')) first.focus();
+  };
+  const check = () => {
+    const ok = checkInputs(box, null);
+    tot++; if (ok) goodN++;
+    st = ok ? st + 1 : 0; best = Math.max(best, st);
+    if (sEl) sEl.textContent = dots5(st);
+    if (sc) sc.textContent = `${goodN} van de ${tot} goed · langste reeks: ${best}`;
+    let why = '';
+    if (!ok) { const c = $$('input.coord.bad', box)[0]; why = c ? coordWhy(c) : ''; }
+    fb.className = 'feedback tfb ' + (ok ? 'good' : 'bad');
+    fb.innerHTML = ok ? (st === 5 ? 'Vijf op rij! 🎉 Je beheerst dit. Ga gerust door of naar de volgende dia.' : 'Goed! ✔') : 'Nog niet. ' + (why ? why + ' ' : '') + (cur.why ? '<br><span class="small">Zo zit het: ' + cur.why + '</span>' : '');
+    if (ok) setTimeout(next, 1100);
+  };
+  on($('.tnew', box), 'click', next);
+  const cb = $('.tcheck', box); on(cb, 'click', check); if (cb) cb.setAttribute('data-enter', '');
+  box.setAttribute('data-enterscope', '');
+  next();
+  return { next };
+}
+
+/* ---------- oefenen op niveau: basis, plus, extra ----------
+   sets = {basis:[item], plus:[item], extra:[item]}
+   item = {q:'html met invulvakken', hints:[...], sol:'html', fig?: el => tekenfunctie, wide?:bool} */
+function levels(host, sets) {
+  const names = [['basis', 'Basis', 'var(--brand2)'], ['plus', 'Plus', 'var(--ok)'], ['extra', 'Extra', 'var(--accent)']];
+  let lv = 'basis', k = 0;
+  const done = { basis: [], plus: [], extra: [] };
+  host.innerHTML = `<div class="lvtabs">${names.map(n => `<button data-lv="${n[0]}" style="--c:${n[2]}">${n[1]}</button>`).join('')}<span class="lvdots"></span></div><div class="lvcard" data-enterscope></div>`;
+  const card = $('.lvcard', host), slide = host.closest('.slide');
+  function render() {
+    const it = sets[lv][k];
+    $$('.lvtabs [data-lv]', host).forEach(b => b.classList.toggle('active', b.dataset.lv === lv));
+    $('.lvdots', host).innerHTML = sets[lv].map((_, i) => `<button data-k="${i}" class="${i === k ? 'active' : ''} ${done[lv][i] ? 'done' : ''}">${done[lv][i] ? '✓' : i + 1}</button>`).join('');
+    $$('.lvdots button', host).forEach(b => b.onclick = () => { k = +b.dataset.k; render(); });
+    card.innerHTML = `<div class="${it.fig ? 'lvgrid' : ''}">${it.fig ? '<div class="lvfig"></div>' : ''}<div><div class="lvq">${it.q}</div>
+      <p class="lvbtns"><button class="btn lvcheck" data-enter>Controleer</button> <button class="hintbtn lvhint">💡 Hint</button> <button class="solbtn2 lvsol" disabled title="Probeer het eerst zelf">✔ Uitwerking</button>
+      ${k < sets[lv].length - 1 ? '<button class="btn ghost small lvnext">Volgende opgave →</button>' : ''}</p><p class="feedback lvfb"></p></div></div>`;
+    if (it.fig) it.fig($('.lvfig', card));
+    if (it.init) it.init(card);
+    let n = 0;
+    $('.lvhint', card).onclick = () => {
+      n = Math.min(it.hints.length, n + 1);
+      const p = showPop(slide, '', `💡 Hint ${n} van ${it.hints.length}`, it.hints.slice(0, n).map(t => `<p style="margin:.3em 0">${t}</p>`).join(''), n < it.hints.length ? '<button class="btn small nexth">Nog een hint</button>' : '');
+      const nb = $('.nexth', p); if (nb) nb.onclick = () => $('.lvhint', card).click();
+    };
+    $('.lvsol', card).onclick = () => showPop(slide, 'sol', 'Uitwerking', it.sol);
+    const fbEl = $('.lvfb', card);
+    $('.lvcheck', card).onclick = () => {
+      const ok = it.check ? it.check(card, fbEl) : checkInputs(card, fbEl);
+      fbEl.classList.add('lvfb');
+      $('.lvsol', card).disabled = false; $('.lvsol', card).title = '';
+      if (ok && !done[lv][k]) { done[lv][k] = true; const b = $(`.lvdots [data-k="${k}"]`, host); b.classList.add('done'); b.textContent = '✓'; }
+    };
+    const nx = $('.lvnext', card); if (nx) nx.onclick = () => { k++; render(); };
+  }
+  $$('.lvtabs [data-lv]', host).forEach(b => b.onclick = () => { lv = b.dataset.lv; k = 0; render(); });
+  render();
+}
+
+/* reflectie: open vraag, de leerling vult de puntjes in */
+function initReflect() {
+  $$('.reflectchk').forEach(b => b.onclick = () => {
+    const box = b.closest('div'), ta = $('textarea.reflect', box), fb = $('.reflectfb', box);
+    const t = ta.value.trim(), open = (t.match(/…|\.\.\./g) || []).length;
+    if (open) { fb.className = 'feedback reflectfb bad'; fb.textContent = `Er staan nog ${open} keer puntjes. Vul die in met je eigen woorden.`; return; }
+    if (t.split(/\s+/).length < 12) { fb.className = 'feedback reflectfb bad'; fb.textContent = 'Schrijf iets meer: maak er hele zinnen van.'; return; }
+    fb.className = 'feedback reflectfb good'; fb.textContent = 'Mooi verwoord! ✔ Lees je zinnen nog één keer: klopt het met wat je geleerd hebt?';
+  });
+}
+
+</script>
+<script>
+/* ---------- les 7 · formules met letters ---------- */
+const N = a => `<input class="num" data-ans="${a}">`, SEL = (ans, o) => `<select data-ans="${ans}"><option value="">kies…</option>${o.map(x => `<option value="${x[0]}">${x[1]}</option>`).join('')}</select>`;
+function stepperL(olSel, btnSel, onStep) {
+  const lis = $$(olSel + ' li'); lis.forEach(li => li.style.visibility = 'hidden');
+  let k = 0;
+  on(btnSel, 'click', () => { if (k < lis.length) { lis[k].style.visibility = 'visible'; k++; onStep && onStep(k); } if (k >= lis.length) $(btnSel).disabled = true; });
+  onStep && onStep(0);
+}
+on('#cWarm', 'click', () => checkInputs($('#warm'), $('#fbWarm')));
+function uSlide() { const u = +$('#uSl').value; $('#uOut').innerHTML = `u = <b>${u}</b> geeft<br>huurprijs = 9 + 6 · ${u}<br>huurprijs = 9 + ${6 * u} = <b>${9 + 6 * u}</b> euro`; }
+on('#uSl', 'input', uSlide); uSlide();
+stepperL('#m1', '#m1b');
+on('#cQ', 'click', () => checkInputs($('#nuQ'), $('#fbQ')));
+stepperL('#m2', '#m2b');
+$('#m2tab').innerHTML = tableHTML(['w', 0, 1, 2, 3, 4, 5, 6], [['lengte', '10', '11,5', '13', '14,5', '16', '17,5', '19']]).replace('class="dt "', 'class="dt " style="font-size:18px"');
+on('#cQ2', 'click', () => checkInputs($('#nuQ2'), $('#fbQ2')));
+
+/* formules: [formule, uitleg, begin, per stuk, letter, max] */
+const FL = [
+  ['K = 5 + 3 · r', 'K is de prijs in euro, r het aantal ritjes in de botsauto’s', 5, 3, 'r', 12],
+  ['L = 30 − 2 · t', 'L is de lengte van een kaars in cm, t het aantal uren', 30, -2, 't', 15],
+  ['S = 12 + 4 · n', 'S is het aantal stoelen, n het aantal tafels', 12, 4, 'n', 12],
+  ['B = 40 + 7 · w', 'B is het spaargeld in euro, w het aantal weken', 40, 7, 'w', 12],
+  ['H = 150 − 10 · m', 'H is de waterhoogte in cm, m het aantal minuten', 150, -10, 'm', 15],
+  ['G = 3 + 2 · d', 'G is het gewicht van een puppy in kg, d het aantal weken', 3, 2, 'd', 12],
+  ['A = 25 + 6 · p', 'A is de kosten in euro, p het aantal personen', 25, 6, 'p', 12],
+  ['T = 80 − 5 · u', 'T is de temperatuur van soep in °C, u het aantal minuten', 80, -5, 'u', 12],
+  ['V = 100 + 25 · k', 'V is het aantal volgers, k het aantal filmpjes', 100, 25, 'k', 12]
+];
+function letterVraag() {
+  const f = FL[rnd(0, FL.length - 1)], v = rnd(1, f[5]), out = f[2] + f[3] * v, sg = f[3] < 0 ? '−' : '+';
+  if (Math.random() < .55) return { q: `<span class="formula">${f[0]}</span><br><span style="font-size:20px">Hierin is ${f[1]}.</span><br>${f[4]} = ${v} geeft …`, a: [out], why: `${f[2]} ${sg} ${Math.abs(f[3])} · ${v} = ${f[2]} ${sg} ${Math.abs(f[3] * v)} = ${out}` };
+  return { q: `<span class="formula">${f[0]}</span><br><span style="font-size:20px">Hierin is ${f[1]}.</span><br>De uitkomst is ${out}. Wat is ${f[4]}?`, a: [v], why: f[3] > 0 ? `${out} − ${f[2]} = ${out - f[2]}, ${out - f[2]} : ${f[3]} = ${v}` : `${f[2]} − ${out} = ${f[2] - out}, ${f[2] - out} : ${-f[3]} = ${v}` };
+}
+trainer($('#tr1'), letterVraag);
+
+$('#t-kart').innerHTML = tableHTML(['r', 0, 1, 2, 3, 4, 5], [['K', inp(15), inp(19), inp(23), inp(27), inp(31), inp(35)]]).replace('class="dt "', 'class="dt " style="font-size:18px;display:inline-table;vertical-align:middle"');
+on('#cq1', 'click', () => checkInputs($('#q1'), $('#fbq1')));
+
+/* oefenen op niveau */
+levels($('#lv'), {
+  basis: [
+    { q: '<p><span class="formula">S = 20 + 5 · w</span><br>Hierin is S het spaargeld in euro en w het aantal weken.</p><p>a. w = 3 geeft S = ' + N(35) + '</p><p>b. w = 10 geeft S = ' + N(70) + '</p><p>c. Aan het begin (w = 0) is S = ' + N(20) + '</p>',
+      hints: ['Zet het getal op de plaats van w.', 'Eerst 5 · 3, dan plus 20.'], sol: 'a. 20 + 15 = 35 · b. 20 + 50 = 70 · c. 20 + 0 = 20' },
+    { q: '<p>Parkeren: <span class="formula">B = 2 + 0,5 · u</span><br>Hierin is B het bedrag in euro en u het aantal uren.</p><p>a. De 2 is ' + SEL('vast', [['vast', 'het vaste bedrag'], ['uur', 'het bedrag per uur'], ['aantal', 'het aantal uren']]) + '</p><p>b. De 0,5 is ' + SEL('uur', [['vast', 'het vaste bedrag'], ['uur', 'het bedrag per uur'], ['aantal', 'het aantal uren']]) + '</p><p>c. 6 uur parkeren kost € ' + N(5) + '</p>',
+      hints: ['Het getal vooraan betaal je altijd.', 'Het getal vóór de letter betaal je per uur.', 'c: 0,5 · 6 = 3.'], sol: 'a. vast bedrag · b. per uur · c. 2 + 0,5 · 6 = 2 + 3 = 5' },
+    { q: '<p>Een rij tafels: <span class="formula">A = 4 · t + 2</span></p><p>a. Wat is t? ' + SEL('t', [['t', 'het aantal tafels'], ['a', 'het aantal stoelen'], ['p', 'de prijs']]) + '</p><p>b. t = 5 geeft A = ' + N(22) + '</p><p>c. t = 12 geeft A = ' + N(50) + '</p>',
+      hints: ['A is het aantal stoelen. Waar hangt dat van af?', 'Eerst 4 · 5, dan plus 2.'], sol: 'a. t is het aantal tafels · b. 20 + 2 = 22 · c. 48 + 2 = 50' }
+  ],
+  plus: [
+    { q: '<p><span class="formula">K = 7 + 4 · u</span> (K in euro, u het aantal uren)</p><p>a. K = 43 geeft u = ' + N(9) + '</p><p>b. K = 27 geeft u = ' + N(5) + '</p>',
+      hints: ['Eerst het getal vooraan eraf: 43 − 7.', 'Dan delen door 4.'], sol: 'a. 43 − 7 = 36, 36 : 4 = 9 · b. 27 − 7 = 20, 20 : 4 = 5' },
+    { q: '<p>Een bad loopt leeg: <span class="formula">H = 120 − 8 · m</span><br>Hierin is H de waterhoogte in cm en m het aantal minuten.</p><p>a. m = 5 geeft H = ' + N(80) + '</p><p>b. Na ' + N(10) + ' minuten is het water 40 cm hoog.</p><p>c. Na ' + N(15) + ' minuten is het bad leeg.</p>',
+      hints: ['b: hoeveel cm is er weggelopen? 120 − 40.', 'Per minuut zakt het water 8 cm.', 'c: leeg betekent H = 0.'], sol: 'a. 120 − 40 = 80 · b. 120 − 40 = 80, 80 : 8 = 10 · c. 120 : 8 = 15' },
+    { q: '<p>Bij de sportschool betaal je € 25 inschrijfgeld en € 30 per maand.</p><p>a. K = ' + N(25) + ' + ' + N(30) + ' · m<br><span class="small">Hierin is K de kosten in euro en m het aantal maanden.</span></p><p>b. Een jaar lang sporten kost € ' + N(385) + '</p>',
+      hints: ['Het inschrijfgeld betaal je één keer: dat komt vooraan.', 'Een jaar heeft 12 maanden.'], sol: 'a. K = 25 + 30 · m · b. m = 12 geeft K = 25 + 360 = 385' }
+  ],
+  extra: [
+    { q: '<p>Een deelscooter: <span class="formula">P = 1,20 + 0,35 · k</span><br>Hierin is P de prijs in euro en k het aantal km.</p><p>a. k = 10 geeft P = ' + N(4.7) + '</p><p>b. Je betaalt € 8,20. Je reed ' + N(20) + ' km.</p>',
+      hints: ['0,35 · 10 = 3,50.', 'b: 8,20 − 1,20 = 7. Hoeveel keer 0,35 is 7?'], sol: 'a. 1,20 + 3,50 = 4,70 · b. 8,20 − 1,20 = 7, 7 : 0,35 = 20 km' },
+    { q: '<p><span class="formula">A = 10 + 2 · x</span> en <span class="formula">B = 4 + 3 · x</span></p><p>a. x = 10 geeft A = ' + N(30) + ' en B = ' + N(34) + '</p><p>b. A en B zijn even groot bij x = ' + N(6) + '</p>',
+      hints: ['Vul x = 10 in bij allebei.', 'b: maak een tabel voor x = 4, 5, 6, …'], sol: 'a. A = 10 + 20 = 30, B = 4 + 30 = 34 · b. x = 6: A = 10 + 12 = 22 en B = 4 + 18 = 22' },
+    { q: '<p>Bij een formule hoort deze tabel:</p>' + tableHTML(['t', 0, 1, 2, 3], [['L', 8, 13, 18, 23]]).replace('class="dt "', 'class="dt " style="font-size:18px"') + '<p>a. L = ' + N(8) + ' + ' + N(5) + ' · t</p><p>b. t = 20 geeft L = ' + N(108) + '</p>',
+      hints: ['Wat is L bij t = 0? Dat getal staat vooraan.', 'Hoeveel komt er steeds bij?'], sol: 'a. L = 8 + 5 · t · b. 8 + 100 = 108' }
+  ]
+});
+
+trainer($('#tr2'), letterVraag);
+
+/* exit */
+on('#cExit', 'click', () => {
+  checkInputs($('#exit'), null);
+  const ok = $$('#exit [data-ans]').filter(i => i.classList.contains('good')).length;
+  $('#fbExit').className = 'feedback ' + (ok === 4 ? 'good' : 'bad');
+  $('#fbExit').textContent = `Score: ${ok} van de 4`;
+  $('#exitAdvice').textContent = ok === 4 ? 'Top! Ga door met Extra op dia 11.' : ok >= 2 ? 'Bijna! Oefen Basis en Plus op dia 11.' : 'Nog niet. Kijk dia 4 t/m 6 nog eens en maak daarna Basis op dia 11.';
+});
+pickOne($('#ldc'), $('#ldcMsg'));
+$$('.nextles').forEach(e => e.innerHTML = '<a href="les08_de_betekenis_van_10u.html">Naar Les 8 · De betekenis van 10u →</a>');
+initMC(document);
+initReflect();
+initDeck();
+</script>
+</body></html>

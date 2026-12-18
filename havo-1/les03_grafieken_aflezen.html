@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les 3 · Grafieken aflezen · wis4all</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>:root{
+  --ink:#1d2433; --muted:#5b6476; --bg:#f6f7fb; --card:#ffffff; --line:#d9deea;
+  --brand:#1f4e8c; --brand2:#2a7fbf; --accent:#e4572e; --ok:#1e8a4c; --warn:#b26b00;
+  --hint:#fff7e0; --hintline:#f0c64a; --ans:#e9f7ef; --ansline:#5cbf86;
+  --q1:#dbeafe; --q2:#fde2e2; --q3:#e6f4d9; --q4:#fdf0d5;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:19px;line-height:1.5}
+h1,h2,h3{font-family:"Nunito","Segoe UI",system-ui,sans-serif;line-height:1.2;margin:.2em 0 .5em}
+h1{font-size:1.5rem} h2{font-size:1.7rem;color:var(--brand)} h3{font-size:1.2rem}
+button{font:inherit;cursor:pointer}
+main{max-width:1180px;margin:0 auto;padding:1.2rem 1rem 4rem}
+section.phase{display:none}
+section.phase.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.3rem;margin:0 0 1rem;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.row{display:flex;gap:1.2rem;flex-wrap:wrap}
+.row>.col{flex:1 1 360px;min-width:0}
+.goal{border-left:6px solid var(--brand2)}
+.goal ul{margin:.2rem 0 0 1.1rem;padding:0}
+.label{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--brand2);border-radius:6px;padding:.05rem .45rem;margin-bottom:.4rem}
+.label.orange{background:var(--accent)} .label.green{background:var(--ok)} .label.gray{background:#6b7280}
+.big{font-size:1.35rem}
+.huge{font-size:2.6rem;font-weight:800;text-align:center;margin:.5rem 0}
+.muted{color:var(--muted)}
+.btn{background:var(--brand2);color:#fff;border:0;border-radius:10px;padding:.45rem 1rem;font-weight:700}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:#fff;color:var(--brand2);border:2px solid var(--brand2)}
+.btn.orange{background:var(--accent)}
+.btn.small{padding:.25rem .65rem;font-size:.9rem}
+.hints{margin-top:.7rem}
+.hint{display:none;background:var(--hint);border:1px solid var(--hintline);border-radius:10px;padding:.5rem .8rem;margin-top:.45rem}
+.hint.show{display:block;animation:fade .2s ease}
+.hint b{color:var(--warn)}
+.hintbtn{background:#fff;border:2px solid var(--hintline);color:#7a5600;border-radius:10px;padding:.3rem .8rem;font-weight:700}
+.hintbtn[disabled]{opacity:.45;cursor:default}
+.answer{display:none;background:var(--ans);border:1px solid var(--ansline);border-radius:10px;padding:.55rem .85rem;margin-top:.7rem}
+.reveal{display:none} .reveal.show{display:block;animation:fade .2s ease}
+.grid-wrap{position:relative;max-width:520px}
+.grid-svg{width:100%;height:auto;display:block;background:#fff;border-radius:10px;touch-action:none}
+.grid-read{font-weight:800;color:var(--brand);min-height:1.6em;margin-top:.3rem}
+.feedback{font-weight:700;margin-top:.4rem;min-height:1.4em}
+.feedback.good{color:var(--ok)} .feedback.bad{color:var(--accent)}
+input.num{width:4.2em;font:inherit;font-size:1.05rem;padding:.15rem .3rem;border:2px solid var(--line);border-radius:8px;text-align:center}
+input.num.good{border-color:var(--ok);background:#effaf3} input.num.bad{border-color:var(--accent);background:#fff1ec}
+select{font:inherit;padding:.15rem .3rem;border:2px solid var(--line);border-radius:8px}
+.task-nav{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.8rem}
+.dots{display:flex;gap:.3rem;flex-wrap:wrap}
+.dots button{width:2.1rem;height:2.1rem;border-radius:50%;border:2px solid var(--line);background:#fff;font-weight:800;color:var(--muted);font-size:.9rem}
+.dots button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.task-card h3{font-size:1.55rem;color:var(--accent);margin-bottom:.3rem}
+.task-card .prompt{font-size:1.3rem}
+.lvl{font-size:.8rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.6rem;margin-top:.8rem}
+.group{background:#fff;border:2px solid var(--brand2);border-radius:12px;padding:.5rem .7rem}
+.group h4{margin:0 0 .25rem;color:var(--brand2)}
+textarea{width:100%;font:inherit;font-size:.95rem;border:2px solid var(--line);border-radius:10px;padding:.5rem;min-height:7rem}
+.norms{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6rem}
+.norm{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem}
+.norm .ic{font-size:1.6rem}
+.theory{background:#eef6ff;border:2px solid #9cc3ec;border-radius:14px;padding:.8rem 1rem}
+.theory b{color:var(--brand)}
+table.signs{border-collapse:collapse;width:100%;font-size:1.1rem}
+table.signs th,table.signs td{border:1px solid var(--line);padding:.4rem .6rem;text-align:center}
+table.signs th{background:#f0f3fa}
+.qcell{cursor:pointer;color:var(--muted)} .qcell.show{color:var(--ink);font-weight:800}
+.pill{display:inline-block;background:#eef2ff;border-radius:999px;padding:.05rem .6rem;font-weight:700;color:var(--brand)}
+.qbtns{display:flex;gap:.4rem;flex-wrap:wrap;margin:.4rem 0}
+.qbtns button{border:2px solid var(--brand2);background:#fff;color:var(--brand2);border-radius:10px;padding:.3rem .8rem;font-weight:800;min-width:3.2rem}
+.qbtns button.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.qbtns button.bad{background:var(--accent);border-color:var(--accent);color:#fff}
+.alltasks .task-card{page-break-inside:avoid}
+.notes-temp{border:2px dashed var(--brand2);border-radius:14px;padding:.8rem 1rem;background:#fff}
+.small{font-size:.88rem}
+footer.note{max-width:1180px;margin:0 auto 2rem;padding:0 1rem;color:var(--muted);font-size:.85rem}
+li.reveal.show{display:list-item}
+.chk{display:block;background:#fff;border:2px solid var(--line);border-radius:10px;padding:.35rem .7rem;margin:.3rem 0;cursor:pointer}
+.chk.good{border-color:var(--ok);background:#effaf3}.chk.bad{border-color:var(--accent);background:#fff1ec}
+.chk input{transform:scale(1.2);margin-right:.4rem}
+.schrift{background:#fffdf5;border:2px solid #e9d9a6;border-radius:14px;padding:.8rem 1rem}
+.schrift h3::before{content:"✏️ "}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.kd{font-size:.8rem;color:var(--muted)}
+
+/* lichtblauwe invulvakken en keuzelijsten, donkere tekst */
+:root{color-scheme:light}
+input.num,select,textarea{background-color:#e7f1fb;color:#1d2433}
+input.num.good{background-color:#effaf3}input.num.bad{background-color:#fff1ec}
+option{color:#1d2433;background-color:#fff}
+/* ---------- dia-opmaak: alles past op één scherm ---------- */
+html,body{height:100%;overflow:hidden;background:#e9edf5}
+.dk-top{position:fixed;top:0;left:0;right:0;height:46px;background:var(--brand);color:#fff;display:flex;align-items:center;gap:.7rem;padding:0 1rem;z-index:30}
+.dk-top .title{font-weight:800;font-size:1rem;margin-right:auto;line-height:1.1}
+.dk-top .title small{display:block;font-weight:600;opacity:.8;font-size:.72rem}
+.dk-bot{position:fixed;bottom:0;left:0;right:0;height:50px;background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;gap:.5rem;padding:0 .8rem;z-index:30}
+.dk-bot .pills{display:flex;gap:.3rem;flex-wrap:nowrap;overflow:hidden;margin:0 auto}
+.dk-bot .pills button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.15rem .7rem;font-size:.82rem;color:var(--muted);white-space:nowrap}
+.dk-bot .pills button .min{font-weight:800;color:var(--brand2);margin-right:.25rem}
+.dk-bot .pills button.active{background:var(--brand2);border-color:var(--brand2);color:#fff}
+.dk-bot .pills button.active .min{color:#fff}
+.dk-bot .nav{background:var(--brand2);color:#fff;border:0;border-radius:10px;padding:.35rem .9rem;font-weight:800}
+.dk-bot .nav[disabled]{opacity:.35}
+.dk-bot .count{font-weight:800;color:var(--brand);min-width:4.5em;text-align:center;font-size:.9rem}
+.dk-bot .fs{background:#fff;border:1px solid var(--line);border-radius:8px;padding:.25rem .5rem}
+#stage{position:fixed;top:46px;bottom:50px;left:0;right:0;overflow:hidden}
+.slide{position:absolute;left:50%;top:50%;width:1280px;height:720px;background:#fff;border-radius:18px;box-shadow:0 4px 24px rgba(20,40,80,.12);padding:26px 40px 22px;display:none;font-size:22px;line-height:1.4;overflow:hidden}
+.slide.active{display:block}
+.slide h2{font-size:34px;margin:0 0 14px;color:var(--brand)}
+.slide h3{font-size:24px;margin:.2em 0 .4em}
+.slide .kicker{display:inline-block;font-size:14px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px;margin-bottom:6px}
+.slide .kicker.orange{background:var(--accent)} .slide .kicker.green{background:var(--ok)} .slide .kicker.gray{background:#6b7280}
+.slide .dianr{position:absolute;top:14px;right:22px;font-size:15px;font-weight:800;color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.cols.l{grid-template-columns:1.25fr 1fr} .cols.r{grid-template-columns:1fr 1.25fr} .cols.three{grid-template-columns:1fr 1fr 1fr;gap:22px}
+.box{background:#f6f8fc;border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.slide .theory{font-size:21px}
+.slide ul,.slide ol{margin:.2em 0 .4em 1.2em;padding:0}
+.slide li{margin:.15em 0}
+.slide .feedback{min-height:1.5em;font-size:19px}
+.slide .small{font-size:17px}
+.slide input.num{font-size:20px;width:3.6em}
+.slide select{font-size:19px}
+.slide textarea{min-height:90px;font-size:19px}
+.slide .chk{font-size:19px;padding:.3rem .6rem;margin:.25rem 0}
+.slide .grid-read{font-size:19px}
+.big{font-size:26px}
+/* knoppen voor hints, antwoorden en tips */
+.popbtns{display:inline-flex;gap:.4rem;flex-wrap:wrap;vertical-align:middle}
+.hintbtn{font-size:18px}
+.ansbtn,.tipbtn,.solbtn2{border:2px solid var(--ansline);background:#fff;color:#1e6b3e;border-radius:10px;padding:.25rem .7rem;font-weight:800;font-size:17px}
+.tipbtn{border-color:#c9bdf5;color:#5b3fc4}
+.slide .answer,.slide .tipnote,.slide .solution,.slide .hint{display:none!important}
+/* venster op de dia */
+.pop{position:absolute;right:26px;bottom:22px;width:520px;max-height:430px;overflow:auto;background:#fff;border:3px solid var(--hintline);border-radius:16px;box-shadow:0 10px 34px rgba(0,0,0,.22);padding:14px 18px 14px;z-index:20;display:none;font-size:20px}
+.pop.show{display:block;animation:fade .18s ease}
+.pop.ans{border-color:var(--ansline)} .pop.tip{border-color:#c9bdf5} .pop.sol{border-color:var(--ansline)}
+.pop .poph{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:6px}
+.pop .x{border:0;background:#eef2f8;border-radius:8px;width:32px;height:32px;font-size:18px}
+.pop .popfoot{margin-top:10px;text-align:right}
+@media print{body{overflow:visible}.dk-top,.dk-bot{display:none}#stage{position:static}.slide{position:relative;display:block!important;transform:none!important;left:0;top:0;margin:10px auto;page-break-after:always}}
+.streak{letter-spacing:.15rem}
+.fz2{display:grid;grid-template-columns:470px 1fr;column-gap:34px;align-items:start}
+.fz2>.grid-wrap{grid-row:1/span 4;max-width:470px!important}
+.fz2>p:first-of-type{margin-top:0}
+.slide .schrift{font-size:21px}
+.slide table.signs.tight td{padding:3px 8px}
+.mc{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.mc button{text-align:left;border:2px solid var(--line);background:#fff;color:#1d2433;border-radius:10px;padding:8px 12px;font-size:20px}
+.mc button.good{border-color:var(--ok);background:#effaf3}.mc button.bad{border-color:var(--accent);background:#fff1ec}
+.slide .qbtns button{font-size:20px}
+.cols.three ol.steps{min-height:150px;margin-bottom:8px}
+
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:4px 0 14px}
+.cards4 div{background:#fff;border:3px solid var(--brand2);border-radius:14px;text-align:center;font-size:34px;font-weight:800;padding:8px 0;color:var(--brand)}
+table.reg{border-collapse:collapse;margin:4px 0 12px}
+table.reg td{border:1px solid var(--line);padding:6px 14px;text-align:center}
+table.reg td.arrow{border:0;color:var(--accent);font-weight:800;font-size:18px}
+
+table.dt{border-collapse:collapse;font-size:20px;margin:6px 0}
+table.dt th,table.dt td{border:1px solid #9cc3ec;padding:4px 10px;text-align:center;min-width:44px}
+table.dt th{background:#eef6ff;text-align:left;white-space:nowrap}
+table.dt input.num{width:3.4em}
+.tq{font-size:30px;font-weight:800;color:var(--brand);margin:10px 0 14px;line-height:1.3}
+.slide input[type=range]{width:100%;accent-color:var(--brand2)}
+.formula{display:inline-block;background:#eef6ff;border:2px solid #9cc3ec;border-radius:12px;padding:6px 14px;font-size:24px;font-weight:700}
+.sketches{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sketches>div{border:2px solid var(--line);border-radius:12px;padding:6px;text-align:center;font-weight:800}
+/* ---------- wis4all-zelfstudie ---------- */
+.dk-top .home{color:#fff;text-decoration:none;font-weight:800;background:rgba(255,255,255,.16);border-radius:10px;padding:.25rem .75rem;font-size:.95rem;white-space:nowrap}
+.dk-top .home:hover{background:rgba(255,255,255,.3)}
+.dk-top .bar{width:170px;height:9px;background:rgba(255,255,255,.25);border-radius:9px;overflow:hidden;flex:none}
+.dk-top .bar>div{height:100%;width:0;background:#ffd166;transition:width .25s}
+input.coord,input.txt{font:inherit;font-size:20px;width:6.6em;padding:.15rem .4rem;border:2px solid var(--line);border-radius:8px;text-align:center;background-color:#e7f1fb;color:#1d2433;font-variant-numeric:tabular-nums}
+input.txt{width:9em}
+input.coord.good,input.txt.good{border-color:var(--ok);background-color:#effaf3}
+input.coord.bad,input.txt.bad{border-color:var(--accent);background-color:#fff1ec}
+select.good{background-color:#effaf3}
+.solbtn2[disabled]{opacity:.4;cursor:not-allowed}
+.lvtabs{display:flex;gap:10px;align-items:center;margin:0 0 12px}
+.lvtabs [data-lv]{border:3px solid var(--c);background:#fff;color:var(--c);border-radius:12px;padding:6px 22px;font-weight:800;font-size:22px}
+.lvtabs [data-lv].active{background:var(--c);color:#fff}
+.lvdots{display:flex;gap:8px;margin-left:22px}
+.lvdots button{width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:#fff;font-weight:800;color:var(--muted);font-size:18px}
+.lvdots button.active{border-color:var(--brand2);color:var(--brand2);box-shadow:0 0 0 3px #cfe3f5}
+.lvdots button.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.lvcard{background:#f6f8fc;border:1px solid var(--line);border-radius:14px;padding:14px 20px;min-height:470px}
+.lvgrid{display:grid;grid-template-columns:440px 1fr;gap:30px;align-items:start}
+.lvfig .grid-svg,.lvfig svg{max-width:440px}
+.lvq p{margin:.35em 0}
+.lvbtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.tbox .tq{font-size:28px}
+.nextles a{display:inline-block;background:var(--brand2);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:.4rem 1rem}
+.slide textarea{background-color:#e7f1fb}
+</style></head><body>
+<header class="dk-top"><a class="home" href="https://www.wis4all.online/" title="Naar de homepage wis4all.online">🏠 wis4all.online</a><a class="home" href="https://www.wis4all.online/havo-1/" title="Naar alle lessen van HAVO 1">📚 HAVO 1</a><div class="title">Les 3 · Grafieken aflezen <small>MAVO/HAVO 1 · Onderwerp: grafieken in een assenstelsel aflezen</small></div><div class="bar" title="Hoe ver je bent in deze les"><div></div></div></header>
+<div id="stage">
+<!-- ============ START ============ -->
+<section class="slide" data-phase="Start">
+  <span class="kicker orange">Denkopdracht</span>
+  <h2>Wat vertelt deze grafiek?</h2>
+  <div class="cols r">
+    <div><div class="grid-wrap" id="g-denk" style="max-width:540px"></div></div>
+    <div>
+      <p style="margin-top:0"><b>1.</b> Schrijf drie dingen op die je uit deze grafiek te weten komt.</p>
+      <textarea placeholder="1. …&#10;2. …&#10;3. …"></textarea>
+      <p><b>2.</b> Waar moet je naar kijken voordat je iets uit een grafiek afleest? Bedenk het zelf en vergelijk dan met het voorbeeld.</p>
+      <div class="popbtns">
+        <div class="hints"><div class="hint">Lees eerst de titel: waar gaat de grafiek over?</div><div class="hint">Wat staat er bij de horizontale as? En bij de verticale as?</div><div class="hint">Wanneer was het het koudst? Wanneer het warmst?</div></div>
+        <div class="solution" data-label="👀 Vergelijk met een voorbeeld" data-title="Dit kun je eruit halen">Bijvoorbeeld:<ul><li>De grafiek gaat over de temperatuur op een berg, een hele dag lang.</li><li>Langs de horizontale as staat de tijd in uren, langs de verticale as de temperatuur in °C.</li><li>Het koudst was het tussen 4 en 6 uur: −8 °C. Het warmst tussen 14 en 16 uur: 4 °C.</li><li>Eerst daalt de temperatuur, dan stijgt hij, en ’s avonds daalt hij weer.</li></ul><b>Voordat je afleest</b>, kijk je naar de titel, naar wat er langs de assen staat en naar wat één hokje waard is.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker gray">Opwarmer</span>
+  <h2>Wat is één hokje waard?</h2>
+  <div id="warm" data-enterscope>
+    <p style="margin-top:0">Bij elke schaal wijst de pijl een getal aan. Welk getal?</p>
+    <div id="sc1"></div><p><b>a.</b> De pijl wijst <input class="num" data-ans="25"> aan.</p>
+    <div id="sc2"></div><p><b>b.</b> De pijl wijst <input class="num" data-ans="9"> aan.</p>
+    <div id="sc3"></div><p><b>c.</b> De pijl wijst <input class="num" data-ans="350"> aan. &nbsp; <button class="btn" id="cWarm" data-enter>Controleer</button> <span class="feedback" id="fbWarm"></span></p>
+    <div class="popbtns"><div class="hints"><div class="hint">Kijk naar twee getallen die naast elkaar staan. Hoeveel verschillen ze?</div><div class="hint">Hoeveel stapjes zitten er tussen die twee getallen? Deel het verschil door het aantal stapjes.</div></div>
+      <div class="solution">a. tussen 0 en 10 zitten 2 stapjes: één stapje is 5, de pijl staat bij 25 · b. tussen 0 en 6 zitten 2 stapjes: één stapje is 3, de pijl staat bij 9 · c. tussen 0 en 200 zitten 4 stapjes: één stapje is 50, de pijl staat bij 350</div></div>
+  </div>
+</section>
+
+<!-- ============ LEERDOEL ============ -->
+<section class="slide" data-phase="Leerdoel">
+  <span class="kicker">Leerdoel</span>
+  <h2>Wat leer je vandaag, en waarom?</h2>
+  <div class="cols">
+    <div class="box" style="border-left:6px solid var(--brand2)">
+      <p class="big" style="margin-top:0"><b>Ik kan grafieken in assenstelsels aflezen.</b></p>
+      <b>Zo weet je dat het gelukt is</b>
+      <ul><li>Ik weet wat er langs de assen staat en wat één hokje waard is.</li><li>Ik kan bij een tijdstip de waarde aflezen, en andersom.</li><li>Ik kan het hoogste en laagste punt vinden en uitrekenen hoeveel iets stijgt of daalt.</li></ul>
+    </div>
+    <div><div class="box">
+      <h3 style="margin-top:0">Woorden van vandaag</h3>
+      <table class="signs tight" style="font-size:18px;text-align:left">
+        <tr><td style="text-align:left"><b>grafiek</b></td><td style="text-align:left">een lijn die laat zien hoe iets verandert</td></tr>
+        <tr><td style="text-align:left"><b>horizontale as</b></td><td style="text-align:left">de as die van links naar rechts loopt, vaak de tijd</td></tr>
+        <tr><td style="text-align:left"><b>verticale as</b></td><td style="text-align:left">de as die van onder naar boven loopt</td></tr>
+        <tr><td style="text-align:left"><b>titel</b></td><td style="text-align:left">zegt waar de grafiek over gaat</td></tr>
+        <tr><td style="text-align:left"><b>aflezen</b></td><td style="text-align:left">een waarde uit de grafiek halen</td></tr>
+        <tr><td style="text-align:left"><b>stijgen / dalen</b></td><td style="text-align:left">de grafiek gaat omhoog / omlaag</td></tr>
+      </table>
+    </div>
+      <p style="margin:12px 0 0;font-size:20px"><b>Waarom?</b> Grafieken zie je overal: de weer-app, je stappenteller, de batterij van je telefoon. <b>Aardrijkskunde:</b> een klimaatgrafiek lees je op precies dezelfde manier.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ UITLEG ============ -->
+<section class="slide" data-phase="Uitleg">
+  <span class="kicker">Uitleg · eerst de assen</span>
+  <h2>Een grafiek lezen</h2>
+  <div class="cols l">
+    <div>
+      <div class="theory">
+        <ul>
+          <li>Lees eerst de <b>titel</b>: waar gaat de grafiek over?</li>
+          <li>Kijk wat er langs de <b>horizontale as</b> staat: hier de tijd in uren. Eén hokje is <b>2 uur</b>.</li>
+          <li>Kijk wat er langs de <b>verticale as</b> staat: hier de temperatuur in °C. Eén hokje is <b>2 °C</b>.</li>
+          <li>Bij de assen staan geen x en y, maar wat er gemeten is.</li>
+          <li>Het punt (12, 2) ligt op de grafiek: om 12 uur was het 2 °C.</li>
+        </ul>
+      </div>
+      <p class="small"><b>Probeer:</b> klik op de grafiek bij een tijdstip. Zeg eerst zelf de temperatuur. Klopt het met wat eronder verschijnt?</p>
+    </div>
+    <div><div class="grid-wrap" id="g-uitleg" style="max-width:560px"></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker orange">Kijk mee</span>
+  <h2>Hoe warm was het om 13 uur?</h2>
+  <div class="cols">
+    <div>
+      <ol id="m1" class="steps">
+        <li>“Ik zoek <b>13</b> op de horizontale as. Dat is midden tussen 12 en 14.”</li>
+        <li>“Ik ga recht <b>omhoog</b> tot ik de grafiek raak.”</li>
+        <li>“Ik ga recht <b>opzij</b> naar de verticale as.”</li>
+        <li>“Ik kom halverwege 2 en 4 uit. Eén hokje is 2 °C, dus een half hokje is 1 °C: het was <b>3 °C</b>.”</li>
+      </ol>
+      <button class="btn" id="m1b">Volgende denkstap</button>
+      <div id="nuQ" data-enterscope style="margin-top:16px"><p><b>Nu jij:</b> hoe koud was het om 19 uur? <input class="num" data-ans="-1"> °C</p>
+        <p>Om hoeveel uur was het precies 0 °C? Om <input class="num" data-ans="11"> uur en om <input class="num" data-ans="18"> uur.</p>
+        <p><button class="btn small" id="cQ" data-enter>Controleer</button> <span class="feedback" id="fbQ"></span></p></div>
+      <div class="popbtns"><div class="hints"><div class="hint">19 uur ligt midden tussen 18 en 20.</div><div class="hint">Andersom aflezen: begin bij 0 op de verticale as, ga opzij tot de grafiek en dan omlaag naar de tijd.</div><div class="hint">Er zijn twee tijdstippen: één keer stijgt de grafiek door 0, één keer daalt hij erdoor.</div></div>
+        <div class="solution">Om 19 uur: midden tussen 0 en −2, dus −1 °C · 0 °C: om 11 uur (de grafiek stijgt) en om 18 uur (de grafiek daalt)</div></div>
+    </div>
+    <div><div class="grid-wrap" id="g-m1" style="max-width:560px"></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Uitleg · stijgen en dalen</span>
+  <h2>Hoogste punt, laagste punt en verschil</h2>
+  <div class="cols">
+    <div>
+      <div class="theory">
+        <ul>
+          <li>Het <b>hoogste punt</b> is waar de grafiek het hoogst komt. Hier: 4 °C, van 14 tot 16 uur.</li>
+          <li>Het <b>laagste punt</b> is waar de grafiek het laagst komt.</li>
+          <li>Hoeveel graden is het <b>gestegen</b> tussen 6 en 14 uur?<br>Om 6 uur: −8 °C. Om 14 uur: 4 °C.<br>Van −8 naar 0 is 8, van 0 naar 4 is 4: samen <b>12 graden</b>.</li>
+        </ul>
+      </div>
+      <div class="grid-wrap" id="g-stijg" style="max-width:440px;margin-top:6px"></div>
+    </div>
+    <div id="hlQ" data-enterscope>
+      <h3 style="margin-top:0">Controlevraag</h3>
+      <p>a. De laagste temperatuur was <input class="num" data-ans="-8"> °C. Dat begon om <input class="num" data-ans="4"> uur.</p>
+      <p>b. Tussen 8 en 12 uur steeg de temperatuur <input class="num" data-ans="8"> graden.</p>
+      <p>c. Tussen 16 en 22 uur daalde de temperatuur <input class="num" data-ans="8"> graden.</p>
+      <p><button class="btn" id="cHL" data-enter>Controleer</button></p>
+      <p class="feedback" id="fbHL"></p>
+      <div class="popbtns"><div class="hints"><div class="hint">Lees eerst beide temperaturen af. Schrijf ze op.</div><div class="hint">Van −6 naar 2: tel eerst tot 0 (6 graden) en dan tot 2 (nog 2 graden).</div></div>
+        <div class="solution">a. −8 °C, van 4 tot 6 uur · b. van −6 naar 2 is 8 graden · c. van 4 naar −4 is 8 graden</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OEFENEN ============ -->
+<section class="slide" data-phase="Oefenen">
+  <span class="kicker green">Oefenen</span>
+  <h2>De boottocht van Anouk</h2>
+  <div class="cols r">
+    <div><div class="grid-wrap" id="g-boot" style="max-width:520px"></div></div>
+    <div class="tbox" id="tr1">
+      <p class="tq" style="margin-top:0"></p>
+      <p>Antwoord: <span class="tin"></span> <button class="btn small tcheck">Controleer</button></p>
+      <p class="feedback tfb"></p>
+      <p>Haal <b>5 keer op rij</b> goed: <span class="streak big tstreak">○○○○○</span></p>
+      <p><button class="btn ghost small tnew">Andere vraag</button></p>
+      <div class="popbtns"><div class="hints"><div class="hint">Eén hokje op de horizontale as is 10 minuten. Eén hokje op de verticale as is 1 km.</div><div class="hint">Een stuk dat horizontaal loopt: de afstand verandert niet. De boot ligt stil.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker green">Oefenen</span>
+  <h2>Twee fietsers in één grafiek</h2>
+  <div class="cols r" id="duo" data-enterscope>
+    <div><div class="grid-wrap" id="g-fiets" style="max-width:540px"></div></div>
+    <div>
+      <p style="margin-top:0">Ilse en Bram fietsen dezelfde route. Ze vertrekken tegelijk.</p>
+      <p><b>a.</b> Wie ligt voor na 40 minuten? <select data-ans="ilse"><option value="">kies…</option><option value="ilse">Ilse</option><option value="bram">Bram</option></select></p>
+      <p><b>b.</b> Ilse pauzeert. Hoeveel minuten? <input class="num" data-ans="20"> min</p>
+      <p><b>c.</b> Na hoeveel minuten zijn ze weer even ver? <input class="num" data-ans="60"> min</p>
+      <p><b>d.</b> Hoeveel km voorsprong heeft Ilse na 80 minuten? <input class="num" data-ans="2"> km</p>
+      <p><button class="btn" id="cDuo" data-enter>Controleer</button> <span class="feedback" id="fbDuo"></span></p>
+      <div class="popbtns"><div class="hints"><div class="hint">Welke lijn ligt hoger bij 40 minuten? Hoger betekent: verder gefietst.</div><div class="hint">Pauze: een horizontaal stuk. Waar begint en eindigt het?</div><div class="hint">Even ver: waar komen de lijnen weer bij elkaar?</div></div>
+        <div class="solution">a. Ilse (12 km tegen 8 km) · b. 20 minuten (van 40 tot 60) · c. na 60 minuten zijn ze allebei op 12 km · d. 18 − 16 = 2 km</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IN JE SCHRIFT ============ -->
+<section class="slide" data-phase="In je schrift">
+  <span class="kicker orange">In je schrift</span>
+  <h2>De waterraket</h2>
+  <div class="cols r">
+    <div><div class="grid-wrap" id="g-raket" style="max-width:520px"></div></div>
+    <div class="schrift">
+      <p style="margin-top:0">Lars schiet een raket van een waterfles af. De grafiek laat zien hoe hoog de raket is. Schrijf de antwoorden <b>in hele zinnen</b> in je schrift.</p>
+      <ol>
+        <li>Wat is één hokje op elke as waard?</li>
+        <li>Hoe hoog is de raket na 1 seconde? Teken in je schrift met pijlen hoe je dat afleest.</li>
+        <li>Wat is het hoogste punt? Na hoeveel seconden?</li>
+        <li>Op welke twee tijdstippen is de raket 40 m hoog?</li>
+        <li>Hoeveel meter stijgt de raket tussen seconde 1 en 2?</li>
+        <li>Hoe lang is de raket in de lucht?</li>
+      </ol>
+      <div class="popbtns"><div class="hints"><div class="hint">Kijk naar twee getallen naast elkaar op de as en tel de hokjes ertussen.</div><div class="hint">Bij vraag 4: begin bij 40 op de verticale as en ga opzij. Je raakt de grafiek twee keer.</div><div class="hint">Bij vraag 5: lees bij 1 en bij 2 seconden de hoogte af en trek ze van elkaar af.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Controleer je antwoorden</span>
+  <h2>Klopt het?</h2>
+  <div class="cols">
+    <div id="q1" data-enterscope>
+      <p style="margin-top:0"><b>1.</b> Eén hokje: horizontaal <input class="num" data-ans="0.5"> seconde, verticaal <input class="num" data-ans="5"> meter</p>
+      <p><b>2.</b> Na 1 seconde: <input class="num" data-ans="25"> m</p>
+      <p><b>3.</b> Hoogste punt: <input class="num" data-ans="45"> m na <input class="num" data-ans="3"> seconden</p>
+      <p><b>4.</b> 40 m hoog na <input class="num" data-ans="2"> en na <input class="num" data-ans="4"> seconden</p>
+      <p><b>5.</b> Tussen seconde 1 en 2: <input class="num" data-ans="15"> m</p>
+      <p><b>6.</b> In de lucht: <input class="num" data-ans="6"> seconden</p>
+      <p><button class="btn" id="cq1" data-enter>Controleer</button> <span class="feedback" id="fbq1"></span></p>
+      <div class="popbtns"><div class="solution">1. Tussen 0 en 1 zitten 2 hokjes: één hokje is ½ seconde. Verticaal is één hokje 5 meter. · 2. 25 m · 3. 45 m na 3 s · 4. na 2 en na 4 s · 5. 40 − 25 = 15 m · 6. van 0 tot 6 seconden: 6 seconden. Heb je hele zinnen geschreven, zoals: “Na 1 seconde is de raket 25 meter hoog.”?</div></div>
+    </div>
+    <div class="box">
+      <h3 style="margin-top:0">Klaar? Zo ga je verder</h3>
+      <p style="border-left:5px solid var(--brand2);padding-left:10px"><b>Oefenen op niveau</b> (dia 11): kies Basis, Plus of Extra. Bij elke opgave krijg je hints, en na een poging de uitwerking.</p>
+      <p style="border-left:5px solid var(--ok);padding-left:10px"><b>Eindeloos oefenen</b> (dia 12): steeds een nieuwe grafiek. Haal 5 op rij.</p>
+      <p><button class="btn small" data-goto="11">Naar oefenen op niveau →</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OEFENEN OP NIVEAU ============ -->
+<section class="slide" data-phase="Oefenen op niveau" data-name="lv">
+  <span class="kicker green">Oefenen op niveau</span>
+  <h2>Kies je niveau</h2>
+  <div id="lv"></div>
+</section>
+
+<section class="slide" data-name="eind">
+  <span class="kicker green">Eindeloos oefenen</span>
+  <h2>Steeds een nieuwe grafiek</h2>
+  <div class="tbox" id="tr2">
+    <div class="cols l">
+      <div><div class="tfig grid-wrap" style="max-width:560px"></div></div>
+      <div>
+        <p class="tq" style="margin-top:0"></p>
+        <p><span class="tin"></span> <button class="btn small tcheck">Controleer</button></p>
+        <p class="feedback tfb"></p>
+        <p>Op rij: <span class="streak big tstreak">○○○○○</span></p>
+        <p class="small muted tscore"></p>
+        <p><button class="btn ghost small tnew">Andere vraag</button></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AFSLUITING ============ -->
+<section class="slide" data-phase="Afsluiting">
+  <span class="kicker orange">Exit ticket</span>
+  <h2>De accu van een e-step</h2>
+  <div class="cols r" id="exit" data-enterscope>
+    <div><div class="grid-wrap" id="g-exit" style="max-width:520px"></div></div>
+    <div>
+      <p style="margin-top:0">De e-step van Mo staat aan de oplader.</p>
+      <p><b>1.</b> Hoeveel procent na 2 uur? <input class="num" data-ans="60"> %</p>
+      <p><b>2.</b> Hoeveel uur bleef de accu gelijk? <input class="num" data-ans="1"> uur</p>
+      <p><b>3.</b> Na hoeveel uur was de accu 80%? <input class="num" data-ans="4"> uur</p>
+      <p><b>4.</b> Hoeveel procent steeg de accu tussen 1 en 5 uur? <input class="num" data-ans="50"> %</p>
+      <p><button class="btn" id="cExit" data-enter>Controleer</button> <span class="feedback" id="fbExit"></span></p>
+      <p class="small" id="exitAdvice"></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">Terug naar het leerdoel</span>
+  <h2>Hoe ver ben je?</h2>
+  <div class="cols">
+    <div class="box" style="border-left:6px solid var(--brand2)">
+      <p class="big" style="margin-top:0">“Ik kan grafieken in assenstelsels aflezen.”</p>
+      <div class="qbtns" id="ldc">
+        <button data-msg="Mooi! Maak de Extra-opgaven op dia 11 en ga daarna door naar les 4.">Ja</button>
+        <button data-msg="Bijna. Maak Basis en Plus op dia 11. Kijk bij elke grafiek eerst wat één hokje is.">Bijna</button>
+        <button data-msg="Nog niet. Kijk dia 4 t/m 6 nog eens rustig door, maak daarna Basis op dia 11. Vraag je docent om hulp als het blijft haperen.">Nog niet</button>
+      </div>
+      <p class="feedback good" id="ldcMsg"></p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Reflectie</h3>
+      <p style="margin:.2em 0">Maak de zin af. Typ op de plek van de puntjes.</p>
+      <textarea class="reflect" style="min-height:130px">Voordat ik een grafiek aflees, kijk ik eerst naar … , want … .</textarea>
+      <p style="margin:.3em 0"><button class="btn small reflectchk">Klaar</button> <span class="feedback reflectfb"></span></p>
+      <p><b>Volgende les:</b> zelf een grafiek tekenen bij een tabel.</p>
+      <p class="nextles"></p>
+    </div>
+  </div>
+</section>
+</div>
+<footer class="dk-bot"><button class="nav" id="prevS">← Vorige</button><div class="pills"></div><span class="count"></span><button class="fs" id="fsBtn" title="Volledig scherm">⛶</button><button class="nav" id="nextS">Volgende →</button></footer>
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+function fmt(v) {
+  const neg = v < 0, a = Math.abs(v);
+  let s;
+  if (Number.isInteger(a)) s = String(a);
+  else if (Math.abs(a * 2 - Math.round(a * 2)) < 1e-9) s = (Math.floor(a) ? Math.floor(a) : '') + '½';
+  else s = String(Math.round(a * 100) / 100).replace('.', ',');
+  return (neg ? '−' : '') + s;
+}
+function pt(x, y) { return `(${fmt(x)}, ${fmt(y)})`; }
+
+function parseNum(raw) {
+  if (raw == null) return NaN;
+  let s = String(raw).trim().replace(/[−–—]/g, '-').replace(/\s+/g, ' ');
+  if (!s) return NaN;
+  let neg = false;
+  if (s[0] === '-') { neg = true; s = s.slice(1).trim(); }
+  let v;
+  let m;
+  if ((m = s.match(/^(\d+)?\s*½$/))) v = (m[1] ? +m[1] : 0) + 0.5;
+  else if ((m = s.match(/^(\d+)\s+(\d+)\/(\d+)$/))) v = +m[1] + (+m[2] / +m[3]);
+  else if ((m = s.match(/^(\d+)\/(\d+)$/))) v = +m[1] / +m[2];
+  else v = parseFloat(s.replace(',', '.'));
+  if (!/^[\d.,\/½ ]+$/.test(s)) return NaN;
+  return neg ? -v : v;
+}
+
+/* ---------- assenstelsel ---------- */
+function drawGrid(container, opts) {
+  const o = Object.assign({
+    xmin: -5, xmax: 5, ymin: -5, ymax: 5, size: 40, numbers: true, axes: true,
+    points: [], segments: [], polygons: [], interactive: false, snap: 1,
+    quadrants: false, onPick: null, readout: true, step: 1, markers: []
+  }, opts);
+  const pad = 30;
+  const W = (o.xmax - o.xmin) * o.size, H = (o.ymax - o.ymin) * o.size;
+  const X = x => pad + (x - o.xmin) * o.size, Y = y => pad + (o.ymax - y) * o.size;
+  const has0x = o.xmin <= 0 && o.xmax >= 0, has0y = o.ymin <= 0 && o.ymax >= 0;
+  let s = `<svg class="grid-svg" viewBox="0 0 ${W + 2 * pad} ${H + 2 * pad}" xmlns="http://www.w3.org/2000/svg">`;
+  s += `<defs><marker id="arr${container.id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2433"/></marker></defs>`;
+  if (o.quadrants && has0x && has0y) {
+    const q = [
+      { x1: 0, x2: o.xmax, y1: o.ymax, y2: 0, c: 'var(--q1)', n: 'I' },
+      { x1: o.xmin, x2: 0, y1: o.ymax, y2: 0, c: 'var(--q2)', n: 'II' },
+      { x1: o.xmin, x2: 0, y1: 0, y2: o.ymin, c: 'var(--q3)', n: 'III' },
+      { x1: 0, x2: o.xmax, y1: 0, y2: o.ymin, c: 'var(--q4)', n: 'IV' }];
+    q.forEach(r => {
+      s += `<rect x="${X(r.x1)}" y="${Y(r.y1)}" width="${X(r.x2) - X(r.x1)}" height="${Y(r.y2) - Y(r.y1)}" fill="${r.c}"/>`;
+      s += `<text x="${(X(r.x1) + X(r.x2)) / 2}" y="${(Y(r.y1) + Y(r.y2)) / 2 + 12}" text-anchor="middle" font-size="34" font-weight="800" fill="rgba(29,36,51,.28)" font-family="Georgia,serif">${r.n}</text>`;
+    });
+  }
+  for (let x = Math.ceil(o.xmin); x <= o.xmax; x++)
+    s += `<line x1="${X(x)}" y1="${Y(o.ymax)}" x2="${X(x)}" y2="${Y(o.ymin)}" stroke="#9ec9ea" stroke-width="1"/>`;
+  for (let y = Math.ceil(o.ymin); y <= o.ymax; y++)
+    s += `<line x1="${X(o.xmin)}" y1="${Y(y)}" x2="${X(o.xmax)}" y2="${Y(y)}" stroke="#9ec9ea" stroke-width="1"/>`;
+  if (o.axes && has0x && has0y) {
+    s += `<line x1="${X(o.xmin) - 8}" y1="${Y(0)}" x2="${X(o.xmax) + 14}" y2="${Y(0)}" stroke="#1d2433" stroke-width="2.2" marker-end="url(#arr${container.id})"/>`;
+    s += `<line x1="${X(0)}" y1="${Y(o.ymin) + 8}" x2="${X(0)}" y2="${Y(o.ymax) - 14}" stroke="#1d2433" stroke-width="2.2" marker-end="url(#arr${container.id})"/>`;
+    if (o.labels !== false) {
+    s += `<text x="${X(o.xmax) + 14}" y="${Y(0) - 8}" font-size="17" font-style="italic" font-family="Georgia,serif">x</text>`;
+    s += `<text x="${X(0) + 8}" y="${Y(o.ymax) - 10}" font-size="17" font-style="italic" font-family="Georgia,serif">y</text>`;
+    s += `<text x="${X(0) - 6}" y="${Y(0) + 18}" text-anchor="end" font-size="15" font-style="italic" font-family="Georgia,serif">O</text>`;
+    }
+    if (o.numbers) {
+      for (let x = Math.ceil(o.xmin); x <= o.xmax; x += o.step) if (x !== 0)
+        s += `<text x="${X(x)}" y="${Y(0) + 18}" text-anchor="middle" font-size="14" fill="#1d2433">${fmt(x)}</text>`;
+      for (let y = Math.ceil(o.ymin); y <= o.ymax; y += o.step) if (y !== 0)
+        s += `<text x="${X(0) - 6}" y="${Y(y) + 5}" text-anchor="end" font-size="14" fill="#1d2433">${fmt(y)}</text>`;
+    }
+  }
+  o.polygons.forEach(p => {
+    s += `<polygon points="${p.pts.map(q => X(q[0]) + ',' + Y(q[1])).join(' ')}" fill="${p.fill || 'rgba(228,87,46,.15)'}" stroke="${p.color || '#e4572e'}" stroke-width="2.5"/>`;
+  });
+  o.segments.forEach(g => {
+    s += `<line x1="${X(g.from[0])}" y1="${Y(g.from[1])}" x2="${X(g.to[0])}" y2="${Y(g.to[1])}" stroke="${g.color || '#e4572e'}" stroke-width="${g.w || 2.5}" ${g.dash ? 'stroke-dasharray="6 5"' : ''} ${g.arrow ? `marker-end="url(#arr${container.id})"` : ''}/>`;
+  });
+  o.markers.forEach(m => {
+    s += `<text x="${X(m.x)}" y="${Y(m.y) + 10}" text-anchor="middle" font-size="${m.size || 30}" font-weight="900" fill="${m.color || '#e4572e'}">${m.t}</text>`;
+  });
+  o.points.forEach(p => {
+    s += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="5.5" fill="${p.color || '#e4572e'}" stroke="#fff" stroke-width="1.5"/>`;
+    if (p.label) {
+      const dx = p.dx ?? 9, dy = p.dy ?? -9;
+      s += `<text x="${X(p.x) + dx}" y="${Y(p.y) + dy}" font-size="17" font-weight="800" font-style="italic" font-family="Georgia,serif" fill="#1d2433" paint-order="stroke" stroke="#fff" stroke-width="4">${p.label}</text>`;
+    }
+  });
+  s += `<g class="userpts"></g><g class="ghost" style="display:none"><circle r="7" fill="none" stroke="#2a7fbf" stroke-width="2.5"/><text font-size="15" font-weight="800" fill="#1f4e8c" paint-order="stroke" stroke="#fff" stroke-width="4"></text></g>`;
+  if (o.interactive) s += `<rect class="hit" x="${X(o.xmin)}" y="${Y(o.ymax)}" width="${W}" height="${H}" fill="transparent" style="cursor:crosshair"/>`;
+  s += `</svg>`;
+  container.innerHTML = s + (o.interactive && o.readout ? `<div class="grid-read" aria-live="polite"></div>` : '');
+  if (!o.interactive) return;
+  const svg = $('svg', container), ghost = $('.ghost', svg), gc = $('circle', ghost), gt = $('text', ghost), read = $('.grid-read', container);
+  const toData = ev => {
+    const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+    const sx = (ev.clientX - r.left) * vb.width / r.width, sy = (ev.clientY - r.top) * vb.height / r.height;
+    let x = o.xmin + (sx - pad) / o.size, y = o.ymax - (sy - pad) / o.size;
+    x = Math.round(x / o.snap) * o.snap; y = Math.round(y / o.snap) * o.snap;
+    x = Math.max(o.xmin, Math.min(o.xmax, x)); y = Math.max(o.ymin, Math.min(o.ymax, y));
+    return [x, y];
+  };
+  svg.addEventListener('pointermove', ev => {
+    const [x, y] = toData(ev);
+    ghost.style.display = '';
+    gc.setAttribute('cx', X(x)); gc.setAttribute('cy', Y(y));
+    gt.setAttribute('x', X(x) + 10); gt.setAttribute('y', Y(y) - 10); gt.textContent = pt(x, y);
+  });
+  svg.addEventListener('pointerleave', () => ghost.style.display = 'none');
+  svg.addEventListener('click', ev => {
+    const [x, y] = toData(ev);
+    if (o.onPick) { o.onPick(x, y, { svg, X, Y, read, mark: (c) => mark(x, y, c) }); return; }
+    mark(x, y);
+    if (read) read.textContent = 'Je klikte op ' + pt(x, y) + (o.describe ? ' — ' + o.describe(x, y) : '');
+  });
+  function mark(x, y, color) {
+    const g = $('.userpts', svg);
+    const ns = 'http://www.w3.org/2000/svg';
+    const c = document.createElementNS(ns, 'circle');
+    c.setAttribute('cx', X(x)); c.setAttribute('cy', Y(y)); c.setAttribute('r', 6);
+    c.setAttribute('fill', color || '#2a7fbf'); c.setAttribute('stroke', '#fff'); c.setAttribute('stroke-width', 1.5);
+    const t = document.createElementNS(ns, 'text');
+    t.setAttribute('x', X(x) + 9); t.setAttribute('y', Y(y) + 20); t.setAttribute('font-size', 14); t.setAttribute('font-weight', 700);
+    t.setAttribute('fill', '#1f4e8c'); t.setAttribute('paint-order', 'stroke'); t.setAttribute('stroke', '#fff'); t.setAttribute('stroke-width', 4);
+    t.textContent = pt(x, y);
+    g.appendChild(c); g.appendChild(t);
+  }
+  container.clearPoints = () => { $('.userpts', svg).innerHTML = ''; if (read) read.textContent = ''; };
+}
+
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+/* ---------- werkschema stap voor stap ---------- */
+function werkschema(host, opts) {
+  const o = Object.assign({ xmin: -5, xmax: 5, ymin: -4, ymax: 4 }, opts || {});
+  const steps = [
+    'Begin met roosterpapier: hokjes van 1 bij 1 cm.',
+    '<b>Stap 1 · Kies de plaats van de oorsprong.</b> Tel eerst hoeveel hokjes je links, rechts, boven en onder nodig hebt. Zet O op een kruising van twee roosterlijnen.',
+    '<b>Stap 2 · Teken de x-as en de y-as</b> met je geodriehoek, door O, met een pijlpunt aan het eind.',
+    '<b>Stap 3 · Zet de letters O, x en y erbij.</b> O linksonder bij de oorsprong, x rechts bij de pijlpunt van de x-as, y bovenaan bij de y-as.',
+    '<b>Stap 4 · Zet er getallen bij.</b> Bij de roosterlijnen (niet in de hokjes), op gelijke afstanden. Rechts en boven positief, links en onder negatief.'
+  ];
+  host.innerHTML = `<div class="grid-wrap ws-grid"></div><p class="ws-text"></p>
+    <p><button class="btn ghost small ws-prev">← Vorige</button> <button class="btn small ws-next">Volgende stap →</button> <span class="small muted ws-count"></span></p>`;
+  let k = 0;
+  const g = $('.ws-grid', host);
+  function show() {
+    const base = Object.assign({}, o, { axes: k >= 2, labels: k >= 3, numbers: k >= 4, points: k === 1 ? [{ x: 0, y: 0, color: '#1f4e8c' }] : [] });
+    drawGrid(g, base);
+    $('.ws-text', host).innerHTML = steps[k];
+    $('.ws-count', host).textContent = `stap ${k} van 4`;
+    $('.ws-prev', host).disabled = k === 0;
+    $('.ws-next', host).disabled = k === 4;
+  }
+  $('.ws-prev', host).onclick = () => { k = Math.max(0, k - 1); show(); };
+  $('.ws-next', host).onclick = () => { k = Math.min(4, k + 1); show(); };
+  show();
+}
+
+/* ---------- zoek de fouten in een verkeerd getekend assenstelsel ---------- */
+function foutenZoeker(host) {
+  const size = 34, pad = 26, W = 10 * size, H = 8 * size;
+  const X = x => pad + (x + 5) * size, Y = y => pad + (4 - y) * size;
+  let s = `<svg class="grid-svg" viewBox="0 0 ${W + 2 * pad} ${H + 2 * pad}">`;
+  for (let x = -5; x <= 5; x++) s += `<line x1="${X(x)}" y1="${Y(4)}" x2="${X(x)}" y2="${Y(-4)}" stroke="#9ec9ea"/>`;
+  for (let y = -4; y <= 4; y++) s += `<line x1="${X(-5)}" y1="${Y(y)}" x2="${X(5)}" y2="${Y(y)}" stroke="#9ec9ea"/>`;
+  s += `<defs><marker id="fz" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2433"/></marker></defs>`;
+  s += `<line x1="${X(-5) - 6}" y1="${Y(0)}" x2="${X(5) + 12}" y2="${Y(0)}" stroke="#1d2433" stroke-width="2.2" marker-end="url(#fz)"/>`;
+  s += `<line x1="${X(0)}" y1="${Y(-4) + 6}" x2="${X(0)}" y2="${Y(4) - 12}" stroke="#1d2433" stroke-width="2.2" marker-end="url(#fz)"/>`;
+  s += `<text x="${X(5) + 10}" y="${Y(0) - 8}" font-size="17" font-style="italic" font-family="Georgia,serif">x</text>`;
+  s += `<text x="${X(0) + 8}" y="${Y(4) - 8}" font-size="17" font-style="italic" font-family="Georgia,serif">y</text>`;
+  // fout 1: getallen op de x-as in het midden van de hokjes; fout 2: de 4 ontbreekt (5 staat waar 4 hoort)
+  const xl = [-5, -4, -3, -2, -1, 1, 2, 3, 5];
+  [-5, -4, -3, -2, -1, 0, 1, 2, 3].forEach((c, i) => { s += `<text x="${X(c) + size / 2}" y="${Y(0) + 18}" text-anchor="middle" font-size="13">${fmt(xl[i])}</text>`; });
+  // fout 3: negatieve getallen boven op de y-as
+  for (let y = -4; y <= 4; y++) if (y) s += `<text x="${X(0) - 6}" y="${Y(y) + 5}" text-anchor="end" font-size="13">${fmt(-y)}</text>`;
+  // fout 4: geen O
+  s += `</svg>`;
+  const items = [
+    ['De letter O ontbreekt bij de oorsprong.', true],
+    ['De getallen op de x-as staan in de hokjes in plaats van bij de roosterlijnen.', true],
+    ['Op de y-as staan de negatieve getallen boven.', true],
+    ['Op de x-as ontbreekt een getal: de stappen zijn niet gelijk.', true],
+    ['De assen hebben geen pijlpunten.', false],
+    ['De letters x en y ontbreken.', false]
+  ];
+  host.innerHTML = `<div class="grid-wrap" style="max-width:440px">${s}</div>
+    <p>Vink <b>alle</b> fouten aan die je ziet.</p>
+    <div class="fz-list">${items.map((it, i) => `<label class="chk"><input type="checkbox" data-i="${i}"> ${it[0]}</label>`).join('')}</div>
+    <p><button class="btn small fz-check">Controleer</button></p><p class="feedback fz-fb"></p>`;
+  $('.fz-check', host).onclick = () => {
+    let goed = 0, fout = 0;
+    $$('input', host).forEach(c => {
+      const truth = items[+c.dataset.i][1];
+      c.parentElement.classList.remove('good', 'bad');
+      if (c.checked && truth) { goed++; c.parentElement.classList.add('good'); }
+      if (c.checked && !truth) { fout++; c.parentElement.classList.add('bad'); }
+    });
+    const fb = $('.fz-fb', host);
+    if (goed === 4 && fout === 0) { fb.className = 'feedback fz-fb good'; fb.textContent = 'Alle vier de fouten gevonden! Let in je eigen tekening op precies deze dingen.'; }
+    else { fb.className = 'feedback fz-fb bad'; fb.textContent = `${goed} van de 4 fouten gevonden` + (fout ? `, en ${fout} keer iets aangevinkt dat wel goed is.` : '.') + ' Kijk nog eens naar O, de plek van de getallen en de volgorde op de assen.'; }
+  };
+}
+
+/* ---------- afvinklijst voor de eigen tekening ---------- */
+function checklist(host, items, onAll) {
+  host.innerHTML = items.map((t, i) => `<label class="chk"><input type="checkbox"> ${t}</label>`).join('');
+  const boxes = $$('input', host);
+  boxes.forEach(b => b.onchange = () => { if (boxes.every(x => x.checked)) onAll && onAll(); });
+}
+/* meerkeuze: <div class="mc" data-fb="id"><button data-ok data-why="...">..</button> */
+function initMC(root) {
+  $$('.mc', root).forEach(mc => {
+    const fb = document.getElementById(mc.dataset.fb);
+    $$('button', mc).forEach(b => b.onclick = () => {
+      $$('button', mc).forEach(x => x.classList.remove('good', 'bad'));
+      const ok = b.hasAttribute('data-ok');
+      b.classList.add(ok ? 'good' : 'bad');
+      if (fb) { fb.className = 'feedback ' + (ok ? 'good' : 'bad'); fb.innerHTML = b.dataset.why || (ok ? 'Goed!' : 'Nog niet. Probeer opnieuw.'); }
+    });
+  });
+}
+
+/* klik-opdracht met foutanalyse */
+function clickTask(el, target, opts, fbEl, onOk) {
+  const [tx, ty] = target;
+  drawGrid(el, Object.assign({ xmin: -5, xmax: 5, ymin: -4, ymax: 4, interactive: true, readout: false }, opts, {
+    onPick: (x, y, h) => {
+      if (x === tx && y === ty) {
+        h.mark('#1e8a4c');
+        fbEl.className = 'feedback good';
+        fbEl.textContent = 'Goed! ' + pt(x, y) + ' ✔';
+        onOk && onOk();
+        return;
+      }
+      h.mark('#e4572e');
+      let why = 'Je klikte op ' + pt(x, y) + '. ';
+      if (x === ty && y === tx) why += 'Je hebt de getallen omgedraaid. Eerst het eerste getal: naar links of rechts. Dan pas omhoog of omlaag.';
+      else if (x === -tx && y === ty) why += 'Kijk naar het teken van het eerste getal: min is naar links, plus is naar rechts.';
+      else if (x === tx && y === -ty) why += 'Kijk naar het teken van het tweede getal: min is omlaag, plus is omhoog.';
+      else if (Math.abs(x - tx) === 1 && y === ty || Math.abs(y - ty) === 1 && x === tx) why += 'Bijna! Tel opnieuw vanaf O, en zet je vinger op O voordat je begint.';
+      else why += 'Begin in O. Ga eerst ' + fmt(Math.abs(tx)) + (tx < 0 ? ' naar links' : ' naar rechts') + ', dan ' + fmt(Math.abs(ty)) + (ty < 0 ? ' omlaag.' : ' omhoog.');
+      fbEl.className = 'feedback bad';
+      fbEl.textContent = why;
+    }
+  }));
+}
+
+function on(sel, ev, fn) { const e = typeof sel === 'string' ? $(sel) : sel; if (e) e.addEventListener(ev, fn); return e; }
+
+function showPop(slide, kind, title, html, footer) {
+  const p = $('.pop', slide);
+  p.className = 'pop show ' + kind;
+  p.innerHTML = `<div class="poph"><span>${title}</span><button class="x" aria-label="Sluiten">✕</button></div><div class="popbody">${html}</div>${footer ? `<div class="popfoot">${footer}</div>` : ''}`;
+  $('.x', p).onclick = () => p.classList.remove('show');
+  return p;
+}
+
+/* ---------- H3: grafieken, tabellen en formules ---------- */
+function rnd(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+const dots5 = n => '●'.repeat(Math.min(n, 5)) + '○'.repeat(Math.max(0, 5 - n));
+const nl = v => String(Math.round(v * 1000) / 1000).replace('.', ',').replace('-', '−');
+function stepper(olSel, btnSel, onStep) {
+  const lis = $$(olSel + ' li'); lis.forEach(li => li.style.visibility = 'hidden');
+  let k = 0;
+  on(btnSel, 'click', () => { if (k < lis.length) { lis[k].style.visibility = 'visible'; k++; onStep && onStep(k); } if (k >= lis.length) $(btnSel).disabled = true; });
+  onStep && onStep(0);
+}
+function pickOne(host, msgEl) { $$('button', host).forEach(b => b.onclick = () => { $$('button', host).forEach(x => x.classList.remove('good')); b.classList.add('good'); msgEl.textContent = b.dataset.msg; }); }
+
+/* vloeiende kromme door punten (Catmull-Rom) */
+function smoothPath(P) {
+  if (P.length < 3) return 'M' + P.map(p => p.join(',')).join(' L');
+  let d = `M${P[0][0]},${P[0][1]}`;
+  for (let i = 0; i < P.length - 1; i++) {
+    const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${p2[0]},${p2[1]}`;
+  }
+  return d;
+}
+
+/* grafiek in het eerste kwadrant (of met negatieve waarden), met titel, assen en eenheden
+   o.x / o.y: {min, max, step, every (getal bij elke n-de lijn), lab (tekst bij as), fmt}
+   o.series: [{pts:[[x,y]], color, smooth, dots, w, dash, name}] */
+function chart(el, o) {
+  const x = o.x, y = o.y, W = o.w || 520, H = o.h || 320;
+  const L = 62, T = o.title ? 46 : 22, R = 30, B = 46;
+  const X = v => L + (v - x.min) / (x.max - x.min) * W, Y = v => T + (y.max - v) / (y.max - y.min) * H;
+  const fx = x.fmt || nl, fy = y.fmt || nl;
+  let s = `<svg class="grid-svg" viewBox="0 0 ${L + W + R} ${T + H + B}" xmlns="http://www.w3.org/2000/svg" style="background:#fff">`;
+  if (o.title) s += `<text x="${L - 50}" y="16" font-size="14" font-weight="700" letter-spacing=".05em" fill="#5b6476">${o.title}</text>`;
+  if (y.lab) s += `<text x="${L - 50}" y="${T - 8}" font-size="13" fill="#5b6476">${y.lab}</text>`;
+  if (x.lab) s += `<text x="${L + W}" y="${T + H + 40}" text-anchor="end" font-size="13" fill="#5b6476">${x.lab}</text>`;
+  if (o.grid !== false) {
+    for (let v = x.min, i = 0; v <= x.max + 1e-9; v += x.step, i++) s += `<line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${T + H}" stroke="#9ec9ea" stroke-width="1"/>`;
+    for (let v = y.min, i = 0; v <= y.max + 1e-9; v += y.step, i++) s += `<line x1="${L}" y1="${Y(v)}" x2="${L + W}" y2="${Y(v)}" stroke="#9ec9ea" stroke-width="1"/>`;
+  }
+  const y0 = (y.min <= 0 && y.max >= 0) ? Y(0) : T + H, x0 = (x.min <= 0 && x.max >= 0) ? X(0) : L;
+  s += `<line x1="${L}" y1="${y0}" x2="${L + W + 12}" y2="${y0}" stroke="#1d2433" stroke-width="2"/><path d="M${L + W + 14},${y0} l-9,-5 v10z" fill="#1d2433"/>`;
+  s += `<line x1="${x0}" y1="${T + H}" x2="${x0}" y2="${T - 12}" stroke="#1d2433" stroke-width="2"/><path d="M${x0},${T - 14} l-5,9 h10z" fill="#1d2433"/>`;
+  if (o.breakY) s += `<path d="M${x0 - 7},${T + H - 10} l14,-6 l-14,-6 l14,-6" fill="none" stroke="#1d2433" stroke-width="2"/>`;
+  if (o.numbers !== false) {
+    const ex = x.every || 1, ey = y.every || 1;
+    for (let v = x.min, i = 0; v <= x.max + 1e-9; v += x.step, i++) if (!x.hide && i % ex === 0 && (Math.abs(v) > 1e-9 || o.zeroX)) s += `<text x="${X(v)}" y="${T + H + 20}" text-anchor="middle" font-size="14">${fx(v)}</text>`;
+    for (let v = y.min, i = 0; v <= y.max + 1e-9; v += y.step, i++) if (!y.hide && i % ey === 0 && (Math.abs(v) > 1e-9 || o.zeroY)) s += `<text x="${x0 - 7}" y="${Y(v) + 5}" text-anchor="end" font-size="14">${fy(v)}</text>`;
+  }
+  if (x.min <= 0 && y.min <= 0 && o.noO !== true) s += `<text x="${x0 - 7}" y="${y0 + 18}" text-anchor="end" font-size="14" font-style="italic" font-family="Georgia,serif">O</text>`;
+  (o.series || []).forEach(se => {
+    const P = se.pts.map(p => [X(p[0]), Y(p[1])]);
+    if (P.length > 1 && se.w !== 0) s += `<path d="${se.smooth ? smoothPath(P) : 'M' + P.map(p => p.join(',')).join(' L')}" fill="none" stroke="${se.color || '#e4572e'}" stroke-width="${se.w ?? 3}" ${se.dash ? 'stroke-dasharray="7 6"' : ''} stroke-linejoin="round" stroke-linecap="round"/>`;
+    if (se.dots) P.forEach(p => s += `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${se.color || '#e4572e'}" stroke="#fff" stroke-width="1.5"/>`);
+    if (se.name) { const q = se.nameAt || se.pts[se.pts.length - 1]; s += `<text x="${X(q[0]) + 6}" y="${Y(q[1]) - 8}" font-size="15" font-weight="700" fill="${se.color || '#e4572e'}" paint-order="stroke" stroke="#fff" stroke-width="4">${se.name}</text>`; }
+  });
+  (o.labels || []).forEach(l => s += `<text x="${X(l[0])}" y="${Y(l[1])}" font-size="${l[3] || 17}" font-weight="800" font-style="italic" font-family="Georgia,serif" fill="#1f4e8c" paint-order="stroke" stroke="#fff" stroke-width="4">${l[2]}</text>`);
+  s += `<g class="userpts"></g><g class="guide"></g>`;
+  if (o.read || o.onPick) s += `<rect class="hit" x="${L}" y="${T}" width="${W}" height="${H}" fill="transparent" style="cursor:crosshair"/>`;
+  s += `</svg>`;
+  el.innerHTML = s + (o.read ? '<div class="grid-read" aria-live="polite"></div>' : '');
+  const svg = $('svg', el);
+  const api = { X, Y, svg, o };
+  const toData = ev => {
+    const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+    const sx = (ev.clientX - r.left) * vb.width / r.width, sy = (ev.clientY - r.top) * vb.height / r.height;
+    let vx = x.min + (sx - L) / W * (x.max - x.min), vy = y.max - (sy - T) / H * (y.max - y.min);
+    const snx = o.snapX || x.step, sny = o.snapY || y.step;
+    vx = Math.round((vx - x.min) / snx) * snx + x.min; vy = Math.round((vy - y.min) / sny) * sny + y.min;
+    return [Math.max(x.min, Math.min(x.max, +vx.toFixed(4))), Math.max(y.min, Math.min(y.max, +vy.toFixed(4)))];
+  };
+  const guide = $('.guide', svg);
+  if (o.read) {
+    const rd = $('.grid-read', el);
+    const showAt = (vx, vy) => {
+      guide.innerHTML = `<line x1="${X(vx)}" y1="${y0}" x2="${X(vx)}" y2="${Y(vy)}" stroke="#2a7fbf" stroke-width="2" stroke-dasharray="5 4"/><line x1="${x0}" y1="${Y(vy)}" x2="${X(vx)}" y2="${Y(vy)}" stroke="#2a7fbf" stroke-width="2" stroke-dasharray="5 4"/><circle cx="${X(vx)}" cy="${Y(vy)}" r="6" fill="#2a7fbf"/>`;
+      rd.textContent = (o.readText || ((a, b) => `(${fx(a)}, ${fy(b)})`))(vx, vy);
+    };
+    svg.addEventListener('click', ev => { const [vx, vy] = o.readCurve ? (t => [t, o.readCurve(t)])(toData(ev)[0]) : toData(ev); showAt(vx, vy); });
+    api.showAt = showAt;
+  }
+  if (o.onPick) svg.addEventListener('click', ev => { const [vx, vy] = toData(ev); o.onPick(vx, vy, api); });
+  api.mark = (vx, vy, c) => { $('.userpts', svg).insertAdjacentHTML('beforeend', `<circle cx="${X(vx)}" cy="${Y(vy)}" r="6" fill="${c || '#2a7fbf'}" stroke="#fff" stroke-width="1.5"/>`); };
+  return api;
+}
+
+/* punten uitzetten: klik om een punt te zetten of weg te halen; controle tegen de tabel */
+function plotTask(el, base, target, fb, opts) {
+  opts = opts || {};
+  const sel = new Map();
+  let done = false;
+  const draw = () => {
+    const pts = [...sel.values()].sort((a, b) => a[0] - b[0]);
+    const series = (base.series || []).slice();
+    if (done) series.push({ pts: target, color: '#e4572e', smooth: opts.smooth !== false, w: 3 });
+    series.push({ pts, color: '#2a7fbf', dots: true, w: 0 });
+    chart(el, Object.assign({}, base, { series, onPick: (x, y) => { if (done) return; const k = x + ',' + y; sel.has(k) ? sel.delete(k) : sel.set(k, [x, y]); draw(); } }));
+  };
+  draw();
+  return {
+    check() {
+      const want = new Set(target.map(p => p[0] + ',' + p[1]));
+      const got = [...sel.keys()], good = got.filter(k => want.has(k)).length, wrong = got.length - good;
+      if (good === target.length && !wrong) { done = true; draw(); fb.className = 'feedback good'; fb.textContent = 'Alle punten staan goed! ' + (opts.doneMsg || 'De grafiek is erbij getekend.'); return true; }
+      const wrongPts = [...sel.values()].filter(p => !want.has(p[0] + ',' + p[1]));
+      let why = `${good} van de ${target.length} punten goed` + (wrong ? `, ${wrong} punt(en) fout` : '') + '.';
+      if (wrongPts.length) { const p = wrongPts[0], t = target.find(q => q[0] === p[0]); if (t) why += ` Bij ${nl(p[0])} hoort ${nl(t[1])}, niet ${nl(p[1])}.`; else why += ' Kijk in de bovenste rij van de tabel welke waarden er horen.'; }
+      fb.className = 'feedback bad'; fb.textContent = why; return false;
+    },
+    clear() { sel.clear(); done = false; draw(); fb.textContent = ''; },
+    showAll() { target.forEach(p => sel.set(p[0] + ',' + p[1], p)); done = true; draw(); }
+  };
+}
+
+/* tabel invullen met controle */
+function tableHTML(head, rows, cls) {
+  return `<table class="dt ${cls || ''}"><tr><th>${head[0]}</th>${head.slice(1).map(h => `<td>${h}</td>`).join('')}</tr>` +
+    rows.map(r => `<tr><th>${r[0]}</th>${r.slice(1).map(c => `<td>${c}</td>`).join('')}</tr>`).join('') + '</table>';
+}
+const inp = a => `<input class="num" data-ans="${a}">`;
+
+/* ---------- coördinaten: de leerling typt zelf (x, y) ---------- */
+function parseCoord(raw) {
+  let s = String(raw || '').trim().replace(/[−–—]/g, '-').replace(/\s+/g, ' ');
+  if (!s) return { err: 'leeg' };
+  if (s[0] !== '(' || s[s.length - 1] !== ')') return { err: 'haakjes' };
+  const inner = s.slice(1, -1).trim();
+  if (/[;:]/.test(inner)) return { err: 'komma' };
+  let parts;
+  const n = (inner.match(/,/g) || []).length;
+  if (n === 1) parts = inner.split(',');
+  else if (n > 1) { parts = inner.split(/,\s+/); if (parts.length !== 2) return { err: 'spatie' }; }
+  else return { err: 'komma' };
+  const x = parseNum(parts[0]), y = parseNum(parts[1]);
+  if (isNaN(x) || isNaN(y)) return { err: 'getal' };
+  return { x, y };
+}
+const COORD_MSG = {
+  leeg: 'Je hebt nog niets ingevuld.',
+  haakjes: 'Vergeet de haakjes niet. Schrijf het zo: (x, y).',
+  komma: 'Zet een komma tussen de twee getallen, zo: (x, y).',
+  spatie: 'Zet een spatie na de komma tussen de twee getallen, zo: (1½, 2).',
+  getal: 'Er staat iets wat geen getal is. Schrijf het zo: (x, y).'
+};
+function coordWhy(inp) {
+  const a = inp.dataset.ans.split(',').map(Number), c = parseCoord(inp.value);
+  if (c.err) return COORD_MSG[c.err];
+  const eq = (p, q) => Math.abs(p - q) < 1e-6;
+  if (eq(c.x, a[0]) && eq(c.y, a[1])) return '';
+  if (eq(c.x, a[1]) && eq(c.y, a[0])) return 'Je hebt de getallen omgedraaid: eerst x (opzij), dan y (op of neer).';
+  if ((eq(c.x, -a[0]) && eq(c.y, a[1])) || (eq(c.x, a[0]) && eq(c.y, -a[1])) || (eq(c.x, -a[0]) && eq(c.y, -a[1]))) return 'Let op het minteken: links en omlaag zijn negatief.';
+  if (eq(c.x, a[0])) return 'De x-coördinaat klopt, kijk nog eens naar de y-coördinaat.';
+  if (eq(c.y, a[1])) return 'De y-coördinaat klopt, kijk nog eens naar de x-coördinaat.';
+  return 'Tel de hokjes nog eens na.';
+}
+
+/* controle van invulvelden: input.num[data-ans], input.coord[data-ans="x,y"], select[data-ans], input.txt[data-ans="a|b"] */
+function checkInputs(scope, fbEl) {
+  let ok = 0, all = 0, firstWhy = '';
+  $$('input[data-ans], select[data-ans]', scope).forEach(i => {
+    all++;
+    let good;
+    if (i.tagName === 'SELECT') {
+      good = i.value === i.dataset.ans;
+    } else if (i.classList.contains('coord')) {
+      const w = coordWhy(i); good = w === '';
+      if (!good && !firstWhy) firstWhy = w;
+    } else if (i.classList.contains('txt')) {
+      const norm = v => v.toLowerCase().replace(/[−–—]/g, '-').replace(/\s+/g, '').replace(/·|\*/g, '×');
+      good = i.dataset.ans.split('|').some(a => norm(a) === norm(i.value));
+    } else {
+      good = Math.abs(parseNum(i.value) - parseFloat(i.dataset.ans)) < 1e-6;
+    }
+    i.classList.toggle('good', good); i.classList.toggle('bad', !good);
+    if (good) ok++;
+  });
+  if (fbEl) {
+    fbEl.className = fbEl.className.replace(/\b(good|bad)\b/g, '').trim() + ' ' + (ok === all ? 'good' : 'bad');
+    if (!fbEl.classList.contains('feedback')) fbEl.classList.add('feedback');
+    fbEl.textContent = ok === all ? 'Helemaal goed! ✔' : (all === 1 && firstWhy ? firstWhy : `${ok} van de ${all} goed. Kijk nog eens naar de rode vakjes.` + (firstWhy ? ' ' + firstWhy : ''));
+  }
+  return ok === all;
+}
+function checkPoint(scope, fbEl) { return checkInputs(scope, fbEl); }
+
+/* ---------- dia-motor (leerlingversie, zelfstandig werken) ---------- */
+function initDeck() {
+  const slides = $$('.slide');
+  const stage = $('#stage');
+  const phases = [];
+  slides.forEach((s, i) => {
+    if (s.dataset.phase) phases.push({ name: s.dataset.phase, first: i });
+    s.dataset.phidx = phases.length - 1;
+    s.insertAdjacentHTML('beforeend', `<div class="dianr">dia ${i + 1}</div><div class="pop"></div>`);
+  });
+  const pills = $('.dk-bot .pills');
+  phases.forEach(p => {
+    const b = document.createElement('button');
+    b.textContent = p.name;
+    b.onclick = () => go(p.first);
+    pills.appendChild(b);
+  });
+  function fit() {
+    const s = Math.min(stage.clientWidth / 1300, stage.clientHeight / 736);
+    slides.forEach(sl => sl.style.transform = `translate(-50%,-50%) scale(${s})`);
+  }
+  window.addEventListener('resize', fit);
+  let cur = 0;
+  function go(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, j) => s.classList.toggle('active', j === cur));
+    const ph = +slides[cur].dataset.phidx;
+    $$('button', pills).forEach((b, k) => b.classList.toggle('active', k === ph));
+    $('.dk-bot .count').textContent = `${cur + 1} / ${slides.length}`;
+    $('#prevS').disabled = cur === 0; $('#nextS').disabled = cur === slides.length - 1;
+    $('.dk-top .bar>div').style.width = Math.round(100 * (cur + 1) / slides.length) + '%';
+    try { history.replaceState(null, '', '#dia' + (cur + 1)); } catch (e) {}
+    fit();
+  }
+  $('#prevS').onclick = () => go(cur - 1);
+  $('#nextS').onclick = () => go(cur + 1);
+  document.addEventListener('keydown', e => {
+    if (e.target.matches('input,textarea,select')) {
+      if (e.key === 'Enter' && e.target.matches('input')) { const sl = e.target.closest('.slide, .lvcard, .tbox'); const b = sl && $('[data-enter]', e.target.closest('[data-enterscope]') || sl); if (b) b.click(); }
+      return;
+    }
+    if (['ArrowRight', 'PageDown'].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+    if (e.key === 'Escape') $$('.pop.show').forEach(p => p.classList.remove('show'));
+  });
+  on('#fsBtn', 'click', () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (e) {} });
+  $$('[data-goto]').forEach(b => b.onclick = () => go(+b.dataset.goto - 1));
+  initPopups(document);
+  $$('[data-reveal]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.reveal).classList.toggle('show')));
+  const h = location.hash.match(/^#dia(\d+)$/);
+  go(h ? +h[1] - 1 : 0);
+  fit();
+  window.goSlide = go;
+}
+
+/* hints: één voor één in een venster; .solution: uitwerking in een venster */
+function initPopups(root) {
+  $$('.hints', root).forEach(h => {
+    if (h.dataset.ready) return; h.dataset.ready = 1;
+    const list = $$('.hint', h).map(x => x.innerHTML);
+    if (!list.length) return;
+    const slide = h.closest('.slide');
+    const b = document.createElement('button');
+    b.className = 'hintbtn'; b.textContent = '💡 Hint';
+    let n = 0;
+    function render() {
+      const p = showPop(slide, '', `💡 Hint ${n} van ${list.length}`, list.slice(0, n).map(t => `<p style="margin:.3em 0">${t}</p>`).join(''),
+        n < list.length ? '<button class="btn small nexth">Nog een hint</button>' : '');
+      const nb = $('.nexth', p); if (nb) nb.onclick = () => { n++; render(); };
+    }
+    b.onclick = () => { n = Math.max(1, n); render(); };
+    h.prepend(b);
+  });
+  $$('.solution', root).forEach(a => {
+    if (a.dataset.ready) return; a.dataset.ready = 1;
+    const slide = a.closest('.slide');
+    const b = document.createElement('button');
+    b.className = 'solbtn2'; b.textContent = a.dataset.label || '✔ Uitwerking';
+    b.onclick = () => showPop(slide, 'sol', a.dataset.title || 'Uitwerking', a.innerHTML);
+    a.after(b);
+  });
+}
+
+/* ---------- eindeloos oefenen: gen() -> {q, a:[...], why, show, draw?} ----------
+   a: per invulvak een getal, of [x, y] voor een coördinaatvak */
+function trainer(box, gen, opts) {
+  opts = opts || {};
+  let cur, st = 0, best = 0, tot = 0, goodN = 0;
+  const qEl = $('.tq', box), fb = $('.tfb', box), sEl = $('.tstreak', box), fig = $('.tfig', box), sc = $('.tscore', box);
+  const next = () => {
+    cur = gen(); qEl.innerHTML = cur.q;
+    if (fig) { fig.innerHTML = ''; if (cur.draw) cur.draw(fig); }
+    const tin = $('.tin', box);
+    if (tin) tin.innerHTML = cur.a.map((a, k) => `${(cur.labels && cur.labels[k]) || ''} <input class="${Array.isArray(a) ? 'coord' : 'num'}">${(cur.units && cur.units[k]) || ''}`).join(' &nbsp; ');
+    const ins = $$('input.num, input.coord, input.txt', box);
+    ins.forEach((i, k) => {
+      const a = cur.a[k];
+      i.dataset.ans = Array.isArray(a) ? a.join(',') : a;
+      i.value = ''; i.classList.remove('good', 'bad');
+      const pre = i.previousElementSibling, lab = cur.labels && cur.labels[k];
+      if (i.dataset.lab !== undefined) i.dataset.lab = lab || '';
+    });
+    if (!tin) $$('.tlab', box).forEach((l, k) => l.innerHTML = (cur.labels && cur.labels[k]) || '');
+    if (fb) { fb.textContent = ''; fb.className = 'feedback tfb'; }
+    const first = ins[0]; if (first && opts.focus !== false && box.closest('.slide.active')) first.focus();
+  };
+  const check = () => {
+    const ok = checkInputs(box, null);
+    tot++; if (ok) goodN++;
+    st = ok ? st + 1 : 0; best = Math.max(best, st);
+    if (sEl) sEl.textContent = dots5(st);
+    if (sc) sc.textContent = `${goodN} van de ${tot} goed · langste reeks: ${best}`;
+    let why = '';
+    if (!ok) { const c = $$('input.coord.bad', box)[0]; why = c ? coordWhy(c) : ''; }
+    fb.className = 'feedback tfb ' + (ok ? 'good' : 'bad');
+    fb.innerHTML = ok ? (st === 5 ? 'Vijf op rij! 🎉 Je beheerst dit. Ga gerust door of naar de volgende dia.' : 'Goed! ✔') : 'Nog niet. ' + (why ? why + ' ' : '') + (cur.why ? '<br><span class="small">Zo zit het: ' + cur.why + '</span>' : '');
+    if (ok) setTimeout(next, 1100);
+  };
+  on($('.tnew', box), 'click', next);
+  const cb = $('.tcheck', box); on(cb, 'click', check); if (cb) cb.setAttribute('data-enter', '');
+  box.setAttribute('data-enterscope', '');
+  next();
+  return { next };
+}
+
+/* ---------- oefenen op niveau: basis, plus, extra ----------
+   sets = {basis:[item], plus:[item], extra:[item]}
+   item = {q:'html met invulvakken', hints:[...], sol:'html', fig?: el => tekenfunctie, wide?:bool} */
+function levels(host, sets) {
+  const names = [['basis', 'Basis', 'var(--brand2)'], ['plus', 'Plus', 'var(--ok)'], ['extra', 'Extra', 'var(--accent)']];
+  let lv = 'basis', k = 0;
+  const done = { basis: [], plus: [], extra: [] };
+  host.innerHTML = `<div class="lvtabs">${names.map(n => `<button data-lv="${n[0]}" style="--c:${n[2]}">${n[1]}</button>`).join('')}<span class="lvdots"></span></div><div class="lvcard" data-enterscope></div>`;
+  const card = $('.lvcard', host), slide = host.closest('.slide');
+  function render() {
+    const it = sets[lv][k];
+    $$('.lvtabs [data-lv]', host).forEach(b => b.classList.toggle('active', b.dataset.lv === lv));
+    $('.lvdots', host).innerHTML = sets[lv].map((_, i) => `<button data-k="${i}" class="${i === k ? 'active' : ''} ${done[lv][i] ? 'done' : ''}">${done[lv][i] ? '✓' : i + 1}</button>`).join('');
+    $$('.lvdots button', host).forEach(b => b.onclick = () => { k = +b.dataset.k; render(); });
+    card.innerHTML = `<div class="${it.fig ? 'lvgrid' : ''}">${it.fig ? '<div class="lvfig"></div>' : ''}<div><div class="lvq">${it.q}</div>
+      <p class="lvbtns"><button class="btn lvcheck" data-enter>Controleer</button> <button class="hintbtn lvhint">💡 Hint</button> <button class="solbtn2 lvsol" disabled title="Probeer het eerst zelf">✔ Uitwerking</button>
+      ${k < sets[lv].length - 1 ? '<button class="btn ghost small lvnext">Volgende opgave →</button>' : ''}</p><p class="feedback lvfb"></p></div></div>`;
+    if (it.fig) it.fig($('.lvfig', card));
+    if (it.init) it.init(card);
+    let n = 0;
+    $('.lvhint', card).onclick = () => {
+      n = Math.min(it.hints.length, n + 1);
+      const p = showPop(slide, '', `💡 Hint ${n} van ${it.hints.length}`, it.hints.slice(0, n).map(t => `<p style="margin:.3em 0">${t}</p>`).join(''), n < it.hints.length ? '<button class="btn small nexth">Nog een hint</button>' : '');
+      const nb = $('.nexth', p); if (nb) nb.onclick = () => $('.lvhint', card).click();
+    };
+    $('.lvsol', card).onclick = () => showPop(slide, 'sol', 'Uitwerking', it.sol);
+    const fbEl = $('.lvfb', card);
+    $('.lvcheck', card).onclick = () => {
+      const ok = it.check ? it.check(card, fbEl) : checkInputs(card, fbEl);
+      fbEl.classList.add('lvfb');
+      $('.lvsol', card).disabled = false; $('.lvsol', card).title = '';
+      if (ok && !done[lv][k]) { done[lv][k] = true; const b = $(`.lvdots [data-k="${k}"]`, host); b.classList.add('done'); b.textContent = '✓'; }
+    };
+    const nx = $('.lvnext', card); if (nx) nx.onclick = () => { k++; render(); };
+  }
+  $$('.lvtabs [data-lv]', host).forEach(b => b.onclick = () => { lv = b.dataset.lv; k = 0; render(); });
+  render();
+}
+
+/* reflectie: open vraag, de leerling vult de puntjes in */
+function initReflect() {
+  $$('.reflectchk').forEach(b => b.onclick = () => {
+    const box = b.closest('div'), ta = $('textarea.reflect', box), fb = $('.reflectfb', box);
+    const t = ta.value.trim(), open = (t.match(/…|\.\.\./g) || []).length;
+    if (open) { fb.className = 'feedback reflectfb bad'; fb.textContent = `Er staan nog ${open} keer puntjes. Vul die in met je eigen woorden.`; return; }
+    if (t.split(/\s+/).length < 12) { fb.className = 'feedback reflectfb bad'; fb.textContent = 'Schrijf iets meer: maak er hele zinnen van.'; return; }
+    fb.className = 'feedback reflectfb good'; fb.textContent = 'Mooi verwoord! ✔ Lees je zinnen nog één keer: klopt het met wat je geleerd hebt?';
+  });
+}
+
+</script>
+<script>
+/* ---------- les 3 · grafieken aflezen ---------- */
+const N = a => `<input class="num" data-ans="${a}">`, SEL = (ans, o) => `<select data-ans="${ans}"><option value="">kies…</option>${o.map(x => `<option value="${x[0]}">${x[1]}</option>`).join('')}</select>`;
+/* lineair tussen punten: waarde bij t */
+const at = (P, t) => { for (let i = 0; i < P.length - 1; i++) if (t >= P[i][0] && t <= P[i + 1][0]) return P[i][1] + (P[i + 1][1] - P[i][1]) * (t - P[i][0]) / (P[i + 1][0] - P[i][0]); };
+
+const BERG = [[0, -6], [2, -6], [4, -8], [6, -8], [8, -6], [10, -2], [12, 2], [14, 4], [16, 4], [18, 0], [20, -2], [22, -4], [24, -6]];
+const bergBase = { title: 'TEMPERATUUR OP EEN BERG, EEN WINTERDAG', x: { min: 0, max: 24, step: 2, lab: 'tijd in uren' }, y: { min: -8, max: 6, step: 2, lab: '°C' }, series: [{ pts: BERG }], w: 520, h: 330 };
+chart($('#g-denk'), bergBase);
+chart($('#g-uitleg'), Object.assign({}, bergBase, { read: true, snapX: 1, readCurve: t => at(BERG, t), readText: (a, b) => `Om ${nl(a)} uur was het ${nl(b)} °C.` }));
+
+/* opwarmer: schalen */
+function scale(el, max, step, every, at) {
+  const W = 1000, X = v => 40 + v / max * (W - 80);
+  let s = `<svg viewBox="0 0 ${W} 70" style="width:100%;max-width:900px;height:auto;display:block"><line x1="40" y1="30" x2="${W - 40}" y2="30" stroke="#1d2433" stroke-width="3"/>`;
+  for (let v = 0, i = 0; v <= max + 1e-9; v += step, i++) s += `<line x1="${X(v)}" y1="${i % every ? 22 : 16}" x2="${X(v)}" y2="${i % every ? 38 : 44}" stroke="#1d2433" stroke-width="3"/>` + (i % every ? '' : `<text x="${X(v)}" y="66" text-anchor="middle" font-size="22">${v}</text>`);
+  s += `<path d="M${X(at)},14 l-9,-14 h18z" fill="#e4572e"/></svg>`;
+  el.innerHTML = s;
+}
+scale($('#sc1'), 40, 5, 2, 25); scale($('#sc2'), 18, 3, 2, 9); scale($('#sc3'), 1000, 50, 4, 350);
+on('#cWarm', 'click', () => checkInputs($('#warm'), $('#fbWarm')));
+
+/* kijk mee: om 9 uur */
+const m1 = chart($('#g-m1'), bergBase);
+function drawM1(k) {
+  const g = $('#g-m1 .guide'), X = m1.X, Y = m1.Y, y0 = Y(0);
+  let s = '';
+  if (k >= 1) s += `<circle cx="${X(13)}" cy="${y0}" r="7" fill="#2a7fbf"/>`;
+  if (k >= 2) s += `<line x1="${X(13)}" y1="${y0}" x2="${X(13)}" y2="${Y(3)}" stroke="#2a7fbf" stroke-width="3" stroke-dasharray="6 5"/>`;
+  if (k >= 3) s += `<line x1="${X(13)}" y1="${Y(3)}" x2="${X(0)}" y2="${Y(3)}" stroke="#2a7fbf" stroke-width="3" stroke-dasharray="6 5"/>`;
+  if (k >= 4) s += `<circle cx="${X(13)}" cy="${Y(3)}" r="7" fill="#1e8a4c"/><text x="${X(13) + 10}" y="${Y(3) + 24}" font-size="18" font-weight="800" fill="#1e8a4c" paint-order="stroke" stroke="#fff" stroke-width="4">(13, 3)</text>`;
+  g.innerHTML = s;
+}
+function stepperL(olSel, btnSel, onStep) {
+  const lis = $$(olSel + ' li'); lis.forEach(li => li.style.visibility = 'hidden');
+  let k = 0;
+  on(btnSel, 'click', () => { if (k < lis.length) { lis[k].style.visibility = 'visible'; k++; onStep(k); } if (k >= lis.length) $(btnSel).disabled = true; });
+  onStep(0);
+}
+stepperL('#m1', '#m1b', drawM1);
+on('#cQ', 'click', () => checkInputs($('#nuQ'), $('#fbQ')));
+
+/* stijgen en dalen */
+chart($('#g-stijg'), Object.assign({}, bergBase, { title: '', w: 440, h: 230, series: [{ pts: BERG }, { pts: [[6, -8], [14, 4]], color: '#1e8a4c', dots: true, w: 0 }] }));
+on('#cHL', 'click', () => checkInputs($('#hlQ'), $('#fbHL')));
+
+/* oefenen: boottocht */
+const BOOT = [[0, 0], [10, 3], [20, 6], [30, 6], [40, 6], [50, 9], [60, 12], [70, 15], [80, 16], [90, 18]];
+chart($('#g-boot'), { title: 'BOOTTOCHT VAN ANOUK', x: { min: 0, max: 90, step: 10, lab: 'tijd in minuten' }, y: { min: 0, max: 18, step: 1, every: 3, lab: 'afstand in km' }, series: [{ pts: BOOT }], w: 500, h: 340 });
+const bootAt = t => at(BOOT, t);
+trainer($('#tr1'), () => {
+  const k = rnd(0, 3);
+  if (k === 0) { const t = [10, 20, 50, 60, 70, 80, 90][rnd(0, 6)]; return { q: `Hoeveel km heeft de boot gevaren na ${t} minuten?`, a: [bootAt(t)], units: [' km'], why: `ga bij ${t} omhoog tot de grafiek en dan opzij: ${bootAt(t)} km` }; }
+  if (k === 1) { const p = [[3, 10], [9, 50], [12, 60], [15, 70], [16, 80], [18, 90]][rnd(0, 5)]; return { q: `Na hoeveel minuten had de boot ${p[0]} km gevaren?`, a: [p[1]], units: [' minuten'], why: `begin bij ${p[0]} op de verticale as, ga opzij en dan omlaag: ${p[1]} minuten` }; }
+  if (k === 2) { const p = [[40, 60, 6], [0, 20, 6], [60, 90, 6], [50, 80, 7], [10, 50, 6]][rnd(0, 4)]; return { q: `Hoeveel km voer de boot tussen minuut ${p[0]} en ${p[1]}?`, a: [p[2]], units: [' km'], why: `${bootAt(p[1])} − ${bootAt(p[0])} = ${p[2]}` }; }
+  return { q: 'Hoeveel minuten lag de boot stil?', a: [20], units: [' minuten'], why: 'de grafiek loopt horizontaal van 20 tot 40 minuten' };
+});
+
+/* twee fietsers */
+chart($('#g-fiets'), { title: 'FIETSTOCHT', x: { min: 0, max: 80, step: 10, lab: 'tijd in minuten' }, y: { min: 0, max: 18, step: 2, lab: 'afstand in km' }, w: 500, h: 330,
+  series: [{ pts: [[0, 0], [20, 6], [40, 12], [60, 12], [80, 18]], color: '#e4572e', name: 'Ilse', nameAt: [24, 8] }, { pts: [[0, 0], [80, 16]], color: '#2a7fbf', name: 'Bram', nameAt: [64, 11.2] }] });
+on('#cDuo', 'click', () => checkInputs($('#duo'), $('#fbDuo')));
+
+/* schrift: waterraket */
+chart($('#g-raket'), { title: 'HOOGTE VAN EEN WATERRAKET', x: { min: 0, max: 6.5, step: 0.5, every: 2, lab: 'tijd in seconden' }, y: { min: 0, max: 50, step: 5, every: 2, lab: 'hoogte in m' }, w: 480, h: 340, zeroY: false,
+  series: [{ pts: [[0, 0], [0.5, 13.75], [1, 25], [1.5, 33.75], [2, 40], [2.5, 43.75], [3, 45], [3.5, 43.75], [4, 40], [4.5, 33.75], [5, 25], [5.5, 13.75], [6, 0]], smooth: true }] });
+on('#cq1', 'click', () => checkInputs($('#q1'), $('#fbq1')));
+
+/* oefenen op niveau */
+const fig = o => el => chart(el, Object.assign({ w: 440, h: 300 }, o));
+levels($('#lv'), {
+  basis: [
+    { fig: fig({ title: 'HOOGTE VAN EEN BONENPLANT', x: { min: 0, max: 8, step: 1, lab: 'tijd in weken' }, y: { min: 0, max: 120, step: 10, every: 2, lab: 'hoogte in cm' }, series: [{ pts: [[0, 0], [1, 10], [2, 20], [3, 40], [4, 60], [5, 80], [6, 100], [7, 110], [8, 110]] }] }),
+      q: '<p>a. Eén hokje op de verticale as is ' + N(10) + ' cm.</p><p>b. Na 4 weken is de plant ' + N(60) + ' cm.</p><p>c. Na ' + N(5) + ' weken is de plant 80 cm.</p><p>d. In week 6 (van 5 naar 6) groeit de plant ' + N(20) + ' cm.</p>',
+      hints: ['Tussen 0 en 20 op de verticale as zitten 2 hokjes.', 'Ga bij 4 recht omhoog tot de grafiek en dan opzij.', 'd: lees af bij 5 en bij 6 weken en trek af.'],
+      sol: 'a. 20 : 2 = 10 cm · b. 60 cm · c. bij 80 cm opzij en dan omlaag: 5 weken · d. 100 − 80 = 20 cm' },
+    { fig: fig({ title: 'TEMPERATUUR IN EEN VRIESKIST DIE UIT STAAT', x: { min: 0, max: 6, step: 1, lab: 'tijd in uren' }, y: { min: -20, max: 4, step: 2, every: 2, lab: '°C' }, series: [{ pts: [[0, -18], [1, -14], [2, -10], [3, -6], [4, -2], [5, 0], [6, 2]] }] }),
+      q: '<p>a. Om 2 uur was het ' + N(-10) + ' °C.</p><p>b. Na ' + N(5) + ' uur was het 0 °C.</p><p>c. Tussen 0 en 4 uur steeg de temperatuur ' + N(16) + ' graden.</p>',
+      hints: ['Onder de 0 staan de negatieve getallen. Let op het minteken.', 'c: van −18 naar −2. Hoeveel graden is dat?'],
+      sol: 'a. −10 °C · b. na 5 uur · c. van −18 naar −2 is 16 graden' },
+    { q: '<p>Wat is één hokje waard?</p><p>a. Tussen 0 en 50 zitten 5 hokjes. Eén hokje is ' + N(10) + '</p><p>b. Tussen 0 en 30 zitten 6 hokjes. Eén hokje is ' + N(5) + '</p><p>c. Tussen 100 en 200 zitten 4 hokjes. Eén hokje is ' + N(25) + '</p><p>d. Tussen 0 en 1 zitten 4 hokjes. Eén hokje is ' + N(0.25) + '</p>',
+      hints: ['Deel het verschil door het aantal hokjes.', 'c: het verschil is 200 − 100 = 100.', 'd: 1 : 4. Je mag 0,25 of 1/4 typen.'],
+      sol: 'a. 50 : 5 = 10 · b. 30 : 6 = 5 · c. 100 : 4 = 25 · d. 1 : 4 = 0,25' }
+  ],
+  plus: [
+    { fig: fig({ title: 'SPAARGELD', x: { min: 0, max: 10, step: 1, lab: 'tijd in weken' }, y: { min: 0, max: 80, step: 10, lab: 'bedrag in euro' }, series: [{ pts: [[0, 10], [10, 70]], color: '#e4572e', name: 'Noor', nameAt: [7, 52] }, { pts: [[0, 40], [10, 70]], color: '#2a7fbf', name: 'Sem', nameAt: [2, 50] }] }),
+      q: '<p>a. Na 4 weken heeft Noor € ' + N(34) + ' en Sem € ' + N(52) + '</p><p>b. Het verschil na 4 weken is € ' + N(18) + '</p><p>c. Na ' + N(10) + ' weken hebben ze evenveel.</p>',
+      hints: ['Noor spaart € 6 per week, Sem € 3 per week.', 'Noor: 10 + 4 × 6. Sem: 40 + 4 × 3.', 'Evenveel: waar snijden de lijnen?'],
+      sol: 'a. Noor: 10 + 24 = 34, Sem: 40 + 12 = 52 · b. 52 − 34 = 18 · c. de lijnen snijden bij 10 weken (allebei € 70)' },
+    { fig: fig({ title: 'WANDELING', x: { min: 0, max: 4, step: 0.5, every: 2, lab: 'tijd in uren' }, y: { min: 0, max: 18, step: 2, lab: 'afstand in km' }, series: [{ pts: [[0, 0], [1, 5], [2, 10], [2.5, 10], [4, 16]] }] }),
+      q: '<p>a. De pauze duurt ' + N(0.5) + ' uur.</p><p>b. In het eerste uur loopt de wandelaar ' + N(5) + ' km. Dat is 5 km per uur.</p><p>c. Na de pauze loopt hij nog ' + N(6) + ' km in ' + N(1.5) + ' uur.</p>',
+      hints: ['Op de tijd-as is één hokje een half uur.', 'Pauze: het horizontale stuk.', 'c: van 10 naar 16 km, van 2½ naar 4 uur.'],
+      sol: 'a. van 2 tot 2½ uur: ½ uur · b. 5 km · c. 16 − 10 = 6 km in 4 − 2½ = 1½ uur' },
+    { fig: fig({ title: 'HOOGTE VAN EEN DRONE', x: { min: 0, max: 10, step: 1, lab: 'tijd in minuten' }, y: { min: 0, max: 90, step: 10, lab: 'hoogte in m' }, series: [{ pts: [[0, 0], [2, 40], [4, 40], [6, 80], [8, 40], [10, 0]] }] }),
+      q: '<p>a. De drone is 60 m hoog na ' + N(5) + ' en na ' + N(7) + ' minuten.</p><p>b. De drone blijft ' + N(2) + ' minuten even hoog.</p><p>c. Tussen minuut 4 en 6 stijgt de drone ' + N(20) + ' meter per minuut.</p>',
+      hints: ['Begin bij 60 op de verticale as. Je raakt de grafiek twee keer.', 'Even hoog: het horizontale stuk.', 'c: hoeveel stijgt hij in 2 minuten? Deel door 2.'],
+      sol: 'a. na 5 en na 7 minuten · b. van 2 tot 4: 2 minuten · c. van 40 naar 80 is 40 m in 2 minuten: 20 m per minuut' }
+  ],
+  extra: [
+    { fig: fig({ title: 'TREINRIT', x: { min: 0, max: 60, step: 10, lab: 'tijd in minuten' }, y: { min: 0, max: 90, step: 10, lab: 'afstand in km' }, series: [{ pts: [[0, 0], [20, 30], [30, 30], [60, 90]] }] }),
+      q: '<p>a. In de eerste 20 minuten rijdt de trein ' + N(30) + ' km. Dat is ' + N(90) + ' km per uur.</p><p>b. Na het station rijdt de trein ' + N(120) + ' km per uur.</p><p>c. Gemiddeld over de hele rit: ' + N(90) + ' km per uur.</p>',
+      hints: ['20 minuten is een derde uur. In een heel uur rijd je dus 3 keer zo ver.', 'b: van 30 naar 90 km in 30 minuten, een half uur.', 'c: hoeveel km in totaal, in hoeveel tijd?'],
+      sol: 'a. 30 km in 20 min → 3 × 30 = 90 km per uur · b. 60 km in een half uur → 120 km per uur · c. 90 km in 1 uur: 90 km per uur' },
+    { fig: fig({ title: 'TEMPERATUUR VAN HET ZWEMBADWATER', x: { min: 0, max: 24, step: 2, every: 2, lab: 'tijd in uren' }, y: { min: 24, max: 28, step: 0.5, every: 2, lab: '°C' }, breakY: true, zeroX: true, series: [{ pts: [[0, 25], [4, 26.5], [8, 27.5], [12, 27], [16, 26], [20, 25.5], [24, 25]] }] }),
+      q: '<p>Let op: de verticale as begint niet bij 0.</p><p>a. Eén hokje op de verticale as is ' + N(0.5) + ' °C.</p><p>b. De hoogste temperatuur is ' + N(27.5) + ' °C.</p><p>c. Het water is minstens 26,5 °C van 4 uur tot ' + N(14) + ' uur.</p>',
+      hints: ['Tussen 24 en 25 zitten 2 hokjes.', 'Het zigzagje bij de as betekent: hier is een stuk weggelaten.', 'c: tussen 12 en 16 uur zakt de temperatuur van 27 naar 26. Waar is het 26,5?'],
+      sol: 'a. ½ °C · b. 27,5 °C om 8 uur · c. midden tussen 12 en 16 uur, dus om 14 uur' },
+    { q: '<p>Een grafiek is een rechte lijn door (2, 5) en (6, 17).</p><p>a. Bij 4 hoort ' + N(11) + '</p><p>b. Bij 0 hoort ' + N(-1) + '</p><p>c. Bij 10 hoort ' + N(29) + '</p>',
+      hints: ['Van 2 naar 6 is 4 stappen. Hoeveel komt er per stap bij?', 'Per stap komt er 3 bij.', 'b: ga vanaf (2, 5) twee stappen terug.'],
+      sol: 'Van 5 naar 17 is 12 erbij in 4 stappen: 3 per stap. a. 5 + 2 × 3 = 11 · b. 5 − 2 × 3 = −1 · c. 17 + 4 × 3 = 29' }
+  ]
+});
+
+/* eindeloos oefenen: steeds een nieuwe grafiek */
+trainer($('#tr2'), () => {
+  const thema = [['tijd in uren', 'temperatuur in °C', 2, -6], ['tijd in minuten', 'afstand in km', 1, 0], ['tijd in dagen', 'aantal bezoekers', 10, 0]][rnd(0, 2)];
+  const [xl, yl, unit, low] = thema, xs = thema[0].includes('minuten') ? 10 : 1;
+  let P, ok;
+  do {
+    P = []; let v = low === 0 ? rnd(0, 3) * unit : rnd(-3, 3) * unit;
+    for (let i = 0; i <= 8; i++) { P.push([i * xs, v]); v += (low === 0 && xl.includes('minuten') ? rnd(0, 2) : rnd(-2, 2)) * unit; v = Math.max(low === 0 ? 0 : -8 * unit / 2, Math.min(16 * unit / 2, v)); }
+    const ys = P.map(p => p[1]), mx = Math.max(...ys); ok = ys.filter(y => y === mx).length === 1 && new Set(ys).size > 3;
+  } while (!ok);
+  const ys = P.map(p => p[1]), ymin = Math.min(0, Math.floor(Math.min(...ys) / unit) * unit), ymax = Math.max(...ys) + unit;
+  const draw = el => chart(el, { x: { min: 0, max: 8 * xs, step: xs, lab: xl }, y: { min: ymin, max: ymax, step: unit, every: (ymax - ymin) / unit > 10 ? 2 : 1, lab: yl }, series: [{ pts: P }], w: 520, h: 330 });
+  const k = rnd(0, 2), i = rnd(1, 8), j = rnd(0, 7);
+  const eenh = xl.replace('tijd in ', '');
+  if (k === 0) return { q: `Lees af bij ${P[i][0]} ${eenh}.`, a: [P[i][1]], why: `ga bij ${P[i][0]} recht naar de grafiek en dan opzij: ${nl(P[i][1])}`, draw };
+  if (k === 1) { const mx = Math.max(...ys), t = P.find(p => p[1] === mx)[0]; return { q: `Na hoeveel ${eenh} is de grafiek op zijn hoogst?`, a: [t], why: `het hoogste punt ligt bij ${t} ${eenh} (${nl(mx)})`, draw }; }
+  const a = Math.min(i, j), b = Math.max(i, j) === a ? a + 1 : Math.max(i, j), d = P[b][1] - P[a][1];
+  return { q: `Hoeveel is het verschil tussen ${P[a][0]} en ${P[b][0]} ${eenh}? Typ een min als de grafiek daalt.`, a: [d], why: `${nl(P[b][1])} − ${nl(P[a][1])} = ${nl(d)}`, draw };
+});
+
+/* exit */
+chart($('#g-exit'), { title: 'ACCU VAN EEN E-STEP', x: { min: 0, max: 6, step: 1, lab: 'tijd in uren' }, y: { min: 0, max: 100, step: 10, every: 2, lab: 'accu in %' }, w: 480, h: 330,
+  series: [{ pts: [[0, 20], [1, 40], [2, 60], [3, 60], [4, 80], [5, 90], [6, 100]] }] });
+on('#cExit', 'click', () => {
+  checkInputs($('#exit'), null);
+  const ok = $$('#exit input[data-ans]').filter(i => i.classList.contains('good')).length;
+  $('#fbExit').className = 'feedback ' + (ok === 4 ? 'good' : 'bad');
+  $('#fbExit').textContent = `Score: ${ok} van de 4`;
+  $('#exitAdvice').textContent = ok === 4 ? 'Top! Ga door met Extra op dia 11.' : ok >= 2 ? 'Bijna! Oefen Basis en Plus op dia 11. Kijk eerst wat één hokje is.' : 'Nog niet. Kijk dia 4 t/m 6 nog eens en maak daarna Basis op dia 11.';
+});
+pickOne($('#ldc'), $('#ldcMsg'));
+$$('.nextles').forEach(e => e.innerHTML = '<a href="les04_van_tabel_naar_grafiek.html">Naar Les 4 · Van tabel naar grafiek →</a>');
+initMC(document);
+initReflect();
+initDeck();
+</script>
+</body></html>
